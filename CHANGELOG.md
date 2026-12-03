@@ -2,7 +2,7 @@
 
 All notable changes are documented here. Versions follow [Semantic Versioning](https://semver.org/).
 
-## 1.0.0 — Unreleased
+## 1.0.0 — Release
 
 ### Added
 - Public repository documentation, contribution guidance and reproducible test examples.
