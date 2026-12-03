@@ -1,0 +1,31 @@
+# Manual test matrix
+
+Use a clean vault with the core Bases plugin enabled and community plugins disabled initially. Copy the files in `examples/` into it, open `Demo workspace.md`, and repeat the checks in Light and Dark. Turn on community plugins only for a second compatibility pass.
+
+| Area | Expected result |
+| --- | --- |
+| Workspace | Sidebar backgrounds continuous; no horizontal clipping |
+| File tree | Inset, no indentation guide lines; folder depth and expanders intact |
+| Tabs | Text vertically aligned; new-tab control right aligned; close, drag and overflow work |
+| Note toolbar | Centered breadcrumb; hamburger opens original menu; navigation buttons remain accessible |
+| Vault controls | Visible symbolic icons with consistent spacing; settings/help still open |
+| Properties | No type icons, aligned keys, transparent list values, tinted tags, editing and remove actions work |
+| Bases | Header type icons hidden, column names/sorting/resizing/filtering unaffected |
+| Task lists | All 23 markers display in Reading View and Live Preview, inside and outside callouts |
+| Links | Underline on pointer hover or keyboard focus; contrast sufficient in both modes |
+| Settings | Search, sidebar, grouped rows, toggles, dialogs and focus remain functional |
+| Other core views | Canvas, graph, PDF, search, outline, backlinks and split panes remain usable |
+| Accessibility | Keyboard navigation, focus, zoom, increased contrast and reduced motion |
+| Print/export | Document content and property values remain readable |
+
+## Platform coverage
+
+- [ ] Linux, Obsidian 1.16.0, GNOME, both modes (repeat with final package)
+- [ ] Windows desktop, both modes
+- [ ] macOS desktop, both modes
+- [ ] Android, both modes
+- [ ] iOS/iPadOS, both modes
+- [ ] Latest public stable Obsidian version
+- [ ] Clean vault and typical community-plugin combinations
+
+The development screenshots are evidence of Linux desktop iteration, not proof of this entire matrix. Record actual results before publishing. Do not claim untested platform support as verified.

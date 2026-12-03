@@ -1,0 +1,47 @@
+# Changelog
+
+All notable changes are documented here. Versions follow [Semantic Versioning](https://semver.org/).
+
+## 1.0.0 — Unreleased
+
+### Added
+- Public repository documentation, contribution guidance and reproducible test examples.
+- License and third-party attribution, including notices in the distributed stylesheet.
+- Obsidian compatibility mapping and automated validation/release workflows.
+
+### Changed
+- Minimum declared Obsidian version raised to 1.16.0, the desktop version used during development.
+- Visual stylesheet retained from 0.8.0; only its release header and licensing comments have changed.
+
+## 0.8.0 — Development build
+- Hide property-type icons in Bases table headers, preserving sorting and toolbar controls.
+
+## 0.7.0 — Development build
+- Hide Properties icons; improve tab alignment and right-align the new-tab control.
+- Remove file tree indentation guides while preserving nesting.
+- Replace ellipsis menu glyphs with a GNOME-style hamburger and adjust vault controls.
+
+## 0.6.0 — Development build
+- Add 23 checklist states in normal notes and callouts.
+- Embed Adwaita symbolic icons for mapped controls and file types.
+- Center breadcrumbs and inset the file tree.
+- Remove backgrounds from ordinary property list values; accent tags.
+
+## 0.5.0 — Development build
+- Add file-type glyphs, wider tabs, refined toolbar boundaries and dark-mode property link contrast.
+- Introduce hover-only link underlining, retaining keyboard focus visibility.
+
+## 0.4.0 — Development build
+- Refine split header bars, tab alignment, sidebar surfaces and Properties separators using desktop diagnostics.
+- Distinguish reading and editing surfaces.
+
+## 0.3.0 — Development build
+- Improve desktop navigation, typography and preferences spacing.
+- Add desktop styling fallbacks for missing `is-desktop` body class.
+
+## 0.2.0 — Development build
+- Introduce unified boxed-list Properties, removing split icon/name backgrounds.
+- Improve tab, header and sidebar consistency.
+
+## 0.1.0 — Development build
+- Initial light and dark libadwaita-inspired theme, with local-only CSS.

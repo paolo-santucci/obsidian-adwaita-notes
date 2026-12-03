@@ -1,0 +1,19 @@
+{
+  "name": "obsidian-adwaita-notes",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Development tooling for Adwaita Notes",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "lint": "stylelint theme.css",
+    "validate": "node scripts/validate.mjs",
+    "version:bump": "node scripts/version-bump.mjs"
+  },
+  "devDependencies": {
+    "stylelint": "^17.0.0",
+    "stylelint-config-obsidianmd": "^0.1.0"
+  }
+}

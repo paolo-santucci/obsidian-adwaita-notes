@@ -1,0 +1,34 @@
+name: Visual or functional bug
+description: Report an issue with the theme
+body:
+  - type: input
+    id: version
+    attributes:
+      label: Obsidian and theme versions
+    validations:
+      required: true
+  - type: input
+    id: platform
+    attributes:
+      label: OS and desktop environment (if applicable)
+    validations:
+      required: true
+  - type: dropdown
+    id: mode
+    attributes:
+      label: Color mode
+      options: [Light, Dark, Both]
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce, expected and actual behavior
+      description: Include screenshots from a non-sensitive test vault if possible.
+    validations:
+      required: true
+  - type: textarea
+    id: plugins
+    attributes:
+      label: Relevant plugins and CSS snippets
+      description: Does the issue occur with community plugins and snippets disabled?
