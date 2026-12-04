@@ -1008,6 +1008,10 @@ body .metadata-container .metadata-property {
 }
 
 body .metadata-container .metadata-property .metadata-property-value :is(input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"]), textarea) {
+  --background-modifier-form-field: transparent;
+  --input-shadow: none;
+  --input-shadow-hover: none;
+
   background: transparent;
   border-color: transparent;
   box-shadow: none;
@@ -1479,6 +1483,13 @@ body:is(.theme-light,.theme-dark) :is(input.task-list-item-checkbox:is([data-tas
   height: 18px;
   min-width: 18px;
   min-height: 18px;
+
+  --checkbox-color: transparent;
+  --checkbox-color-hover: var(--adw-hover);
+  --checkbox-border-color: transparent;
+  --checkbox-border-color-hover: transparent;
+  --checkbox-marker-color: var(--adw-task-color);
+
   background: transparent;
   border: 0;
   box-shadow: none;
@@ -1755,6 +1766,10 @@ body .metadata-container .metadata-property-key {
 }
 
 body .metadata-container .metadata-property-key-input {
+  --background-modifier-form-field: transparent;
+  --input-shadow: none;
+  --input-shadow-hover: none;
+
   padding-inline-start: var(--adw-property-key-inset, 0);
 }
 
@@ -2507,6 +2522,8 @@ body:is(.theme-light,.theme-dark) .markdown-source-view.mod-cm6 :is(.cm-link,.cm
 /* Keep the folder depth and expander behavior. Inset the whole file tree. */
 
 body:not(.is-mobile) .workspace .mod-left-split .nav-files-container {
+  --nav-item-children-padding-left: 14px;
+
   padding-inline: 20px 12px;
   padding-block-start: 10px;
   box-sizing: border-box;
