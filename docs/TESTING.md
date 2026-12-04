@@ -18,6 +18,14 @@ Use a clean vault with the core Bases plugin enabled and community plugins disab
 | Accessibility | Keyboard navigation, focus, zoom, increased contrast and reduced motion |
 | Print/export | Document content and property values remain readable |
 
+## Audit optimization regression checks
+
+- [ ] Compare decoded SVG payloads and their selector mappings against the pre-refactor stylesheet; verify local-only assets and license notices.
+- [ ] File tree: Markdown, `.base` and `.canvas` files with `data-path` on the title or wrapper; open/closed folders and plugin-provided icons (including Iconize); desktop and mobile.
+- [ ] Properties and Bases: icons hidden by default; enabling the preference restores original Obsidian type SVGs (no custom mask, no hidden SVG paths), with working type/menu controls; reset the preference. Check inline Properties and the Properties sidebar.
+- [ ] All 23 task states and mapped toolbar glyphs remain visually consistent in light and dark modes.
+- [ ] Run metadata validation, official CSS lint and the Obsidian audit against the exact candidate; inspect remaining warnings and test on the declared minimum and current stable app.
+
 ## Platform coverage
 
 - [ ] Linux, Obsidian 1.16.0, GNOME, both modes (repeat with final package)
