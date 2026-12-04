@@ -1,0 +1,392 @@
+# Adwaita Notes — Development guide
+
+This is the project's living maintainer reference. It records the design contract, the reasons behind non-obvious CSS, the regressions encountered during development, and the procedure for shipping a theme. Update it when a fix changes an intentional behavior or reveals a new Obsidian-specific constraint.
+
+- Repository: <https://github.com/paolo-santucci/obsidian-adwaita-notes>
+- Primary implementation: [`theme.css`](theme.css)
+- User-facing documentation: [`README.md`](README.md)
+- Contribution process: [`CONTRIBUTING.md`](CONTRIBUTING.md)
+- Manual test matrix: [`docs/TESTING.md`](docs/TESTING.md)
+- Release history: [`CHANGELOG.md`](CHANGELOG.md)
+
+Initial guide assembled on 2026-12-04 from the development history and repository's `main` branch. The declared minimum Obsidian version is 1.16.0. Linux/GNOME is the primary design and test environment; iPhone screenshots informed the mobile fixes. Do not equate this evidence with comprehensive cross-platform certification.
+
+## 1. Design principles
+
+Adwaita Notes brings the visual language of GTK 4 and libadwaita to Obsidian. It is not a GTK port, a replacement for Obsidian's interaction model, or a formally certified GNOME application.
+
+1. **Native-looking, not native at any cost.** Use restrained surfaces, neutral backgrounds, rounded controls, compact symbolic icons and clear visual hierarchy. Preserve the underlying application's semantics and behavior.
+2. **Content first.** Keep chrome quiet; use the note as the focal point. Distinguish sidebars, document surfaces and overlays through subtle tonal changes and separators rather than heavy borders and gradients.
+3. **Light and dark are equal.** Define paired semantic tokens, not a light palette with an inverted dark palette. Check text, subtle borders, unchecked boxes, selected items and focus indicators against their actual backgrounds.
+4. **Respect the user's accent.** Obsidian's Appearance setting owns the accent. Use its contrast-aware text and button variables; use Adwaita blue only as a fallback. Semantic task statuses, syntax highlighting and warning/error/success colors are independent of this preference.
+5. **Use native typography where available.** Prefer Adwaita Sans and Adwaita Mono, with Cantarell and appropriate system fallbacks. Do not distribute or remotely load fonts. Respect user font choices and zoom; don't assume an installed GNOME font.
+6. **Keep the default appearance intentional.** Properties type icons and indentation guides are hidden, ordinary list values are unfilled, tags are accent-tinted, and links are underlined on hover or keyboard focus. Customization is opt-in.
+7. **Preserve interaction and accessibility.** Keyboard navigation, focus rings, touch targets, text editing, drag-and-drop, scrolling, context menus and disabled states matter more than visual imitation. Do not use a pseudo-element as a replacement for an interactive control.
+8. **One local-only stylesheet.** Desktop and mobile, both color schemes and optional Style Settings support are delivered together in `theme.css`. No runtime JavaScript, required community plugins, telemetry, external fonts or network-loaded images.
+
+Design references: [GNOME HIG](https://developer.gnome.org/hig/), [libadwaita CSS variables](https://gnome.pages.gitlab.gnome.org/libadwaita/doc/main/css-variables.html), [Obsidian theme guidelines](https://docs.obsidian.md/themes/guidelines).
+
+## 2. CSS architecture and Obsidian-specific quirks
+
+### 2.1 Tokens and cascade
+
+The stylesheet has accumulated refinements from several development versions. Section comments and numbers are historical landmarks, not a guarantee of source order: the lint cleanup reordered comparable rules. Search by selectors and variable names rather than line numbers.
+
+| Layer | Responsibility |
+| --- | --- |
+| `.theme-light`, `.theme-dark` | Adwaita palette, semantic colors, base palette, surface and shadow tokens |
+| `--adw-*` | Internal design vocabulary, including window, view, sidebar, control, focus and property tokens |
+| Obsidian public CSS variables | Map design tokens onto application controls and editor components |
+| Scoped component rules | Correct markup-specific details not exposed through variables |
+| Platform and accessibility rules | Desktop refinements, mobile insets, print, contrast and focus behavior |
+| `@settings` and toggle classes | Optional user preferences with CSS fallback values |
+
+Prefer documented Obsidian variables first, a narrow selector second, and `!important` only where there is a demonstrated cascade conflict. When adding a variable, resolve it on the correct ancestor: custom properties containing `var()` are resolved where they are computed, and inherited values may not see a token defined only on a descendant. Inspect the computed value on the actual component.
+
+Accent integration uses `--adw-accent` from `--color-accent`, `--adw-accent-text` from `--text-accent`, and `--adw-accent-button` from `--interactive-accent`. Preserve Obsidian's native `--accent-h`, `--accent-s`, `--accent-l`, `--text-accent`, `--interactive-accent` and on-accent text behavior. Avoid reintroducing a fixed blue through a secondary property link, selection or tag rule. `color-mix()` derives tag tints and prompt selection backgrounds from the chosen accent and the relevant surface.
+
+### 2.2 Desktop detection is not a positive class test
+
+During development, a real desktop diagnostic reported only `theme-light` among the inspected platform classes. Depending on an `.is-desktop` body class would therefore have skipped desktop fixes. Use the existing negative mobile guards (`body:not(.is-mobile)` and, where needed, `html:not(.is-mobile)`) and test the actual class placement on current Obsidian. Do not infer platform from viewport width: a narrow desktop split is still desktop.
+
+### 2.3 Reading View, Live Preview and Source mode
+
+Reading View renders HTML under `.markdown-rendered`; Live Preview uses CodeMirror (`.markdown-source-view.mod-cm6`, `.cm-line` and upstream HyperMD classes). A selector working in one mode does not necessarily work in the other. Source mode should retain visible Markdown syntax.
+
+Avoid changing editor line geometry indiscriminately. Padding, margins and line heights on CodeMirror lines can affect cursor placement, selection and scroll calculations. For task lists and links, inspect both modes and their nested elements. A callout is not necessarily the same DOM structure as an ordinary rendered list, especially in Live Preview.
+
+### 2.4 Properties and Bases
+
+Obsidian Properties contain real input fields, icon buttons, value wrappers and removable multi-select items. Styling all text inputs alike caused white icon backgrounds and gray name fields inside an otherwise unified property row. Exclude `.metadata-property`, `.multi-select-container` and `.bases-view` descendants from inappropriate generic input styling.
+
+Treat `.metadata-properties` as a single boxed list. Keep row surfaces continuous, let long values wrap, and retain separators, focus and editing. The Properties sidebar (`.workspace-leaf-content[data-type="file-properties"]`) also uses metadata markup but needs its own context-sensitive checks.
+
+Only `[data-property-key="tags"]` receives rounded accent pills. Ordinary lists, including wiki-links and plain text, stay visually unfilled; their remove controls remain usable. Do not apply a universal pill background or remove the interactive DOM.
+
+Bases column headers have their own icon element, `.bases-table-header-icon`. The `--bases-table-header-icon-display` mapping and scoped fallback must share the same preference as `.metadata-property-icon`. Do not hide Bases toolbar icons, sort indicators, filters, date affordances or other controls.
+
+### 2.5 Alternative checklists
+
+All 23 markers are a supported design contract. Match `data-task` case-sensitively: `[S]` and `[I]` are not the same as `[s]` and `[i]`. Check where the attribute actually lives:
+
+- On `input.task-list-item-checkbox` itself.
+- On a rendered `li.task-list-item`, with a direct checkbox or a checkbox inside a `label`.
+- On a Live Preview line with `[class~="HyperMD-task-line"]`, including when the child checkbox has no `data-task` attribute.
+
+`[class~="HyperMD-task-line"]` deliberately matches the upstream class token exactly. It is equivalent in matching and specificity to `.HyperMD-task-line` and avoids the project's kebab-case class naming lint failure. Never rename an Obsidian-owned class to satisfy the linter, and don't replace this with an inexact substring selector.
+
+Alternative markers use semantic `--adw-task-color` and embedded `--adw-task-symbol` masks on checkbox pseudo-elements. The real input remains responsible for interaction. The default empty checkbox must remain visible and usable in both themes. Done and canceled tasks have muted, struck-through text; nested unfinished children must not become struck through just because their parent is done. Text decoration propagates through descendants, so test nested tasks rather than assuming a child `text-decoration: none` cancels the ancestor's decoration.
+
+The theme does not implement a custom state-cycling engine. The underlying application or a task plugin owns state changes.
+
+### 2.6 Icons and dialogs
+
+Existing SVGs and native controls are styled or mapped to embedded symbolic artwork. File-tree icons are injected using `::before` on title content, guarded against existing `svg`, `img` or `.iconize-icon` descendants. File extension-specific selectors cover `data-path` on both file rows and wrappers. Preserve collapse arrows, extension badges, keyboard behavior and original button actions. Scope toolbar glyph replacements so unknown and plugin-provided icons are not inadvertently erased.
+
+The hamburger in the note toolbar replaces the ellipsis visually; it must open the original menu. CSS cannot change the actual menu semantics or the operating system's native window decorations.
+
+The Quick Switcher and Command Palette share `.prompt` markup. Their desktop-specific refinement belongs under `body:not(.is-mobile) .prompt`, not in a global search-input rule. Other suggestions, such as links, tags and Properties, should retain their own positioning and sizing.
+
+## 3. Desktop and mobile differences
+
+| Component | Desktop contract | Mobile contract |
+| --- | --- | --- |
+| Workspace | Libadwaita-inspired sidebars and split header bars | Preserve native drawers, safe areas, navigation and gestures |
+| Tabs | Preferred 248px, maximum 300px at default; shrink as necessary | Retain native tab navigation and controls |
+| Breadcrumbs | Visually centered between balanced action groups; narrow-pane fallback | Keep native mobile layout |
+| New-tab button | At the right, with the tab-list control; not floating in empty space | Do not transplant desktop positioning |
+| File tree | 20px inline-start / 12px inline-end inset; nested indentation retained | 16px inline-start / 12px inline-end inset; root nesting offset reset; same symbolic file/folder icons |
+| Indentation guides | Hidden by default in file tree and nested note lists | Same default and same preference; do not rely on desktop `.workspace` selectors alone |
+| Properties and links | Shared design and preferences | Shared design; confirm labels, wrapping, touch and keyboard at phone widths |
+| Quick Switcher / Command Palette | Inset search, rounded dialog, accent selection, keyboard shortcut footer | Preserve existing mobile prompt styling; desktop adjustments must not match mobile |
+
+Obsidian's native mobile UI may consume CSS variables without exposing the same DOM as desktop. Prefer variables for shared styling. Inspect actual iOS and Android results rather than treating Chromium responsive emulation as equivalent to a native mobile app.
+
+## 4. Style Settings compatibility contract
+
+The optional [Style Settings plugin](https://github.com/mgmeyers/obsidian-style-settings) parses the `/* @settings ... */` YAML block inside `theme.css`. Its group ID is `adwaita-notes`. Stable IDs protect saved user preferences; don't casually rename them.
+
+| Preference ID | Type | Default | Range / behavior |
+| --- | --- | --- | --- |
+| `adw-show-property-icons` | Class toggle | Off | Restore type icons in Properties and Bases |
+| `adw-underline-links` | Class toggle | Off | Permanent link underlines; default is hover/focus |
+| `adw-settings-tab-width` | Number slider | 248px | 120–480px, step 4px; max width = preferred width + 52px |
+| `adw-settings-property-width` | Number slider | 10em | 5–20em, step 0.5em |
+| `adw-show-indentation-guides` | Class toggle | Off | Restore guides in file tree and nested lists, desktop and mobile |
+
+Implementation: use `var(--adw-settings-tab-width, 248px)` and `var(--adw-settings-property-width, 10em)` so the default experience requires no plugin. Toggle classes supply `--adw-property-icon-display`, `--adw-property-key-gap`, `--adw-property-key-inset`, `--adw-link-underline`, `--adw-guide-width` and `--adw-guide-color`. Guide variables must feed both `--nav-indentation-guide-*` and `--indentation-guide-*` (including active variants). Do not use Style Settings to redefine Obsidian's accent choice.
+
+Whenever a preference changes, keep the YAML, stylesheet fallbacks, README, example notes and testing matrix consistent. Test plugin absent, plugin installed with reset defaults, customized values, and reset again. Verify the default does not drift.
+
+## 5. Intentional overrides and known pitfalls
+
+This register records why the more fragile rules exist. It is not permission to add broad overrides or to retain them forever. Replace an exception when a simpler public API works and its regression checks pass.
+
+| Override / mechanism | Rationale and guardrail |
+| --- | --- |
+| Scoped metadata background and shadow resets, including `!important` | Defeat stronger application input rules that split icon/key/value backgrounds. Keep native checkbox/date affordances and restore visible focus. |
+| Non-tag pill background resets and tag-specific tint overrides | Prevent ordinary lists from turning into gray chips; keep accent pills on tags only. Preserve remove buttons and link interaction. |
+| Property and Bases icon `display` overrides | Ensure the hidden default wins against native display rules while the shared toggle can restore the icon and spacing. |
+| Alternative checkbox `appearance`, background/border and `::after` overrides | Prevent native checked glyphs and alternative status glyphs from overlapping. Keep real input, accessible focus and click/tap target. |
+| Forced-colors `CanvasText` glyph override | Keep symbolic task marks visible in high-contrast mode. Verify native unchecked boxes and focus as well. |
+| `:not(:has(svg,img,.iconize-icon))` on file title content | Avoid adding a second icon when a plugin or Obsidian already provides one. Keep the scope local; test large file trees. |
+| `:has()` on task lines and nested tasks | Support differing task markup and handle parent/child decoration behavior. Prefer a direct state attribute when available. |
+| `:has()` on specific view headers and Reading View containers | Identify the layout that actually contains the intended structure. Do not use broad document-wide relational selectors. |
+| Desktop tree border/shadow resets and nested padding overrides | Hide the visual guide without flattening the hierarchy. The hiding selector explicitly excludes `adw-show-indentation-guides`. |
+| Absolute/flex positioning and margin overrides for tab actions | Keep the plus and tab-list buttons accessible at the right edge despite tab-strip sizing. Retest overflow, pinning, stacked tabs and dragging. |
+| Balanced three-column header grid with a narrow container fallback | Center breadcrumbs independently of unequal action counts; avoid clipping controls and long titles. |
+| Desktop prompt clear-button geometry | Existing offsets/margins combined with a translate transform displaced the × icon. Use a relative input container, absolute button, `inset-block: 0`, `inset-inline-end: 6px`, 32px square size, `margin: auto 0`, and `transform: none`. The input reserves 42px on its right for the control. |
+
+### 5.1 Recurring regression patterns
+
+- **Style applied only to desktop:** mobile tree icons, padding and list guides initially remained unstyled because selectors or guide variables were desktop-only. Put genuinely shared behavior in a shared scope and keep only layout exceptions platform-specific.
+- **Low-contrast unchecked boxes:** earlier screenshots show faint checkbox borders, particularly in dark mode. Treat visibility as a regression check; do not assume semantic icons compensate for invisible empty controls. No dedicated contrast fix is claimed here.
+- **Prompt input flush to dialog edge:** a dedicated inset container fixes the visual separation. Do not apply that margin to every suggestion or search field.
+- **Clear button shifted above center:** reset conflicting native margins/transforms; test the center of the actual glyph as well as the button hit box.
+- **Wrong tab alignment or plus position:** inspect both the flex container and the child. A width variable alone may not fix alignment. Check few/many tabs, narrow panes, and zoom.
+- **Property icons leave a hole:** hiding only the SVG leaves its wrapper and gap. Use the shared display, gap and inset preference and verify restoring the icons works.
+- **Links remain underlined in some views:** variables alone may be overridden by `.cm-underline`, rendered anchors or metadata/Bases rules. Check internal, external, unresolved and property links, with hover, keyboard focus and the permanent-underline preference.
+- **Screenshot mockup differs from Obsidian:** HTML fixtures are useful for deterministic tests, not for proving that the application's actual DOM matches the fixture. User screenshots and computed styles are the final visual evidence.
+
+### 5.2 Lint is not a visual test
+
+Use the official config (`.stylelintrc.json` extends `stylelint-config-obsidianmd`). The historical initial lint report had 239 errors and 50 warnings. An earlier corrected revision reached 0 errors and 51 warnings: 27 `declaration-no-important`, 12 relational-selector warnings and 12 browser-compatibility warnings. These are historical counts, not a guarantee for the current HEAD or future versions of the linter.
+
+The mobile inset rule introduced three `no-descending-specificity` errors despite targeting a different platform. Moving the highly specific root-folder rule after the more general tree rules resolved those errors. Do not assume a linter reasons about mutually exclusive selectors. Review changes carefully: moving equal-specificity rules can change the winner; `:is()` and `:not()` take the maximum specificity of their arguments, and consolidating chained `:not()` can reduce specificity.
+
+Other prior lint fixes include one declaration per line, short hexadecimal notation when equivalent, quoting font family names, keyword casing and whitespace. Never run a blanket class rename or regex replacement through embedded SVG data URIs. Keep the official configuration enabled. Avoid suppressions or attribute-selector tricks that change actual matching; the upstream HyperMD token case is the documented special case.
+
+Browser-feature warnings for multicolumn/gap, text decoration and clip-path warrant checking on supported engines, not blindly deleting the associated rules. Warnings are non-blocking under the current community review policy, but new warnings should be explained and evaluated. Do not promise zero errors until the exact candidate has been linted.
+
+## 6. Development workflow and regression tests
+
+### 6.1 Local setup
+
+Use a disposable vault, not personal data. Node.js 24 is the CI version; `package.json` declares Node >=22. The theme itself has no compilation step.
+
+```sh
+npm ci                     # if a committed lockfile exists
+npm run validate
+npm run lint
+```
+
+If setting up dependencies for the first time, use `npm install` and commit the resulting lockfile. To apply supported formatting corrections:
+
+```sh
+npm run lint -- --fix
+# Review the diff, then run both checks again.
+git diff -- theme.css
+npm run validate
+npm run lint
+```
+
+For structured findings (a nonzero exit is meaningful):
+
+```sh
+npm run --silent lint -- --formatter json > lint-report.json 2>&1
+```
+
+Do not commit temporary reports, CSS backups or private screenshots. Copy `theme.css` and `manifest.json` to `.obsidian/themes/Adwaita Notes/` in the test vault, select the theme, and reload or reselect it after editing. Copy the contents of `examples/` into the vault, including the checklist test and demo workspace.
+
+### 6.2 Required manual regression matrix
+
+Repeat relevant rows in both Light and Dark. For release candidates, use defaults first, then test customized settings and plugins. Use this checklist with the existing [`docs/TESTING.md`](docs/TESTING.md).
+
+| ID | Test | Expected outcome |
+| --- | --- | --- |
+| R01 | Open notes with both sidebars, resize panes, zoom and change window frame setting | Surfaces continuous, separators subtle, no clipping; OS decorations unchanged by CSS |
+| R02 | Open one, several and many tabs; pin, close, reorder, drag and overflow tabs | Text vertically aligned; plus and list controls reachable; no overlap or broken drag |
+| R03 | Open deeply nested note paths and narrow splits | Breadcrumb/title centered when room allows; long text truncates without hiding actions |
+| R04 | Expand/collapse folders; navigate Markdown, `.base`, `.canvas` and other attachments | Correct symbolic icons, stable alignment, inset tree, no duplicated plugin icons |
+| R05 | Toggle indentation guides on/off with nested files, unordered/ordered lists and task lists | Lines disappear/return; nesting, expanders and active guide behavior remain correct |
+| R06 | Create/edit Properties: text, number, date, checkbox, link, tags, aliases and multiline lists | Unified row, visible focus, correct editor and remove behavior; no clipping or unwanted pills |
+| R07 | Toggle property icons and open a Bases table; sort, filter, resize and edit columns | Header/property type icons both respect toggle; sorting and other controls unaffected |
+| R08 | Test internal, external, unresolved, property and Bases links | Accent readable; no underline at rest by default, underline on hover/focus; permanent toggle works |
+| R09 | Render all 23 task markers inside and outside callouts in Reading View and Live Preview | Correct glyphs and colors, empty box visible, no double icon, semantic states distinguishable |
+| R10 | Nest unchecked children below done/canceled parents; click/tap and edit checkboxes | Open children not crossed out; native interactions and focus work; Source mode syntax unchanged |
+| R11 | Open Quick Switcher and Command Palette; search, clear, select, scroll, use keyboard and shortcuts | Desktop inset field, centered clear button, readable selection, functional keys; no mobile layout regression |
+| R12 | Change accent to blue, a warm color and a green/purple; change scheme while open | Links, tags, buttons, focus, selection and normal checkbox colors follow accent; semantic task colors stay distinct |
+| R13 | Remove/disable Style Settings, enable it, use min/max sliders and reset all settings | Default stable without plugin; controls update intended components only; reset restores defaults |
+| R14 | Open Preferences, menus, tooltips, search, outline, backlinks and vault controls | No missing icons, clipped rows, inaccessible controls or broken popup positions |
+| R15 | Open Canvas, graph, PDF, embeds, tables and long notes | No leaked component styles, unusable content, scroll/cursor jumps or obvious performance regressions |
+| R16 | Keyboard-only navigation, increased text/UI size, forced colors/contrast if available, reduced motion and print/PDF export | Focus visible; text and controls legible; no new animation requirement; document export readable |
+| R17 | On phone, open/close drawers, scroll tree, tap files, rotate device, show keyboard | Icons and padding correct; native touch targets, safe areas and keyboard/drawer interactions preserved |
+
+Complete checklist fixture (copy into a note, then repeat within `> [!NOTE]` using a `>` prefix per line):
+
+```markdown
+- [ ] To-do
+- [/] Incomplete
+- [x] Done
+- [-] Canceled
+- [>] Forwarded
+- [<] Scheduling
+- [?] Question
+- [!] Important
+- [*] Star
+- ["] Quote
+- [l] Location
+- [b] Bookmark
+- [i] Information
+- [S] Savings
+- [I] Idea
+- [p] Pros
+- [c] Cons
+- [f] Fire
+- [k] Key
+- [w] Win
+- [u] Up
+- [d] Down
+- [n] Note
+```
+
+### 6.3 Platform coverage and evidence
+
+- Linux/GNOME: primary design target; repeat on the declared minimum and latest stable Obsidian, in both modes.
+- Windows and macOS: verify native window decorations, system font fallbacks, tabs and shortcuts; coverage is not yet established comprehensively.
+- iOS/iPadOS and Android: test real app rendering and native drawers; historical iPhone screenshots found the missing icons/insets/guides. Android and tablet coverage must be recorded when performed.
+- Plugin compatibility: clean vault first, then Style Settings, Bases and common file-icon/task plugins; no promise of universal plugin compatibility.
+
+For every run record commit SHA, theme version, Obsidian app and installer versions (where available), OS/device, zoom/scale, color mode, accent, settings, view mode and plugin list. Record each test as PASS, FAIL, or NOT RUN, with screenshots or a minimal reproduction. A historical fix does not constitute a current release pass.
+
+### 6.4 Diagnostic and automated checks
+
+Use the developer tools inspector on desktop. Compare actual selector matches, computed styles, dimensions, applied rules and overridden declarations. Check both the element and `::before`/`::after` where appropriate. This read-only console example avoids note text and paths:
+
+```js
+(() => {
+  const selectors = [
+    '.nav-files-container', '.metadata-property-key', '.metadata-property-icon',
+    '.bases-table-header-icon', '.workspace-tab-header.is-active',
+    '.view-header', '.prompt-input-container', '.search-input-clear-button'
+  ];
+  return selectors.map(selector => {
+    const el = document.querySelector(selector);
+    if (!el) return { selector, present: false };
+    const cs = getComputedStyle(el);
+    const r = el.getBoundingClientRect();
+    return { selector, present: true, width: r.width, height: r.height,
+      display: cs.display, padding: cs.padding, background: cs.backgroundColor };
+  });
+})();
+```
+
+Open the relevant view or dialog first; absent matches do not establish that a selector is invalid. Review code before executing it in DevTools. Never collect vault content, account information or full DOM dumps for public bug reports.
+
+Past development used CSS parsing and representative Chromium/Playwright DOM fixtures to verify toggle behavior, accent changes, icons, guide widths and clear-button centering. These were supplemental checks, not a committed end-to-end Obsidian test suite. Recommended future automation: use fixed fixture markup, assert default/on/reset computed styles, compare desktop/mobile scoping, and capture before/after screenshots. Keep fixtures aligned with observed app DOM. Real Obsidian tests remain the release gate for visual and interaction behavior.
+
+## 7. Release and submission procedures
+
+### 7.1 Release preflight
+
+The repository currently has `scripts/validate.mjs`, `scripts/version-bump.mjs`, `.github/workflows/ci.yml` and `.github/workflows/release.yml`. The CI workflow checks metadata and runs Obsidian's scanner; the tag-triggered release workflow runs release validation and invokes `obsidianmd/obsidian-workflows@v1` in release mode. Verify the actual run and generated assets rather than assuming the workflow succeeded.
+
+Before creating a release, ensure these agree:
+
+- `manifest.json`: stable `x.y.z` version and a tested `minAppVersion`; no plugin `id`.
+- `versions.json`: entry for this exact version mapping to its minimum app version.
+- `package.json` and `package-lock.json`: synchronized version metadata.
+- `theme.css`: matching `Adwaita Notes x.y.z |` header and preserved MIT / third-party icon notices.
+- `CHANGELOG.md`: dated release entry, not an unreleased placeholder.
+- `README.md`: accurate features, compatibility claims, instructions and screenshot references.
+- `screenshots/preview.png`: actual PNG, exactly 512 × 288 pixels for this repository's release validator (the directory recommends these dimensions). Use fictitious content and genuine screenshots; don't advertise a generated mockup as actual rendering.
+- All required files, including the preview, exist in the exact commit that will be tagged; the working tree is clean.
+
+For a new version, use the existing bump script **only after reconciling the current metadata**:
+
+```sh
+# Example only: choose a new, unused version higher than the current release.
+npm run version:bump -- 1.0.4
+# Optional second argument sets the minimum Obsidian version, if justified by testing.
+npm run validate
+npm run lint
+npm run validate -- --release
+```
+
+The script updates manifest, compatibility mapping, package/lock metadata and the CSS header, and expects the old manifest version to already match the header. Update the changelog and screenshots before the release validation. Do not lower the minimum supported app version without evidence.
+
+### 7.2 Tag and publish
+
+Commit the reviewed version, documentation and screenshots. Run CI and inspect the results before tagging. These commands illustrate a new release, not a request to recreate an existing tag:
+
+```sh
+VERSION=$(node -p "require('./manifest.json').version")
+git status --short          # must be empty
+# Ensure this commit is on the default branch and pushed before tagging.
+git push origin main
+git show HEAD:screenshots/preview.png >/dev/null
+# Check that the version tag does not already exist locally or remotely.
+git tag --list "$VERSION"
+git ls-remote --tags origin "refs/tags/$VERSION"
+# Only proceed if the version is unused and CI/validation succeeded.
+git tag -a "$VERSION" -m "Adwaita Notes $VERSION"
+git push origin "$VERSION"
+```
+
+The tag is the bare version (e.g. `1.0.4`, not `v1.0.4`). Check the tag-triggered Actions run. Inspect the draft GitHub Release and attach the exact two install files if the workflow did not do so:
+
+- `manifest.json`
+- `theme.css`
+
+These must appear as **direct release assets**, not merely files in the GitHub source tree, nor inside a ZIP. The automatically generated Source code archives are not install assets. Publish the release; a draft is not a public release. The screenshot belongs in the committed repository, not just as a release attachment.
+
+### 7.3 Verify the actual released files
+
+With GitHub CLI (`gh`) installed and authenticated, use these checks to distinguish branch, tag and asset problems. Run from the repository root and set `VERSION` as above:
+
+```sh
+git fetch origin --tags
+git show "$VERSION:manifest.json"
+git show "$VERSION:screenshots/preview.png" >/dev/null
+gh release view "$VERSION" --json tagName,isDraft,isPrerelease,assets,url
+```
+
+Verify the downloaded release files match the tagged bytes (not a local uncommitted copy):
+
+```sh
+TMP=$(mktemp -d)
+gh release download "$VERSION" --pattern manifest.json --pattern theme.css --dir "$TMP"
+git show "$VERSION:manifest.json" | cmp - "$TMP/manifest.json"
+git show "$VERSION:theme.css" | cmp - "$TMP/theme.css"
+# Investigate any nonzero cmp result before publishing/submitting.
+rm -rf -- "$TMP"
+```
+
+The manifest at the default branch HEAD must identify the intended published release. The release tag, assets and screenshot revision must agree. Check the release from a public/logged-out view as well. Do not force-move an existing public tag to conceal a mistake: publish a corrected, incremented version instead.
+
+### 7.4 Initial submission and follow-up releases
+
+Sign in at <https://community.obsidian.md/>, connect GitHub, and add a theme using the public repository URL. Select the appropriate owner, both Light and Dark modes, and the repository-relative screenshot path `screenshots/preview.png`. Review the developer policies and submit. The directory uses the manifest at default-branch HEAD to identify the release.
+
+Inspect automated review results. Errors block installability; warnings should be assessed but need not block publication. Fix errors in source, validate, and publish a new incremented release. Use **Request review** in the entry menu when an immediate recheck is needed; the directory also supports preview scans of a branch/tag/commit. Once listed, subsequent releases do not need a new initial submission. Consult the current documentation before each release because the portal and review requirements can evolve.
+
+### 7.5 Lessons from the first submission rejection
+
+| Reported failure | Likely cause and resolution |
+| --- | --- |
+| Missing `manifest.json` / `theme.css` | Files committed to the repository are not sufficient. Check the public release matching the manifest, attach both individual files from the tagged revision, and publish. |
+| `screenshots/preview.png` not found at this revision | Check exact casing and path; commit the real PNG before tagging; check both the default branch and tagged tree. A screenshot added later to `main` cannot repair a previous tag's contents. |
+| Manifest/release version mismatch | Synchronize package, CSS header, compatibility mapping and manifest before using the bump script. Publish a new unused tag rather than rewriting a public release. |
+| CI/metadata check fails before release assets are built | Inspect `npm run validate -- --release` and Actions logs, correct metadata, lockfile, preview dimensions or changelog as appropriate. Do not assume a draft or an existing tag is proof of success. |
+
+### 7.6 Initial guide audit: outstanding release consistency issue
+
+On 2026-12-04, repository reads returned `manifest.json` version **1.0.3**, but `package.json`, the CSS version header and `versions.json` were still at **1.0.0** (the latter only mapped 1.0.0 to 1.16.0). The validator requires these to agree, so reconcile them with the intended published version before the next release or version bump. The changelog also lacked entries for the later versions. The screenshot listing contained `screenshots/preview.png`; its dimensions and presence at a particular tag were not verified in this audit. Release metadata listed published releases 1.0.0 through 1.0.3 with both asset names, plus a draft 1.0.0; asset bytes and directory acceptance were not verified. These are observations, not proof of a repaired submission. Update or remove this dated note after the maintainer verifies the corrections. This documentation change does not itself require changing the theme version or republishing an existing release.
+
+## 8. Maintenance rules
+
+When modifying the theme, record the affected component, upstream markup/variable, why the change is necessary, platform scope, settings interaction and relevant regression IDs. Prefer small commits that separate visual changes from formatting or refactors. Keep screenshots truthful and review documentation changes alongside CSS changes. If an intentional default changes, update this guide, README and the test matrix together.
+
+Retain all licensing notices. Original project code and documentation are MIT; embedded Adwaita symbolic SVGs retain their separate terms as documented in [`THIRD-PARTY-NOTICES.md`](THIRD-PARTY-NOTICES.md), [`ICON-LICENSE.txt`](ICON-LICENSE.txt) and the CSS header. Do not assume replacing or recoloring an icon removes its attribution obligations.
+
+### References
+
+- [Obsidian theme guidelines](https://docs.obsidian.md/themes/guidelines) and [CSS styling reference](https://docs.obsidian.md/Reference/CSS%20variables/About%20styling)
+- [Obsidian theme self-critique checklist](https://docs.obsidian.md/oo/theme)
+- [Official theme submission guide](https://docs.obsidian.md/Themes/App%20themes/Submit%20your%20theme)
+- [Community directory setup and submission](https://docs.obsidian.md/community-directory/set-up-and-claim)
+- [Manage entries and review failures](https://docs.obsidian.md/community-directory/manage-entry)
+- [Developer policies](https://docs.obsidian.md/community-directory/developer-policies)
+- [Obsidian workflows](https://github.com/obsidianmd/obsidian-workflows)
+- [Style Settings](https://github.com/mgmeyers/obsidian-style-settings)
+- [Adwaita icon theme](https://gitlab.gnome.org/GNOME/adwaita-icon-theme)
