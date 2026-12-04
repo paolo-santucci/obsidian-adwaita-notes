@@ -23,7 +23,11 @@ Use a clean vault with the core Bases plugin enabled and community plugins disab
 - [ ] Compare decoded SVG payloads and their selector mappings against the pre-refactor stylesheet; verify local-only assets and license notices.
 - [ ] File tree: Markdown, `.base` and `.canvas` files with `data-path` on the title or wrapper; open/closed folders and plugin-provided icons (including Iconize); desktop and mobile.
 - [ ] Properties and Bases: icons hidden by default; enabling the preference restores original Obsidian type SVGs (no custom mask, no hidden SVG paths), with working type/menu controls; reset the preference. Check inline Properties and the Properties sidebar.
-- [ ] All 23 task states and mapped toolbar glyphs remain visually consistent in light and dark modes.
+- [ ] All 23 task states and mapped toolbar glyphs remain visually consistent in light and dark modes. Test the input attribute, direct rendered list-item checkbox, label-wrapped rendered checkbox, and Live Preview line attribute fallback; verify unknown states and ordinary unchecked controls are not captured by the alternative-marker rule.
+- [ ] Compare computed input backgrounds, borders, shadows and focus indicators before/after removal of important declarations. Include key/value text, tags and ordinary list pills, checkbox/date controls, and Properties/Bases icon visibility.
+- [ ] Verify desktop file-tree nested padding is 14px and root inset is zero; guides toggle without changing nesting. Check tab action margins, overflow, pinning and stacked tabs.
+- [ ] Check the header grid with 8px column spacing above 540px and flex below 540px, including nonstandard view headers. Export a note with code blocks and Properties near a page boundary.
+- [ ] Verify forced-colors task glyphs, nested task decoration and hover/focus/always-underlined resolved and unresolved links in Reading View, Live Preview, Properties and Bases.
 - [ ] Run metadata validation, official CSS lint and the Obsidian audit against the exact candidate; inspect remaining warnings and test on the declared minimum and current stable app.
 
 ## Platform coverage
