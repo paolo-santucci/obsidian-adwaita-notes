@@ -2,6 +2,16 @@
 
 All notable changes are documented here. Versions follow [Semantic Versioning](https://semver.org/).
 
+## Unreleased (target 1.0.4)
+
+### Changed
+- Deduplicate identical embedded SVGs and reduce data URI encoding overhead without changing decoded artwork.
+- Consolidate equivalent file-type icon selectors while retaining the plugin-icon guard.
+- Preserve original Obsidian Properties and Bases type icons when enabled; they remain hidden by default.
+
+### Fixed
+- Synchronize CSS header and development metadata with the existing manifest version.
+
 ## 1.0.0 — Release
 
 ### Added
