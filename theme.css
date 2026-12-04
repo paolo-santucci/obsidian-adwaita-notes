@@ -932,7 +932,7 @@ body.is-mobile .mobile-navbar {
 
 @media print {
   .markdown-rendered pre {
-    break-inside: avoid;
+    page-break-inside: avoid;
   }
 }
 
@@ -1008,9 +1008,9 @@ body .metadata-container .metadata-property {
 }
 
 body .metadata-container .metadata-property .metadata-property-value :is(input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"]), textarea) {
-  background: transparent !important;
+  background: transparent;
   border-color: transparent;
-  box-shadow: none !important;
+  box-shadow: none;
 }
 
 body .metadata-container .metadata-property-key-input {
@@ -1215,13 +1215,6 @@ body.theme-dark {
   --adw-sidebar-current: #45454a;
 }
 
-body:is(.theme-light,.theme-dark) {
-  --adw-glyph-folder: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Cpath d=%22M1 4a2 2 0 0 1 2-2h3l2 2h5a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V4Z%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.5%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E");
-  --adw-glyph-file: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Cpath d=%22M4 1.5h5l4 4V14H3V1.5h1Zm5 0v4h4M5 8h6M5 10.5h6%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.3%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E");
-  --adw-glyph-base: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Crect x=%221.5%22 y=%222.5%22 width=%2213%22 height=%2211%22 rx=%221%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.4%22/%3E%3Cpath d=%22M2 6h12M2 9.5h12M6 6v7%22 stroke=%22black%22 stroke-width=%221.3%22/%3E%3C/svg%3E");
-  --adw-glyph-canvas: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Crect x=%221.5%22 y=%222%22 width=%226%22 height=%225%22 rx=%221%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.4%22/%3E%3Crect x=%228.5%22 y=%229%22 width=%226%22 height=%225%22 rx=%221%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.4%22/%3E%3Cpath d=%22M7.5 4.5h4v4.5%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.3%22/%3E%3C/svg%3E");
-}
-
 body .metadata-container .metadata-property :is(a.is-unresolved,.is-unresolved a) {
   text-decoration-style: dashed;
   opacity: .85;
@@ -1243,12 +1236,16 @@ body:is(.theme-light,.theme-dark) {
   --adw-glyph-canvas: url("data:image/svg+xml,%3C%3Fxml version=%221.0%22 encoding=%22UTF-8%22%3F%3E%0A%3Csvg height=%2216px%22 viewBox=%220 0 16 16%22 width=%2216px%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%0A    %3Cpath d=%22m 5 1 c -1.644531 0 -3 1.355469 -3 3 v 9 c 0 1.644531 1.355469 3 3 3 h 6 c 1.644531 0 3 -1.355469 3 -3 v -7.5 c 0 -0.265625 -0.105469 -0.519531 -0.292969 -0.707031 l -3.5 -3.5 c -0.1875 -0.1875 -0.441406 -0.292969 -0.707031 -0.292969 z m 0 2 h 4 v 1.5 c 0 1 0.5 1.5 1.5 1.5 h 1.5 v 4.980469 c -1.023438 -0.085938 -1.480469 -0.445313 -1.921875 -0.847657 c -0.253906 -0.234374 -0.492187 -0.5 -0.8125 -0.726562 c -0.324219 -0.230469 -0.753906 -0.40625 -1.265625 -0.40625 s -0.941406 0.175781 -1.265625 0.40625 c -0.320313 0.226562 -0.558594 0.492188 -0.8125 0.726562 c -0.441406 0.402344 -0.898437 0.761719 -1.921875 0.847657 v -6.980469 c 0 -0.570312 0.429688 -1 1 -1 z m 1.5 2 c -0.824219 0 -1.5 0.675781 -1.5 1.5 s 0.675781 1.5 1.5 1.5 s 1.5 -0.675781 1.5 -1.5 s -0.675781 -1.5 -1.5 -1.5 z m 0 1 c 0.28125 0 0.5 0.21875 0.5 0.5 s -0.21875 0.5 -0.5 0.5 s -0.5 -0.21875 -0.5 -0.5 s 0.21875 -0.5 0.5 -0.5 z m 1.5 4 c 0.308594 0 0.480469 0.074219 0.683594 0.21875 c 0.203125 0.148438 0.425781 0.382812 0.71875 0.648438 c 0.519531 0.480468 1.296875 1.003906 2.597656 1.113281 v 1.019531 c 0 0.570312 -0.429688 1 -1 1 h -6 c -0.570312 0 -1 -0.429688 -1 -1 v -1.019531 c 1.300781 -0.109375 2.078125 -0.632813 2.597656 -1.113281 c 0.292969 -0.265626 0.515625 -0.5 0.71875 -0.648438 c 0.203125 -0.144531 0.375 -0.21875 0.683594 -0.21875 z m 0 0%22 fill=%22%232e3436%22/%3E%0A%3C/svg%3E%0A");
 }
 
-:is(html:not(.is-mobile) body:not(.is-mobile) .workspace, body.is-mobile) .nav-files-container :is(.nav-file-title,.nav-file)[data-path$=".base"] .nav-file-title-content:not(:has(svg,img,.iconize-icon))::before {
-  mask-image: var(--adw-glyph-base);
+:is(html:not(.is-mobile) body:not(.is-mobile) .workspace, body.is-mobile) .nav-files-container :is(.nav-folder-title-content,.nav-file-title-content) {
+  --adw-tree-glyph: var(--adw-glyph-file);
 }
 
-:is(html:not(.is-mobile) body:not(.is-mobile) .workspace, body.is-mobile) .nav-files-container :is(.nav-file-title,.nav-file)[data-path$=".canvas"] .nav-file-title-content:not(:has(svg,img,.iconize-icon))::before {
-  mask-image: var(--adw-glyph-canvas);
+:is(html:not(.is-mobile) body:not(.is-mobile) .workspace, body.is-mobile) .nav-files-container :is(.nav-file-title,.nav-file)[data-path$=".base"] .nav-file-title-content {
+  --adw-tree-glyph: var(--adw-glyph-base);
+}
+
+:is(html:not(.is-mobile) body:not(.is-mobile) .workspace, body.is-mobile) .nav-files-container :is(.nav-file-title,.nav-file)[data-path$=".canvas"] .nav-file-title-content {
+  --adw-tree-glyph: var(--adw-glyph-canvas);
 }
 
 :is(html:not(.is-mobile) body:not(.is-mobile) .workspace, body.is-mobile) .nav-files-container :is(.nav-folder-title-content,.nav-file-title-content)::before {
@@ -1268,16 +1265,16 @@ body:is(.theme-light,.theme-dark) {
   vertical-align: -3px;
   background-color: currentcolor;
   opacity: .8;
-  mask: var(--adw-glyph-file) center / contain no-repeat;
+  mask: var(--adw-tree-glyph, var(--adw-glyph-file)) center / contain no-repeat;
   pointer-events: none;
 }
 
-:is(html:not(.is-mobile) body:not(.is-mobile) .workspace, body.is-mobile) .nav-files-container .nav-folder-title-content:not(:has(svg,img,.iconize-icon))::before {
-  mask-image: var(--adw-glyph-folder);
+:is(html:not(.is-mobile) body:not(.is-mobile) .workspace, body.is-mobile) .nav-files-container .nav-folder-title-content {
+  --adw-tree-glyph: var(--adw-glyph-folder);
 }
 
-:is(html:not(.is-mobile) body:not(.is-mobile) .workspace, body.is-mobile) .nav-files-container .nav-folder:not(.is-collapsed) > .nav-folder-title .nav-folder-title-content:not(:has(svg,img,.iconize-icon))::before {
-  mask-image: var(--adw-glyph-folder-open);
+:is(html:not(.is-mobile) body:not(.is-mobile) .workspace, body.is-mobile) .nav-files-container .nav-folder:not(.is-collapsed) > .nav-folder-title .nav-folder-title-content {
+  --adw-tree-glyph: var(--adw-glyph-folder-open);
 }
 
 body.theme-light {
@@ -1473,28 +1470,7 @@ body:is(.theme-light,.theme-dark) :is(input.task-list-item-checkbox[data-task="n
   --adw-task-color: var(--adw-task-blue);
 }
 
-:is(body:is(.theme-light,.theme-dark) :is(input.task-list-item-checkbox[data-task="/"],li.task-list-item[data-task="/"] > input.task-list-item-checkbox,li.task-list-item[data-task="/"] > label > input.task-list-item-checkbox,[class~="HyperMD-task-line"][data-task="/"] input.task-list-item-checkbox:not([data-task])),
-body:is(.theme-light,.theme-dark) :is(input.task-list-item-checkbox[data-task="x"],li.task-list-item[data-task="x"] > input.task-list-item-checkbox,li.task-list-item[data-task="x"] > label > input.task-list-item-checkbox,[class~="HyperMD-task-line"][data-task="x"] input.task-list-item-checkbox:not([data-task])),
-body:is(.theme-light,.theme-dark) :is(input.task-list-item-checkbox[data-task="-"],li.task-list-item[data-task="-"] > input.task-list-item-checkbox,li.task-list-item[data-task="-"] > label > input.task-list-item-checkbox,[class~="HyperMD-task-line"][data-task="-"] input.task-list-item-checkbox:not([data-task])),
-body:is(.theme-light,.theme-dark) :is(input.task-list-item-checkbox[data-task=">"],li.task-list-item[data-task=">"] > input.task-list-item-checkbox,li.task-list-item[data-task=">"] > label > input.task-list-item-checkbox,[class~="HyperMD-task-line"][data-task=">"] input.task-list-item-checkbox:not([data-task])),
-body:is(.theme-light,.theme-dark) :is(input.task-list-item-checkbox[data-task="<"],li.task-list-item[data-task="<"] > input.task-list-item-checkbox,li.task-list-item[data-task="<"] > label > input.task-list-item-checkbox,[class~="HyperMD-task-line"][data-task="<"] input.task-list-item-checkbox:not([data-task])),
-body:is(.theme-light,.theme-dark) :is(input.task-list-item-checkbox[data-task="?"],li.task-list-item[data-task="?"] > input.task-list-item-checkbox,li.task-list-item[data-task="?"] > label > input.task-list-item-checkbox,[class~="HyperMD-task-line"][data-task="?"] input.task-list-item-checkbox:not([data-task])),
-body:is(.theme-light,.theme-dark) :is(input.task-list-item-checkbox[data-task="!"],li.task-list-item[data-task="!"] > input.task-list-item-checkbox,li.task-list-item[data-task="!"] > label > input.task-list-item-checkbox,[class~="HyperMD-task-line"][data-task="!"] input.task-list-item-checkbox:not([data-task])),
-body:is(.theme-light,.theme-dark) :is(input.task-list-item-checkbox[data-task="*"],li.task-list-item[data-task="*"] > input.task-list-item-checkbox,li.task-list-item[data-task="*"] > label > input.task-list-item-checkbox,[class~="HyperMD-task-line"][data-task="*"] input.task-list-item-checkbox:not([data-task])),
-body:is(.theme-light,.theme-dark) :is(input.task-list-item-checkbox[data-task="\""],li.task-list-item[data-task="\""] > input.task-list-item-checkbox,li.task-list-item[data-task="\""] > label > input.task-list-item-checkbox,[class~="HyperMD-task-line"][data-task="\""] input.task-list-item-checkbox:not([data-task])),
-body:is(.theme-light,.theme-dark) :is(input.task-list-item-checkbox[data-task="l"],li.task-list-item[data-task="l"] > input.task-list-item-checkbox,li.task-list-item[data-task="l"] > label > input.task-list-item-checkbox,[class~="HyperMD-task-line"][data-task="l"] input.task-list-item-checkbox:not([data-task])),
-body:is(.theme-light,.theme-dark) :is(input.task-list-item-checkbox[data-task="b"],li.task-list-item[data-task="b"] > input.task-list-item-checkbox,li.task-list-item[data-task="b"] > label > input.task-list-item-checkbox,[class~="HyperMD-task-line"][data-task="b"] input.task-list-item-checkbox:not([data-task])),
-body:is(.theme-light,.theme-dark) :is(input.task-list-item-checkbox[data-task="i"],li.task-list-item[data-task="i"] > input.task-list-item-checkbox,li.task-list-item[data-task="i"] > label > input.task-list-item-checkbox,[class~="HyperMD-task-line"][data-task="i"] input.task-list-item-checkbox:not([data-task])),
-body:is(.theme-light,.theme-dark) :is(input.task-list-item-checkbox[data-task="S"],li.task-list-item[data-task="S"] > input.task-list-item-checkbox,li.task-list-item[data-task="S"] > label > input.task-list-item-checkbox,[class~="HyperMD-task-line"][data-task="S"] input.task-list-item-checkbox:not([data-task])),
-body:is(.theme-light,.theme-dark) :is(input.task-list-item-checkbox[data-task="I"],li.task-list-item[data-task="I"] > input.task-list-item-checkbox,li.task-list-item[data-task="I"] > label > input.task-list-item-checkbox,[class~="HyperMD-task-line"][data-task="I"] input.task-list-item-checkbox:not([data-task])),
-body:is(.theme-light,.theme-dark) :is(input.task-list-item-checkbox[data-task="p"],li.task-list-item[data-task="p"] > input.task-list-item-checkbox,li.task-list-item[data-task="p"] > label > input.task-list-item-checkbox,[class~="HyperMD-task-line"][data-task="p"] input.task-list-item-checkbox:not([data-task])),
-body:is(.theme-light,.theme-dark) :is(input.task-list-item-checkbox[data-task="c"],li.task-list-item[data-task="c"] > input.task-list-item-checkbox,li.task-list-item[data-task="c"] > label > input.task-list-item-checkbox,[class~="HyperMD-task-line"][data-task="c"] input.task-list-item-checkbox:not([data-task])),
-body:is(.theme-light,.theme-dark) :is(input.task-list-item-checkbox[data-task="f"],li.task-list-item[data-task="f"] > input.task-list-item-checkbox,li.task-list-item[data-task="f"] > label > input.task-list-item-checkbox,[class~="HyperMD-task-line"][data-task="f"] input.task-list-item-checkbox:not([data-task])),
-body:is(.theme-light,.theme-dark) :is(input.task-list-item-checkbox[data-task="k"],li.task-list-item[data-task="k"] > input.task-list-item-checkbox,li.task-list-item[data-task="k"] > label > input.task-list-item-checkbox,[class~="HyperMD-task-line"][data-task="k"] input.task-list-item-checkbox:not([data-task])),
-body:is(.theme-light,.theme-dark) :is(input.task-list-item-checkbox[data-task="w"],li.task-list-item[data-task="w"] > input.task-list-item-checkbox,li.task-list-item[data-task="w"] > label > input.task-list-item-checkbox,[class~="HyperMD-task-line"][data-task="w"] input.task-list-item-checkbox:not([data-task])),
-body:is(.theme-light,.theme-dark) :is(input.task-list-item-checkbox[data-task="u"],li.task-list-item[data-task="u"] > input.task-list-item-checkbox,li.task-list-item[data-task="u"] > label > input.task-list-item-checkbox,[class~="HyperMD-task-line"][data-task="u"] input.task-list-item-checkbox:not([data-task])),
-body:is(.theme-light,.theme-dark) :is(input.task-list-item-checkbox[data-task="d"],li.task-list-item[data-task="d"] > input.task-list-item-checkbox,li.task-list-item[data-task="d"] > label > input.task-list-item-checkbox,[class~="HyperMD-task-line"][data-task="d"] input.task-list-item-checkbox:not([data-task])),
-body:is(.theme-light,.theme-dark) :is(input.task-list-item-checkbox[data-task="n"],li.task-list-item[data-task="n"] > input.task-list-item-checkbox,li.task-list-item[data-task="n"] > label > input.task-list-item-checkbox,[class~="HyperMD-task-line"][data-task="n"] input.task-list-item-checkbox:not([data-task]))) {
+body:is(.theme-light,.theme-dark) :is(input.task-list-item-checkbox:is([data-task="/"],[data-task="x"],[data-task="-"],[data-task=">"],[data-task="<"],[data-task="?"],[data-task="!"],[data-task="*"],[data-task="\""],[data-task="l"],[data-task="b"],[data-task="i"],[data-task="S"],[data-task="I"],[data-task="p"],[data-task="c"],[data-task="f"],[data-task="k"],[data-task="w"],[data-task="u"],[data-task="d"],[data-task="n"]),li.task-list-item:is([data-task="/"],[data-task="x"],[data-task="-"],[data-task=">"],[data-task="<"],[data-task="?"],[data-task="!"],[data-task="*"],[data-task="\""],[data-task="l"],[data-task="b"],[data-task="i"],[data-task="S"],[data-task="I"],[data-task="p"],[data-task="c"],[data-task="f"],[data-task="k"],[data-task="w"],[data-task="u"],[data-task="d"],[data-task="n"]) > input.task-list-item-checkbox,li.task-list-item:is([data-task="/"],[data-task="x"],[data-task="-"],[data-task=">"],[data-task="<"],[data-task="?"],[data-task="!"],[data-task="*"],[data-task="\""],[data-task="l"],[data-task="b"],[data-task="i"],[data-task="S"],[data-task="I"],[data-task="p"],[data-task="c"],[data-task="f"],[data-task="k"],[data-task="w"],[data-task="u"],[data-task="d"],[data-task="n"]) > label > input.task-list-item-checkbox,[class~="HyperMD-task-line"]:is([data-task="/"],[data-task="x"],[data-task="-"],[data-task=">"],[data-task="<"],[data-task="?"],[data-task="!"],[data-task="*"],[data-task="\""],[data-task="l"],[data-task="b"],[data-task="i"],[data-task="S"],[data-task="I"],[data-task="p"],[data-task="c"],[data-task="f"],[data-task="k"],[data-task="w"],[data-task="u"],[data-task="d"],[data-task="n"]) input.task-list-item-checkbox:not([data-task])) {
   appearance: none;
   position: relative;
   display: inline-block;
@@ -1503,37 +1479,16 @@ body:is(.theme-light,.theme-dark) :is(input.task-list-item-checkbox[data-task="n
   height: 18px;
   min-width: 18px;
   min-height: 18px;
-  background: transparent !important;
-  border: 0 !important;
+  background: transparent;
+  border: 0;
   box-shadow: none;
   border-radius: 5px;
   color: var(--adw-task-color);
 }
 
-:is(body:is(.theme-light,.theme-dark) :is(input.task-list-item-checkbox[data-task="/"],li.task-list-item[data-task="/"] > input.task-list-item-checkbox,li.task-list-item[data-task="/"] > label > input.task-list-item-checkbox,[class~="HyperMD-task-line"][data-task="/"] input.task-list-item-checkbox:not([data-task])),
-body:is(.theme-light,.theme-dark) :is(input.task-list-item-checkbox[data-task="x"],li.task-list-item[data-task="x"] > input.task-list-item-checkbox,li.task-list-item[data-task="x"] > label > input.task-list-item-checkbox,[class~="HyperMD-task-line"][data-task="x"] input.task-list-item-checkbox:not([data-task])),
-body:is(.theme-light,.theme-dark) :is(input.task-list-item-checkbox[data-task="-"],li.task-list-item[data-task="-"] > input.task-list-item-checkbox,li.task-list-item[data-task="-"] > label > input.task-list-item-checkbox,[class~="HyperMD-task-line"][data-task="-"] input.task-list-item-checkbox:not([data-task])),
-body:is(.theme-light,.theme-dark) :is(input.task-list-item-checkbox[data-task=">"],li.task-list-item[data-task=">"] > input.task-list-item-checkbox,li.task-list-item[data-task=">"] > label > input.task-list-item-checkbox,[class~="HyperMD-task-line"][data-task=">"] input.task-list-item-checkbox:not([data-task])),
-body:is(.theme-light,.theme-dark) :is(input.task-list-item-checkbox[data-task="<"],li.task-list-item[data-task="<"] > input.task-list-item-checkbox,li.task-list-item[data-task="<"] > label > input.task-list-item-checkbox,[class~="HyperMD-task-line"][data-task="<"] input.task-list-item-checkbox:not([data-task])),
-body:is(.theme-light,.theme-dark) :is(input.task-list-item-checkbox[data-task="?"],li.task-list-item[data-task="?"] > input.task-list-item-checkbox,li.task-list-item[data-task="?"] > label > input.task-list-item-checkbox,[class~="HyperMD-task-line"][data-task="?"] input.task-list-item-checkbox:not([data-task])),
-body:is(.theme-light,.theme-dark) :is(input.task-list-item-checkbox[data-task="!"],li.task-list-item[data-task="!"] > input.task-list-item-checkbox,li.task-list-item[data-task="!"] > label > input.task-list-item-checkbox,[class~="HyperMD-task-line"][data-task="!"] input.task-list-item-checkbox:not([data-task])),
-body:is(.theme-light,.theme-dark) :is(input.task-list-item-checkbox[data-task="*"],li.task-list-item[data-task="*"] > input.task-list-item-checkbox,li.task-list-item[data-task="*"] > label > input.task-list-item-checkbox,[class~="HyperMD-task-line"][data-task="*"] input.task-list-item-checkbox:not([data-task])),
-body:is(.theme-light,.theme-dark) :is(input.task-list-item-checkbox[data-task="\""],li.task-list-item[data-task="\""] > input.task-list-item-checkbox,li.task-list-item[data-task="\""] > label > input.task-list-item-checkbox,[class~="HyperMD-task-line"][data-task="\""] input.task-list-item-checkbox:not([data-task])),
-body:is(.theme-light,.theme-dark) :is(input.task-list-item-checkbox[data-task="l"],li.task-list-item[data-task="l"] > input.task-list-item-checkbox,li.task-list-item[data-task="l"] > label > input.task-list-item-checkbox,[class~="HyperMD-task-line"][data-task="l"] input.task-list-item-checkbox:not([data-task])),
-body:is(.theme-light,.theme-dark) :is(input.task-list-item-checkbox[data-task="b"],li.task-list-item[data-task="b"] > input.task-list-item-checkbox,li.task-list-item[data-task="b"] > label > input.task-list-item-checkbox,[class~="HyperMD-task-line"][data-task="b"] input.task-list-item-checkbox:not([data-task])),
-body:is(.theme-light,.theme-dark) :is(input.task-list-item-checkbox[data-task="i"],li.task-list-item[data-task="i"] > input.task-list-item-checkbox,li.task-list-item[data-task="i"] > label > input.task-list-item-checkbox,[class~="HyperMD-task-line"][data-task="i"] input.task-list-item-checkbox:not([data-task])),
-body:is(.theme-light,.theme-dark) :is(input.task-list-item-checkbox[data-task="S"],li.task-list-item[data-task="S"] > input.task-list-item-checkbox,li.task-list-item[data-task="S"] > label > input.task-list-item-checkbox,[class~="HyperMD-task-line"][data-task="S"] input.task-list-item-checkbox:not([data-task])),
-body:is(.theme-light,.theme-dark) :is(input.task-list-item-checkbox[data-task="I"],li.task-list-item[data-task="I"] > input.task-list-item-checkbox,li.task-list-item[data-task="I"] > label > input.task-list-item-checkbox,[class~="HyperMD-task-line"][data-task="I"] input.task-list-item-checkbox:not([data-task])),
-body:is(.theme-light,.theme-dark) :is(input.task-list-item-checkbox[data-task="p"],li.task-list-item[data-task="p"] > input.task-list-item-checkbox,li.task-list-item[data-task="p"] > label > input.task-list-item-checkbox,[class~="HyperMD-task-line"][data-task="p"] input.task-list-item-checkbox:not([data-task])),
-body:is(.theme-light,.theme-dark) :is(input.task-list-item-checkbox[data-task="c"],li.task-list-item[data-task="c"] > input.task-list-item-checkbox,li.task-list-item[data-task="c"] > label > input.task-list-item-checkbox,[class~="HyperMD-task-line"][data-task="c"] input.task-list-item-checkbox:not([data-task])),
-body:is(.theme-light,.theme-dark) :is(input.task-list-item-checkbox[data-task="f"],li.task-list-item[data-task="f"] > input.task-list-item-checkbox,li.task-list-item[data-task="f"] > label > input.task-list-item-checkbox,[class~="HyperMD-task-line"][data-task="f"] input.task-list-item-checkbox:not([data-task])),
-body:is(.theme-light,.theme-dark) :is(input.task-list-item-checkbox[data-task="k"],li.task-list-item[data-task="k"] > input.task-list-item-checkbox,li.task-list-item[data-task="k"] > label > input.task-list-item-checkbox,[class~="HyperMD-task-line"][data-task="k"] input.task-list-item-checkbox:not([data-task])),
-body:is(.theme-light,.theme-dark) :is(input.task-list-item-checkbox[data-task="w"],li.task-list-item[data-task="w"] > input.task-list-item-checkbox,li.task-list-item[data-task="w"] > label > input.task-list-item-checkbox,[class~="HyperMD-task-line"][data-task="w"] input.task-list-item-checkbox:not([data-task])),
-body:is(.theme-light,.theme-dark) :is(input.task-list-item-checkbox[data-task="u"],li.task-list-item[data-task="u"] > input.task-list-item-checkbox,li.task-list-item[data-task="u"] > label > input.task-list-item-checkbox,[class~="HyperMD-task-line"][data-task="u"] input.task-list-item-checkbox:not([data-task])),
-body:is(.theme-light,.theme-dark) :is(input.task-list-item-checkbox[data-task="d"],li.task-list-item[data-task="d"] > input.task-list-item-checkbox,li.task-list-item[data-task="d"] > label > input.task-list-item-checkbox,[class~="HyperMD-task-line"][data-task="d"] input.task-list-item-checkbox:not([data-task])),
-body:is(.theme-light,.theme-dark) :is(input.task-list-item-checkbox[data-task="n"],li.task-list-item[data-task="n"] > input.task-list-item-checkbox,li.task-list-item[data-task="n"] > label > input.task-list-item-checkbox,[class~="HyperMD-task-line"][data-task="n"] input.task-list-item-checkbox:not([data-task])))::after {
-  content: "" !important;
-  display: block !important;
+body:is(.theme-light,.theme-dark) :is(input.task-list-item-checkbox:is([data-task="/"],[data-task="x"],[data-task="-"],[data-task=">"],[data-task="<"],[data-task="?"],[data-task="!"],[data-task="*"],[data-task="\""],[data-task="l"],[data-task="b"],[data-task="i"],[data-task="S"],[data-task="I"],[data-task="p"],[data-task="c"],[data-task="f"],[data-task="k"],[data-task="w"],[data-task="u"],[data-task="d"],[data-task="n"]),li.task-list-item:is([data-task="/"],[data-task="x"],[data-task="-"],[data-task=">"],[data-task="<"],[data-task="?"],[data-task="!"],[data-task="*"],[data-task="\""],[data-task="l"],[data-task="b"],[data-task="i"],[data-task="S"],[data-task="I"],[data-task="p"],[data-task="c"],[data-task="f"],[data-task="k"],[data-task="w"],[data-task="u"],[data-task="d"],[data-task="n"]) > input.task-list-item-checkbox,li.task-list-item:is([data-task="/"],[data-task="x"],[data-task="-"],[data-task=">"],[data-task="<"],[data-task="?"],[data-task="!"],[data-task="*"],[data-task="\""],[data-task="l"],[data-task="b"],[data-task="i"],[data-task="S"],[data-task="I"],[data-task="p"],[data-task="c"],[data-task="f"],[data-task="k"],[data-task="w"],[data-task="u"],[data-task="d"],[data-task="n"]) > label > input.task-list-item-checkbox,[class~="HyperMD-task-line"]:is([data-task="/"],[data-task="x"],[data-task="-"],[data-task=">"],[data-task="<"],[data-task="?"],[data-task="!"],[data-task="*"],[data-task="\""],[data-task="l"],[data-task="b"],[data-task="i"],[data-task="S"],[data-task="I"],[data-task="p"],[data-task="c"],[data-task="f"],[data-task="k"],[data-task="w"],[data-task="u"],[data-task="d"],[data-task="n"]) input.task-list-item-checkbox:not([data-task]))::after {
+  content: "";
+  display: block;
   position: absolute;
   inset: 1px;
   width: 16px;
@@ -1542,58 +1497,16 @@ body:is(.theme-light,.theme-dark) :is(input.task-list-item-checkbox[data-task="n
   margin: 0;
   clip-path: none;
   border: 0;
-  background: var(--adw-task-color) !important;
-  mask: var(--adw-task-symbol) center / contain no-repeat !important;
+  background: var(--adw-task-glyph-color, var(--adw-task-color));
+  mask: var(--adw-task-symbol) center / contain no-repeat;
   pointer-events: none;
 }
 
-:is(body:is(.theme-light,.theme-dark) :is(input.task-list-item-checkbox[data-task="/"],li.task-list-item[data-task="/"] > input.task-list-item-checkbox,li.task-list-item[data-task="/"] > label > input.task-list-item-checkbox,[class~="HyperMD-task-line"][data-task="/"] input.task-list-item-checkbox:not([data-task])),
-body:is(.theme-light,.theme-dark) :is(input.task-list-item-checkbox[data-task="x"],li.task-list-item[data-task="x"] > input.task-list-item-checkbox,li.task-list-item[data-task="x"] > label > input.task-list-item-checkbox,[class~="HyperMD-task-line"][data-task="x"] input.task-list-item-checkbox:not([data-task])),
-body:is(.theme-light,.theme-dark) :is(input.task-list-item-checkbox[data-task="-"],li.task-list-item[data-task="-"] > input.task-list-item-checkbox,li.task-list-item[data-task="-"] > label > input.task-list-item-checkbox,[class~="HyperMD-task-line"][data-task="-"] input.task-list-item-checkbox:not([data-task])),
-body:is(.theme-light,.theme-dark) :is(input.task-list-item-checkbox[data-task=">"],li.task-list-item[data-task=">"] > input.task-list-item-checkbox,li.task-list-item[data-task=">"] > label > input.task-list-item-checkbox,[class~="HyperMD-task-line"][data-task=">"] input.task-list-item-checkbox:not([data-task])),
-body:is(.theme-light,.theme-dark) :is(input.task-list-item-checkbox[data-task="<"],li.task-list-item[data-task="<"] > input.task-list-item-checkbox,li.task-list-item[data-task="<"] > label > input.task-list-item-checkbox,[class~="HyperMD-task-line"][data-task="<"] input.task-list-item-checkbox:not([data-task])),
-body:is(.theme-light,.theme-dark) :is(input.task-list-item-checkbox[data-task="?"],li.task-list-item[data-task="?"] > input.task-list-item-checkbox,li.task-list-item[data-task="?"] > label > input.task-list-item-checkbox,[class~="HyperMD-task-line"][data-task="?"] input.task-list-item-checkbox:not([data-task])),
-body:is(.theme-light,.theme-dark) :is(input.task-list-item-checkbox[data-task="!"],li.task-list-item[data-task="!"] > input.task-list-item-checkbox,li.task-list-item[data-task="!"] > label > input.task-list-item-checkbox,[class~="HyperMD-task-line"][data-task="!"] input.task-list-item-checkbox:not([data-task])),
-body:is(.theme-light,.theme-dark) :is(input.task-list-item-checkbox[data-task="*"],li.task-list-item[data-task="*"] > input.task-list-item-checkbox,li.task-list-item[data-task="*"] > label > input.task-list-item-checkbox,[class~="HyperMD-task-line"][data-task="*"] input.task-list-item-checkbox:not([data-task])),
-body:is(.theme-light,.theme-dark) :is(input.task-list-item-checkbox[data-task="\""],li.task-list-item[data-task="\""] > input.task-list-item-checkbox,li.task-list-item[data-task="\""] > label > input.task-list-item-checkbox,[class~="HyperMD-task-line"][data-task="\""] input.task-list-item-checkbox:not([data-task])),
-body:is(.theme-light,.theme-dark) :is(input.task-list-item-checkbox[data-task="l"],li.task-list-item[data-task="l"] > input.task-list-item-checkbox,li.task-list-item[data-task="l"] > label > input.task-list-item-checkbox,[class~="HyperMD-task-line"][data-task="l"] input.task-list-item-checkbox:not([data-task])),
-body:is(.theme-light,.theme-dark) :is(input.task-list-item-checkbox[data-task="b"],li.task-list-item[data-task="b"] > input.task-list-item-checkbox,li.task-list-item[data-task="b"] > label > input.task-list-item-checkbox,[class~="HyperMD-task-line"][data-task="b"] input.task-list-item-checkbox:not([data-task])),
-body:is(.theme-light,.theme-dark) :is(input.task-list-item-checkbox[data-task="i"],li.task-list-item[data-task="i"] > input.task-list-item-checkbox,li.task-list-item[data-task="i"] > label > input.task-list-item-checkbox,[class~="HyperMD-task-line"][data-task="i"] input.task-list-item-checkbox:not([data-task])),
-body:is(.theme-light,.theme-dark) :is(input.task-list-item-checkbox[data-task="S"],li.task-list-item[data-task="S"] > input.task-list-item-checkbox,li.task-list-item[data-task="S"] > label > input.task-list-item-checkbox,[class~="HyperMD-task-line"][data-task="S"] input.task-list-item-checkbox:not([data-task])),
-body:is(.theme-light,.theme-dark) :is(input.task-list-item-checkbox[data-task="I"],li.task-list-item[data-task="I"] > input.task-list-item-checkbox,li.task-list-item[data-task="I"] > label > input.task-list-item-checkbox,[class~="HyperMD-task-line"][data-task="I"] input.task-list-item-checkbox:not([data-task])),
-body:is(.theme-light,.theme-dark) :is(input.task-list-item-checkbox[data-task="p"],li.task-list-item[data-task="p"] > input.task-list-item-checkbox,li.task-list-item[data-task="p"] > label > input.task-list-item-checkbox,[class~="HyperMD-task-line"][data-task="p"] input.task-list-item-checkbox:not([data-task])),
-body:is(.theme-light,.theme-dark) :is(input.task-list-item-checkbox[data-task="c"],li.task-list-item[data-task="c"] > input.task-list-item-checkbox,li.task-list-item[data-task="c"] > label > input.task-list-item-checkbox,[class~="HyperMD-task-line"][data-task="c"] input.task-list-item-checkbox:not([data-task])),
-body:is(.theme-light,.theme-dark) :is(input.task-list-item-checkbox[data-task="f"],li.task-list-item[data-task="f"] > input.task-list-item-checkbox,li.task-list-item[data-task="f"] > label > input.task-list-item-checkbox,[class~="HyperMD-task-line"][data-task="f"] input.task-list-item-checkbox:not([data-task])),
-body:is(.theme-light,.theme-dark) :is(input.task-list-item-checkbox[data-task="k"],li.task-list-item[data-task="k"] > input.task-list-item-checkbox,li.task-list-item[data-task="k"] > label > input.task-list-item-checkbox,[class~="HyperMD-task-line"][data-task="k"] input.task-list-item-checkbox:not([data-task])),
-body:is(.theme-light,.theme-dark) :is(input.task-list-item-checkbox[data-task="w"],li.task-list-item[data-task="w"] > input.task-list-item-checkbox,li.task-list-item[data-task="w"] > label > input.task-list-item-checkbox,[class~="HyperMD-task-line"][data-task="w"] input.task-list-item-checkbox:not([data-task])),
-body:is(.theme-light,.theme-dark) :is(input.task-list-item-checkbox[data-task="u"],li.task-list-item[data-task="u"] > input.task-list-item-checkbox,li.task-list-item[data-task="u"] > label > input.task-list-item-checkbox,[class~="HyperMD-task-line"][data-task="u"] input.task-list-item-checkbox:not([data-task])),
-body:is(.theme-light,.theme-dark) :is(input.task-list-item-checkbox[data-task="d"],li.task-list-item[data-task="d"] > input.task-list-item-checkbox,li.task-list-item[data-task="d"] > label > input.task-list-item-checkbox,[class~="HyperMD-task-line"][data-task="d"] input.task-list-item-checkbox:not([data-task])),
-body:is(.theme-light,.theme-dark) :is(input.task-list-item-checkbox[data-task="n"],li.task-list-item[data-task="n"] > input.task-list-item-checkbox,li.task-list-item[data-task="n"] > label > input.task-list-item-checkbox,[class~="HyperMD-task-line"][data-task="n"] input.task-list-item-checkbox:not([data-task]))):hover {
-  background-color: var(--adw-hover) !important;
+body:is(.theme-light,.theme-dark) :is(input.task-list-item-checkbox:is([data-task="/"],[data-task="x"],[data-task="-"],[data-task=">"],[data-task="<"],[data-task="?"],[data-task="!"],[data-task="*"],[data-task="\""],[data-task="l"],[data-task="b"],[data-task="i"],[data-task="S"],[data-task="I"],[data-task="p"],[data-task="c"],[data-task="f"],[data-task="k"],[data-task="w"],[data-task="u"],[data-task="d"],[data-task="n"]),li.task-list-item:is([data-task="/"],[data-task="x"],[data-task="-"],[data-task=">"],[data-task="<"],[data-task="?"],[data-task="!"],[data-task="*"],[data-task="\""],[data-task="l"],[data-task="b"],[data-task="i"],[data-task="S"],[data-task="I"],[data-task="p"],[data-task="c"],[data-task="f"],[data-task="k"],[data-task="w"],[data-task="u"],[data-task="d"],[data-task="n"]) > input.task-list-item-checkbox,li.task-list-item:is([data-task="/"],[data-task="x"],[data-task="-"],[data-task=">"],[data-task="<"],[data-task="?"],[data-task="!"],[data-task="*"],[data-task="\""],[data-task="l"],[data-task="b"],[data-task="i"],[data-task="S"],[data-task="I"],[data-task="p"],[data-task="c"],[data-task="f"],[data-task="k"],[data-task="w"],[data-task="u"],[data-task="d"],[data-task="n"]) > label > input.task-list-item-checkbox,[class~="HyperMD-task-line"]:is([data-task="/"],[data-task="x"],[data-task="-"],[data-task=">"],[data-task="<"],[data-task="?"],[data-task="!"],[data-task="*"],[data-task="\""],[data-task="l"],[data-task="b"],[data-task="i"],[data-task="S"],[data-task="I"],[data-task="p"],[data-task="c"],[data-task="f"],[data-task="k"],[data-task="w"],[data-task="u"],[data-task="d"],[data-task="n"]) input.task-list-item-checkbox:not([data-task])):hover {
+  background-color: var(--adw-hover);
 }
 
-:is(body:is(.theme-light,.theme-dark) :is(input.task-list-item-checkbox[data-task="/"],li.task-list-item[data-task="/"] > input.task-list-item-checkbox,li.task-list-item[data-task="/"] > label > input.task-list-item-checkbox,[class~="HyperMD-task-line"][data-task="/"] input.task-list-item-checkbox:not([data-task])),
-body:is(.theme-light,.theme-dark) :is(input.task-list-item-checkbox[data-task="x"],li.task-list-item[data-task="x"] > input.task-list-item-checkbox,li.task-list-item[data-task="x"] > label > input.task-list-item-checkbox,[class~="HyperMD-task-line"][data-task="x"] input.task-list-item-checkbox:not([data-task])),
-body:is(.theme-light,.theme-dark) :is(input.task-list-item-checkbox[data-task="-"],li.task-list-item[data-task="-"] > input.task-list-item-checkbox,li.task-list-item[data-task="-"] > label > input.task-list-item-checkbox,[class~="HyperMD-task-line"][data-task="-"] input.task-list-item-checkbox:not([data-task])),
-body:is(.theme-light,.theme-dark) :is(input.task-list-item-checkbox[data-task=">"],li.task-list-item[data-task=">"] > input.task-list-item-checkbox,li.task-list-item[data-task=">"] > label > input.task-list-item-checkbox,[class~="HyperMD-task-line"][data-task=">"] input.task-list-item-checkbox:not([data-task])),
-body:is(.theme-light,.theme-dark) :is(input.task-list-item-checkbox[data-task="<"],li.task-list-item[data-task="<"] > input.task-list-item-checkbox,li.task-list-item[data-task="<"] > label > input.task-list-item-checkbox,[class~="HyperMD-task-line"][data-task="<"] input.task-list-item-checkbox:not([data-task])),
-body:is(.theme-light,.theme-dark) :is(input.task-list-item-checkbox[data-task="?"],li.task-list-item[data-task="?"] > input.task-list-item-checkbox,li.task-list-item[data-task="?"] > label > input.task-list-item-checkbox,[class~="HyperMD-task-line"][data-task="?"] input.task-list-item-checkbox:not([data-task])),
-body:is(.theme-light,.theme-dark) :is(input.task-list-item-checkbox[data-task="!"],li.task-list-item[data-task="!"] > input.task-list-item-checkbox,li.task-list-item[data-task="!"] > label > input.task-list-item-checkbox,[class~="HyperMD-task-line"][data-task="!"] input.task-list-item-checkbox:not([data-task])),
-body:is(.theme-light,.theme-dark) :is(input.task-list-item-checkbox[data-task="*"],li.task-list-item[data-task="*"] > input.task-list-item-checkbox,li.task-list-item[data-task="*"] > label > input.task-list-item-checkbox,[class~="HyperMD-task-line"][data-task="*"] input.task-list-item-checkbox:not([data-task])),
-body:is(.theme-light,.theme-dark) :is(input.task-list-item-checkbox[data-task="\""],li.task-list-item[data-task="\""] > input.task-list-item-checkbox,li.task-list-item[data-task="\""] > label > input.task-list-item-checkbox,[class~="HyperMD-task-line"][data-task="\""] input.task-list-item-checkbox:not([data-task])),
-body:is(.theme-light,.theme-dark) :is(input.task-list-item-checkbox[data-task="l"],li.task-list-item[data-task="l"] > input.task-list-item-checkbox,li.task-list-item[data-task="l"] > label > input.task-list-item-checkbox,[class~="HyperMD-task-line"][data-task="l"] input.task-list-item-checkbox:not([data-task])),
-body:is(.theme-light,.theme-dark) :is(input.task-list-item-checkbox[data-task="b"],li.task-list-item[data-task="b"] > input.task-list-item-checkbox,li.task-list-item[data-task="b"] > label > input.task-list-item-checkbox,[class~="HyperMD-task-line"][data-task="b"] input.task-list-item-checkbox:not([data-task])),
-body:is(.theme-light,.theme-dark) :is(input.task-list-item-checkbox[data-task="i"],li.task-list-item[data-task="i"] > input.task-list-item-checkbox,li.task-list-item[data-task="i"] > label > input.task-list-item-checkbox,[class~="HyperMD-task-line"][data-task="i"] input.task-list-item-checkbox:not([data-task])),
-body:is(.theme-light,.theme-dark) :is(input.task-list-item-checkbox[data-task="S"],li.task-list-item[data-task="S"] > input.task-list-item-checkbox,li.task-list-item[data-task="S"] > label > input.task-list-item-checkbox,[class~="HyperMD-task-line"][data-task="S"] input.task-list-item-checkbox:not([data-task])),
-body:is(.theme-light,.theme-dark) :is(input.task-list-item-checkbox[data-task="I"],li.task-list-item[data-task="I"] > input.task-list-item-checkbox,li.task-list-item[data-task="I"] > label > input.task-list-item-checkbox,[class~="HyperMD-task-line"][data-task="I"] input.task-list-item-checkbox:not([data-task])),
-body:is(.theme-light,.theme-dark) :is(input.task-list-item-checkbox[data-task="p"],li.task-list-item[data-task="p"] > input.task-list-item-checkbox,li.task-list-item[data-task="p"] > label > input.task-list-item-checkbox,[class~="HyperMD-task-line"][data-task="p"] input.task-list-item-checkbox:not([data-task])),
-body:is(.theme-light,.theme-dark) :is(input.task-list-item-checkbox[data-task="c"],li.task-list-item[data-task="c"] > input.task-list-item-checkbox,li.task-list-item[data-task="c"] > label > input.task-list-item-checkbox,[class~="HyperMD-task-line"][data-task="c"] input.task-list-item-checkbox:not([data-task])),
-body:is(.theme-light,.theme-dark) :is(input.task-list-item-checkbox[data-task="f"],li.task-list-item[data-task="f"] > input.task-list-item-checkbox,li.task-list-item[data-task="f"] > label > input.task-list-item-checkbox,[class~="HyperMD-task-line"][data-task="f"] input.task-list-item-checkbox:not([data-task])),
-body:is(.theme-light,.theme-dark) :is(input.task-list-item-checkbox[data-task="k"],li.task-list-item[data-task="k"] > input.task-list-item-checkbox,li.task-list-item[data-task="k"] > label > input.task-list-item-checkbox,[class~="HyperMD-task-line"][data-task="k"] input.task-list-item-checkbox:not([data-task])),
-body:is(.theme-light,.theme-dark) :is(input.task-list-item-checkbox[data-task="w"],li.task-list-item[data-task="w"] > input.task-list-item-checkbox,li.task-list-item[data-task="w"] > label > input.task-list-item-checkbox,[class~="HyperMD-task-line"][data-task="w"] input.task-list-item-checkbox:not([data-task])),
-body:is(.theme-light,.theme-dark) :is(input.task-list-item-checkbox[data-task="u"],li.task-list-item[data-task="u"] > input.task-list-item-checkbox,li.task-list-item[data-task="u"] > label > input.task-list-item-checkbox,[class~="HyperMD-task-line"][data-task="u"] input.task-list-item-checkbox:not([data-task])),
-body:is(.theme-light,.theme-dark) :is(input.task-list-item-checkbox[data-task="d"],li.task-list-item[data-task="d"] > input.task-list-item-checkbox,li.task-list-item[data-task="d"] > label > input.task-list-item-checkbox,[class~="HyperMD-task-line"][data-task="d"] input.task-list-item-checkbox:not([data-task])),
-body:is(.theme-light,.theme-dark) :is(input.task-list-item-checkbox[data-task="n"],li.task-list-item[data-task="n"] > input.task-list-item-checkbox,li.task-list-item[data-task="n"] > label > input.task-list-item-checkbox,[class~="HyperMD-task-line"][data-task="n"] input.task-list-item-checkbox:not([data-task]))):focus-visible {
+body:is(.theme-light,.theme-dark) :is(input.task-list-item-checkbox:is([data-task="/"],[data-task="x"],[data-task="-"],[data-task=">"],[data-task="<"],[data-task="?"],[data-task="!"],[data-task="*"],[data-task="\""],[data-task="l"],[data-task="b"],[data-task="i"],[data-task="S"],[data-task="I"],[data-task="p"],[data-task="c"],[data-task="f"],[data-task="k"],[data-task="w"],[data-task="u"],[data-task="d"],[data-task="n"]),li.task-list-item:is([data-task="/"],[data-task="x"],[data-task="-"],[data-task=">"],[data-task="<"],[data-task="?"],[data-task="!"],[data-task="*"],[data-task="\""],[data-task="l"],[data-task="b"],[data-task="i"],[data-task="S"],[data-task="I"],[data-task="p"],[data-task="c"],[data-task="f"],[data-task="k"],[data-task="w"],[data-task="u"],[data-task="d"],[data-task="n"]) > input.task-list-item-checkbox,li.task-list-item:is([data-task="/"],[data-task="x"],[data-task="-"],[data-task=">"],[data-task="<"],[data-task="?"],[data-task="!"],[data-task="*"],[data-task="\""],[data-task="l"],[data-task="b"],[data-task="i"],[data-task="S"],[data-task="I"],[data-task="p"],[data-task="c"],[data-task="f"],[data-task="k"],[data-task="w"],[data-task="u"],[data-task="d"],[data-task="n"]) > label > input.task-list-item-checkbox,[class~="HyperMD-task-line"]:is([data-task="/"],[data-task="x"],[data-task="-"],[data-task=">"],[data-task="<"],[data-task="?"],[data-task="!"],[data-task="*"],[data-task="\""],[data-task="l"],[data-task="b"],[data-task="i"],[data-task="S"],[data-task="I"],[data-task="p"],[data-task="c"],[data-task="f"],[data-task="k"],[data-task="w"],[data-task="u"],[data-task="d"],[data-task="n"]) input.task-list-item-checkbox:not([data-task])):focus-visible {
   outline: 2px solid var(--adw-focus);
   outline-offset: 2px;
 }
@@ -1611,8 +1524,9 @@ body:is(.theme-light,.theme-dark) .markdown-rendered li.task-list-item:has(> ul,
 }
 
 @media (forced-colors: active) {
-  body:is(.theme-light,.theme-dark) input.task-list-item-checkbox[data-task]::after {
-    background: CanvasText !important;
+  body:is(.theme-light,.theme-dark) :is(input.task-list-item-checkbox:is([data-task="/"],[data-task="x"],[data-task="-"],[data-task=">"],[data-task="<"],[data-task="?"],[data-task="!"],[data-task="*"],[data-task="\""],[data-task="l"],[data-task="b"],[data-task="i"],[data-task="S"],[data-task="I"],[data-task="p"],[data-task="c"],[data-task="f"],[data-task="k"],[data-task="w"],[data-task="u"],[data-task="d"],[data-task="n"]),li.task-list-item:is([data-task="/"],[data-task="x"],[data-task="-"],[data-task=">"],[data-task="<"],[data-task="?"],[data-task="!"],[data-task="*"],[data-task="\""],[data-task="l"],[data-task="b"],[data-task="i"],[data-task="S"],[data-task="I"],[data-task="p"],[data-task="c"],[data-task="f"],[data-task="k"],[data-task="w"],[data-task="u"],[data-task="d"],[data-task="n"]) > input.task-list-item-checkbox,li.task-list-item:is([data-task="/"],[data-task="x"],[data-task="-"],[data-task=">"],[data-task="<"],[data-task="?"],[data-task="!"],[data-task="*"],[data-task="\""],[data-task="l"],[data-task="b"],[data-task="i"],[data-task="S"],[data-task="I"],[data-task="p"],[data-task="c"],[data-task="f"],[data-task="k"],[data-task="w"],[data-task="u"],[data-task="d"],[data-task="n"]) > label > input.task-list-item-checkbox,[class~="HyperMD-task-line"]:is([data-task="/"],[data-task="x"],[data-task="-"],[data-task=">"],[data-task="<"],[data-task="?"],[data-task="!"],[data-task="*"],[data-task="\""],[data-task="l"],[data-task="b"],[data-task="i"],[data-task="S"],[data-task="I"],[data-task="p"],[data-task="c"],[data-task="f"],[data-task="k"],[data-task="w"],[data-task="u"],[data-task="d"],[data-task="n"]) input.task-list-item-checkbox:not([data-task]))::after {
+    --adw-task-glyph-color: CanvasText;
+
     forced-color-adjust: none;
   }
 }
@@ -1772,7 +1686,7 @@ body .metadata-container .multi-select-pill-content {
 
 @media print {
   body .metadata-container .metadata-property {
-    break-inside: avoid;
+    page-break-inside: avoid;
   }
 }
 
@@ -1797,13 +1711,13 @@ body .metadata-container .metadata-property:hover {
 }
 
 /* Same continuous surface for icon, name and value, including hover/focus.
-   !important is limited to this background reset because app.css may use
-   more-specific input rules. Do not blanket-reset checkboxes or date buttons. */
+   Scoped resets complement the metadata input variables. Do not blanket-reset
+   checkboxes or date buttons. */
 
 body .metadata-container .metadata-property :is(.metadata-property-key, .metadata-property-icon, .metadata-property-key-input, .metadata-property-value, .metadata-input-text, .metadata-input-longtext, .multi-select-container, .multi-select-input) {
-  background: transparent !important;
+  background: transparent;
   border-color: transparent;
-  box-shadow: none !important;
+  box-shadow: none;
 }
 
 @media (prefers-contrast: more) {
@@ -1829,7 +1743,7 @@ body .metadata-container .metadata-properties {
 /* Properties: hide type icons entirely and let the key/value layout breathe. */
 
 body .metadata-container .metadata-property-icon {
-  display: var(--adw-property-icon-display, none) !important;
+  display: var(--adw-property-icon-display, none);
 }
 
 body .metadata-container .metadata-property-icon:hover {
@@ -1837,11 +1751,11 @@ body .metadata-container .metadata-property-icon:hover {
 }
 
 body .metadata-container .metadata-property-key {
-  gap: var(--adw-property-key-gap, 0) !important;
+  gap: var(--adw-property-key-gap, 0);
 }
 
 body .metadata-container .metadata-property-key-input {
-  padding-inline-start: var(--adw-property-key-inset, 0) !important;
+  padding-inline-start: var(--adw-property-key-inset, 0);
 }
 
 body .metadata-container .metadata-property-key-input:focus {
@@ -2314,13 +2228,13 @@ body:is(.theme-light,.theme-dark) .markdown-rendered li.task-list-item:is([data-
 
 body:not(.is-mobile, .adw-show-indentation-guides) .workspace .nav-folder-children,
 body:not(.is-mobile, .adw-show-indentation-guides) .workspace .tree-item-children {
-  border-inline-start: 0 !important;
-  box-shadow: none !important;
+  border-inline-start: 0;
+  box-shadow: none;
 }
 
 body:not(.is-mobile) .workspace .nav-folder-children {
-  margin-inline-start: 0 !important;
-  padding-inline-start: 14px !important;
+  margin-inline-start: 0;
+  padding-inline-start: var(--nav-item-children-padding-left);
 }
 
 /* Top-right menu: use a GNOME-style hamburger instead of the vertical dots. */
@@ -2593,7 +2507,7 @@ body:is(.theme-light,.theme-dark) .markdown-source-view.mod-cm6 :is(.cm-link,.cm
 /* Keep the folder depth and expander behavior. Inset the whole file tree. */
 
 body:not(.is-mobile) .workspace .mod-left-split .nav-files-container {
-  padding-inline: 20px 12px !important;
+  padding-inline: 20px 12px;
   padding-block-start: 10px;
   box-sizing: border-box;
 }
@@ -2604,7 +2518,7 @@ body:not(.is-mobile) .workspace .mod-root .workspace-leaf {
   container-type: inline-size;
 }
 
-body:is(.theme-light,.theme-dark) .metadata-container .metadata-property:not([data-property-key="tags"]) {
+body:is(.theme-light,.theme-dark) .metadata-container .metadata-property:not([data-property-key="tags"]) :is(.multi-select-container,.multi-select-pill) {
   --pill-background: transparent;
   --pill-background-hover: transparent;
   --pill-border-width: 0px;
@@ -2612,7 +2526,7 @@ body:is(.theme-light,.theme-dark) .metadata-container .metadata-property:not([da
   --pill-padding-y: 1px;
 }
 
-body:is(.theme-light,.theme-dark) .metadata-container .metadata-property[data-property-key="tags"] {
+body:is(.theme-light,.theme-dark) .metadata-container .metadata-property[data-property-key="tags"] :is(.multi-select-container,.multi-select-pill) {
   --pill-background: var(--adw-tag-fill);
   --pill-background-hover: var(--adw-tag-fill-hover);
   --pill-color: var(--adw-tag-fg);
@@ -2846,10 +2760,10 @@ body:not(.is-mobile) .workspace .mod-left-split .nav-files-container > .nav-fold
  * whichever left/right buttons happen to be visible. */
 
 body:not(.is-mobile) .workspace .mod-root .view-header:has(> .view-header-title-container) {
-  display: grid;
+  display: var(--adw-header-layout, grid);
   grid-template-columns: minmax(0, 1fr) minmax(0, 3fr) minmax(0, 1fr);
   align-items: center;
-  column-gap: 8px;
+  gap: 0 8px;
 }
 
 body:not(.is-mobile) .workspace .mod-root .view-header > .view-header-nav-buttons {
@@ -2898,8 +2812,8 @@ body:not(.is-mobile) .workspace .mod-root .view-header > .view-actions {
 }
 
 @container (max-width: 540px) {
-  body:not(.is-mobile) .workspace .mod-root .view-header:has(> .view-header-title-container) {
-    display: flex;
+  body:not(.is-mobile) .workspace .mod-root .view-header {
+    --adw-header-layout: flex;
   }
 
   body:not(.is-mobile) .workspace .mod-root .view-header > .view-header-title-container {
@@ -2927,18 +2841,17 @@ body:not(.is-mobile) .workspace .mod-root .workspace-tab-header-tab-list {
 
 body:not(.is-mobile) .workspace .mod-root .workspace-tab-header-new-tab {
   right: 42px;
-  margin: 0 !important;
+  margin: 0;
 }
 
 body:not(.is-mobile) .workspace .mod-root .workspace-tabs:not(.mod-stacked) > .workspace-tab-header-container > .workspace-tab-header-new-tab {
-  margin-inline-start: auto;
   flex: 0 0 auto;
   align-self: center;
 }
 
 body:not(.is-mobile) .workspace .mod-root .workspace-tab-header-tab-list {
   right: 8px;
-  margin: 0 !important;
+  margin: 0;
 }
 
 body:not(.is-mobile) .workspace .mod-root .workspace-tab-header-container > .workspace-tab-header-tab-list {
@@ -2947,7 +2860,7 @@ body:not(.is-mobile) .workspace .mod-root .workspace-tab-header-container > .wor
 }
 
 body:is(.theme-light,.theme-dark) .metadata-container .metadata-property:not([data-property-key="tags"]) .multi-select-pill {
-  background: transparent !important;
+  background: var(--pill-background, transparent);
   border: 0;
   box-shadow: none;
   padding: 1px 2px;
@@ -2963,7 +2876,7 @@ body:is(.theme-light,.theme-dark) .metadata-container .metadata-property:not([da
 }
 
 body:is(.theme-light,.theme-dark) .metadata-container .metadata-property[data-property-key="tags"] .multi-select-pill {
-  background: var(--adw-tag-fill) !important;
+  background: var(--pill-background, var(--adw-tag-fill));
   color: var(--adw-tag-fg);
 
   --pill-color: var(--adw-tag-fg);
@@ -2977,7 +2890,7 @@ body:is(.theme-light,.theme-dark) .metadata-container .metadata-property[data-pr
 }
 
 body:is(.theme-light,.theme-dark) .metadata-container .metadata-property:not([data-property-key="tags"]) .multi-select-pill:hover {
-  background: transparent !important;
+  background: var(--pill-background-hover, transparent);
   border: 0;
   box-shadow: none;
   padding: 1px 2px;
@@ -2985,7 +2898,7 @@ body:is(.theme-light,.theme-dark) .metadata-container .metadata-property:not([da
 }
 
 body:is(.theme-light,.theme-dark) .metadata-container .metadata-property[data-property-key="tags"] .multi-select-pill:hover {
-  background: var(--adw-tag-fill-hover) !important;
+  background: var(--pill-background-hover, var(--adw-tag-fill-hover));
 }
 
 body:is(.theme-light,.theme-dark) .metadata-container .metadata-property[data-property-key="tags"] :is(.multi-select-pill-content,.multi-select-pill-remove-button,a) {
@@ -3003,7 +2916,7 @@ body:not(.is-mobile) .workspace-sidedock-vault-profile .workspace-drawer-vault-n
 }
 
 body:is(.theme-light, .theme-dark) .bases-table-header-icon {
-  display: var(--bases-table-header-icon-display) !important;
+  display: var(--bases-table-header-icon-display);
 }
 
 /* 19 — Optional Style Settings controls. Default values are the original layout. */
