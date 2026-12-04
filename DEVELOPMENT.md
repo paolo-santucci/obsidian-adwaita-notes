@@ -158,6 +158,14 @@ Other prior lint fixes include one declaration per line, short hexadecimal notat
 
 Browser-feature warnings for multicolumn/gap, text decoration and clip-path warrant checking on supported engines, not blindly deleting the associated rules. Warnings are non-blocking under the current community review policy, but new warnings should be explained and evaluated. Do not promise zero errors until the exact candidate has been linted.
 
+### 5.3 Audit optimization branch (2026-12-04)
+
+- Identical SVG URL payloads are shared through private `--adw-shared-svg-*` tokens defined on the themed body. The original property-specific aliases remain on their existing selectors. Only URL-safe punctuation and spaces are decoded in the quoted data URLs; the decoded artwork is unchanged. Keep attribution and the embedded-only asset contract. Regression: compare decoded SVG mappings before/after, then check file tree, task markers and mapped toolbar icons in both themes and on mobile.
+- File-tree `.base` and `.canvas` rules combine the two equivalent `data-path` locations with `:is(.nav-file-title,.nav-file)`, preserving specificity and the existing plugin-icon guard. Regression: test both wrapper and title paths, nested folders, extension-specific icons, and existing plugin-provided icons. Keep the remaining relational guards until a real DOM test supports removing them.
+- Properties and Bases type icons remain hidden by default. When the Style Settings preference is enabled, use Obsidian’s original SVGs, never the Adwaita replacement masks. The icon mapping excludes descendants of `.metadata-property-icon` and `.bases-table-header-icon` with a zero-specificity `:where()` guard, including when nested in a mapped UI region. Regression: toggle icons off/on/off, test note Properties, the Properties sidebar and Bases; check SVG paths remain visible and original controls still function. Generic application menu icons retain their existing styling.
+- Keep the existing `!important` declarations and compatibility resets until computed-style and runtime regression evidence supports removal. No scanner warning is suppressed. The audited baseline is 27 important declarations and 12 relational selectors; this change reduces the latter to 10. A fresh audit and real-app visual checks are still required.
+- Version metadata is synchronized to the existing manifest version (1.0.3), without inventing historical compatibility entries for 1.0.1 or 1.0.2. Use the existing version-bump script for the next release.
+
 ## 6. Development workflow and regression tests
 
 ### 6.1 Local setup
