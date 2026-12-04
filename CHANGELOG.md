@@ -6,7 +6,9 @@ All notable changes are documented here. Versions follow [Semantic Versioning](h
 
 ### Changed
 - Deduplicate identical embedded SVGs and reduce data URI encoding overhead without changing decoded artwork.
-- Consolidate equivalent file-type icon selectors while retaining the plugin-icon guard.
+- Consolidate file-tree and task selectors, reducing relational guards from twelve to five and eliminating redundant placeholder glyph assets.
+- Replace important declarations with normal scoped rules and component-local input, checkbox and pill tokens.
+- Use print-specific pagination alias and grid gap shorthand; document justified remaining compatibility warnings.
 - Preserve original Obsidian Properties and Bases type icons when enabled; they remain hidden by default.
 
 ### Fixed
