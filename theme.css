@@ -658,7 +658,6 @@ body:is(.theme-light, .theme-dark) {
   --indentation-guide-width-active: var(--adw-guide-width, 0px);
   --indentation-guide-color: var(--adw-guide-color, transparent);
   --indentation-guide-color-active: var(--adw-guide-color, transparent);
-  --nav-item-children-padding-left: 14px;
   --nav-collapse-icon-color: var(--adw-muted);
   --nav-collapse-icon-color-collapsed: var(--adw-muted);
   --input-height: 34px;
@@ -1599,7 +1598,6 @@ body:is(.theme-light,.theme-dark):not(.is-mobile) {
   --nav-item-size: 14px;
   --nav-item-padding: 7px 10px;
   --nav-item-radius: 8px;
-  --nav-item-children-padding-left: 12px;
   --font-ui-small: 13px;
   --font-ui-medium: 14px;
   --input-height: 34px;
@@ -2243,32 +2241,24 @@ body:is(.theme-light,.theme-dark) .markdown-rendered li.task-list-item:is([data-
   color: var(--text-muted);
 }
 
-/* File tree: remove indentation guide marks/lines, keep nesting and expanders. */
+/* File explorer: leave the core tree geometry and inline row offsets
+ * in charge. Only the guide width/color tokens control guide visibility.
+ * Keep the existing child-padding fallback in non-file navigation trees. */
+body:is(.theme-light,.theme-dark) .tree-item-children:not(.nav-files-container *) {
+  --nav-item-children-padding-left: 14px;
+}
 
-body:not(.is-mobile, .adw-show-indentation-guides) .workspace .nav-folder-children,
-body:not(.is-mobile, .adw-show-indentation-guides) .workspace .tree-item-children {
+body:is(.theme-light,.theme-dark):not(.is-mobile) .tree-item-children:not(.nav-files-container *) {
+  --nav-item-children-padding-left: 12px;
+}
+
+body:not(.is-mobile, .adw-show-indentation-guides) .workspace .tree-item-children:not(.nav-files-container *) {
   border-inline-start: 0;
   box-shadow: none;
 }
 
-/* File explorer: keep the guide under the parent expander, not the
- * next-level expander. Preserve the 14px nesting step in either state.
- * The desktop offset is calibrated from the 1.16.0 GNOME screenshot. */
-body:is(.theme-light,.theme-dark) .nav-files-container {
-  --adw-tree-indent: 14px;
-  --adw-tree-guide-offset: 0px;
-  --nav-item-children-margin-start: var(--adw-tree-guide-offset);
-  --nav-item-children-padding-start: calc(var(--adw-tree-indent) - var(--nav-item-children-margin-start) - var(--nav-indentation-guide-width));
-}
-
-body:is(.theme-light,.theme-dark).adw-show-indentation-guides:not(.is-mobile) .nav-files-container {
-  --adw-tree-guide-offset: -2px;
-}
-
-body:is(.theme-light,.theme-dark) .nav-files-container .nav-folder:not(.mod-root) > .nav-folder-children {
-  margin-inline-start: var(--nav-item-children-margin-start);
-  border-inline-start: var(--nav-indentation-guide-width) solid var(--nav-indentation-guide-color);
-  padding-inline-start: var(--nav-item-children-padding-start);
+body:is(.theme-light,.theme-dark):not(.is-mobile) .nav-files-container {
+  --nav-item-padding: 7px var(--size-4-2);
 }
 
 /* Top-right menu: use a GNOME-style hamburger instead of the vertical dots. */
@@ -2448,16 +2438,6 @@ body .metadata-container .metadata-properties > .metadata-property:only-child {
   body:not(.is-mobile) .workspace .mod-root .markdown-reading-view {
     background-color: #fff;
   }
-}
-
-body.is-mobile .nav-files-container > .nav-folder.mod-root,
-body.is-mobile .nav-files-container > .nav-folder.mod-root > .nav-folder-children {
-  margin-inline-start: 0;
-  padding-inline-start: 0;
-}
-
-body.is-mobile .nav-files-container > .nav-folder.mod-root > .nav-folder-children {
-  border-inline-start-width: 0;
 }
 
 /* Make the upper sidebar toolbars legible as groups, not bare tiny glyphs. */
@@ -2775,20 +2755,6 @@ body:is(.theme-light,.theme-dark) .markdown-source-view.mod-cm6 :is(.cm-link,.cm
 
 body:is(.theme-light,.theme-dark) .markdown-source-view.mod-cm6 :is(.cm-link,.cm-hmd-internal-link,.cm-url):is(:hover,:focus-visible) .cm-underline {
   text-decoration-line: underline;
-}
-
-/* The root wrapper can have a negative margin in Obsidian. Neutralize it
- * without touching the recursive indentation of actual subfolders. */
-
-body:not(.is-mobile) .workspace .mod-left-split .nav-files-container > .nav-folder.mod-root {
-  margin-inline-start: 0;
-  padding-inline-start: 0;
-}
-
-body:not(.is-mobile) .workspace .mod-left-split .nav-files-container > .nav-folder.mod-root > .nav-folder-children {
-  margin-inline-start: 0;
-  padding-inline-start: 0;
-  border-inline-start-width: 0;
 }
 
 /* Center title/breadcrumbs between balanced action areas, not just between
