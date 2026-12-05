@@ -2,6 +2,20 @@
 
 All notable changes are documented here. Versions follow [Semantic Versioning](https://semver.org/).
 
+## 1.0.4 — 2026-12-05
+
+### Changed
+- Deduplicate identical embedded SVGs and reduce data URI encoding overhead without changing decoded artwork.
+- Consolidate file-tree and task selectors, reducing relational guards from twelve to five and eliminating redundant placeholder glyph assets.
+- Replace important declarations with normal scoped rules and component-local input, checkbox and pill tokens.
+- Use print-specific pagination alias and grid gap shorthand; document justified remaining compatibility warnings.
+- Preserve original Obsidian Properties and Bases type icons when enabled; they remain hidden by default.
+
+### Fixed
+- Restore native file-tree indentation geometry, remove desktop container/row geometry conflicts during tree rebuilds, and keep the guide border width independent of visibility. Preserve the native 24px leading row padding in four-value desktop and mobile navigation shorthands to prevent core tree rebuilds from shifting rows left.
+- Scope the Reading View task guide offset to checkbox parents; retain ordinary list guide behavior.
+- Synchronize CSS header and development metadata with the existing manifest version.
+
 ## 1.0.0 — Release
 
 ### Added
