@@ -228,10 +228,6 @@ body {
   padding: 6px 6px 4px;
 }
 
-.nav-files-container {
-  padding: 4px 6px 8px;
-}
-
 .nav-folder-title,
 .nav-file-title,
 .tree-item-self {
@@ -906,6 +902,7 @@ body.is-mobile {
 }
 
 body.is-mobile .nav-files-container {
+  padding-block: 4px 8px;
   padding-inline: 16px 12px;
   box-sizing: border-box;
 }
@@ -1843,10 +1840,6 @@ body:not(.is-mobile) .workspace .nav-header {
   padding: 6px 8px 8px;
 }
 
-body:not(.is-mobile) .workspace .nav-files-container {
-  padding: 6px 8px 12px;
-}
-
 body:not(.is-mobile) .workspace .workspace-leaf-resize-handle {
   border-color: var(--adw-pane-edge);
 }
@@ -2257,8 +2250,12 @@ body:not(.is-mobile, .adw-show-indentation-guides) .workspace .tree-item-childre
   box-shadow: none;
 }
 
+/* Desktop explorer: use native container geometry and the core row padding
+ * variable. Keep the 1px guide border in the layout even when transparent,
+ * so toggling visibility cannot change the measured indentation. */
 body:is(.theme-light,.theme-dark):not(.is-mobile) .nav-files-container {
   --nav-item-padding: 7px var(--size-4-2);
+  --nav-indentation-guide-width: 1px;
 }
 
 /* Top-right menu: use a GNOME-style hamburger instead of the vertical dots. */
@@ -2301,11 +2298,7 @@ body:not(.is-mobile) .workspace :is(.nav-buttons-container,.view-actions,.view-h
 }
 
 body:not(.is-mobile) .workspace .nav-files-container :is(.nav-folder-title,.nav-file-title) {
-  min-height: 32px;
-  padding-block: 6px;
-  padding-inline-end: 8px;
   border-radius: 8px;
-  font-size: 14px;
   color: var(--adw-fg);
 }
 
@@ -2517,14 +2510,6 @@ body:is(.theme-light,.theme-dark) .markdown-source-view.mod-cm6 :is(.cm-link,.cm
 }
 
 /* 16 — GNOME chrome, real Adwaita assets and alternative task states (0.6.0). */
-
-/* Keep the folder depth and expander behavior. Inset the whole file tree. */
-
-body:not(.is-mobile) .workspace .mod-left-split .nav-files-container {
-  padding-inline: 20px 12px;
-  padding-block-start: 10px;
-  box-sizing: border-box;
-}
 
 /* With narrow splits fall back to the original flex layout. */
 
