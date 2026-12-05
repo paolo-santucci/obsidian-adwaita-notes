@@ -897,7 +897,8 @@ input[type="checkbox"]:focus-visible {
 
 body.is-mobile {
   --input-height: 42px;
-  --nav-item-padding: 10px 8px;
+  /* Preserve the leading expander inset when core rebuilds tree rows. */
+  --nav-item-padding: 10px 8px 10px 24px;
   --font-ui-medium: 15px;
 }
 
