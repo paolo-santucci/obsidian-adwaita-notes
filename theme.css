@@ -2251,18 +2251,23 @@ body:not(.is-mobile, .adw-show-indentation-guides) .workspace .tree-item-childre
   box-shadow: none;
 }
 
-/* File explorer: keep each nesting step stable when guides are toggled.
- * Reserve the expander axis with a local margin, and deduct the visible
- * border from the remaining indentation rather than shifting child rows. */
+/* File explorer: keep the guide under the parent expander, not the
+ * next-level expander. Preserve the 14px nesting step in either state.
+ * The desktop offset is calibrated from the 1.16.0 GNOME screenshot. */
 body:is(.theme-light,.theme-dark) .nav-files-container {
   --adw-tree-indent: 14px;
-  --adw-tree-guide-offset: 8px;
+  --adw-tree-guide-offset: 0px;
   --nav-item-children-margin-start: var(--adw-tree-guide-offset);
   --nav-item-children-padding-start: calc(var(--adw-tree-indent) - var(--nav-item-children-margin-start) - var(--nav-indentation-guide-width));
 }
 
+body:is(.theme-light,.theme-dark).adw-show-indentation-guides:not(.is-mobile) .nav-files-container {
+  --adw-tree-guide-offset: -2px;
+}
+
 body:is(.theme-light,.theme-dark) .nav-files-container .nav-folder:not(.mod-root) > .nav-folder-children {
   margin-inline-start: var(--nav-item-children-margin-start);
+  border-inline-start: var(--nav-indentation-guide-width) solid var(--nav-indentation-guide-color);
   padding-inline-start: var(--nav-item-children-padding-start);
 }
 
@@ -2443,10 +2448,6 @@ body .metadata-container .metadata-properties > .metadata-property:only-child {
   body:not(.is-mobile) .workspace .mod-root .markdown-reading-view {
     background-color: #fff;
   }
-}
-
-body:not(.is-mobile) .workspace .nav-files-container .nav-folder-children {
-  border-inline-start-color: var(--nav-indentation-guide-color);
 }
 
 body.is-mobile .nav-files-container > .nav-folder.mod-root,
