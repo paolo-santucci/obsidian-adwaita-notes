@@ -12,7 +12,7 @@ All notable changes are documented here. Versions follow [Semantic Versioning](h
 - Preserve original Obsidian Properties and Bases type icons when enabled; they remain hidden by default.
 
 ### Fixed
-- Correct file-tree guide geometry beneath parent expanders and scope the Reading View task guide offset to checkbox parents; retain ordinary list guide behavior.
+- Restore native file-tree indentation geometry and scope the Reading View task guide offset to checkbox parents; retain ordinary list guide behavior.
 - Synchronize CSS header and development metadata with the existing manifest version.
 
 ## 1.0.0 — Release
