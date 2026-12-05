@@ -182,6 +182,12 @@ Manual feedback on the optimization branch: guides looked slightly misaligned in
 
 References: [Obsidian Navigation variables](https://github.com/obsidianmd/obsidian-developer-docs/blob/main/en/Reference/CSS%20variables/Components/Navigation.md) and [Indentation guides variables](https://github.com/obsidianmd/obsidian-developer-docs/blob/main/en/Reference/CSS%20variables/Components/Indentation%20guides.md).
 
+### 5.5 Release candidate 1.0.4 (2026-12-05)
+
+- Maintainer confirmed the corrected desktop file explorer is finally aligned after the measured 24px leading-inset fix (`cb9e2a7`). Earlier manual feedback confirmed Reading View checklist guides and ordinary list alignment; the rest of the theme was reported OK before the final tree iterations. Record this as Linux/GNOME Obsidian 1.16.0 light-mode feedback, not full cross-platform certification.
+- Prepare version 1.0.4 using the transformations in `scripts/version-bump.mjs`: manifest, compatibility map, package and lock metadata, and CSS header agree. Preserve the existing 1.16.0 minimum and 512 × 288 PNG preview. No style changes in this version bump.
+- Release gate: final dark-mode and mobile checks remain unverified. Keep release candidate unpublished until those checks and an exact candidate scanner run are complete. Date the changelog when releasing; tag the merged commit with `1.0.4` (no `v` prefix), then verify the draft release directly contains `manifest.json` and `theme.css` before publication. Do not mark the entire manual matrix as passed.
+
 ## 6. Development workflow and regression tests
 
 ### 6.1 Local setup
