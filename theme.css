@@ -253,10 +253,6 @@ body {
   line-height: 1.35;
 }
 
-.nav-folder-children {
-  margin-inline-start: 4px;
-}
-
 .tree-item-self.is-clickable:hover {
   background: var(--adw-hover);
 }
@@ -1311,7 +1307,15 @@ body:is(.theme-light,.theme-dark) {
 }
 
 body:is(.theme-light,.theme-dark) input.task-list-item-checkbox {
-  --checkbox-size: 18px;
+  --checkbox-size: var(--adw-task-checkbox-size, 18px);
+}
+
+/* Reading View: native task checkboxes start at -1.5 checkbox widths.
+ * Their center is therefore one checkbox width before the text origin.
+ * Set the guide offset on the pseudo-element only, so a nested ordinary
+ * list inside a task does not inherit a task-specific guide offset. */
+body:is(.theme-light,.theme-dark).adw-show-indentation-guides .markdown-rendered li.task-list-item > :is(ul,ol)::before {
+  --indentation-guide-reading-indent: calc(-1 * var(--adw-task-checkbox-size, 18px));
 }
 
 /* [ ] to-do: standard unchecked checkbox. */
@@ -2247,9 +2251,19 @@ body:not(.is-mobile, .adw-show-indentation-guides) .workspace .tree-item-childre
   box-shadow: none;
 }
 
-body:not(.is-mobile) .workspace .nav-folder-children {
-  margin-inline-start: 0;
-  padding-inline-start: var(--nav-item-children-padding-left);
+/* File explorer: keep each nesting step stable when guides are toggled.
+ * Reserve the expander axis with a local margin, and deduct the visible
+ * border from the remaining indentation rather than shifting child rows. */
+body:is(.theme-light,.theme-dark) .nav-files-container {
+  --adw-tree-indent: 14px;
+  --adw-tree-guide-offset: 8px;
+  --nav-item-children-margin-start: var(--adw-tree-guide-offset);
+  --nav-item-children-padding-start: calc(var(--adw-tree-indent) - var(--nav-item-children-margin-start) - var(--nav-indentation-guide-width));
+}
+
+body:is(.theme-light,.theme-dark) .nav-files-container .nav-folder:not(.mod-root) > .nav-folder-children {
+  margin-inline-start: var(--nav-item-children-margin-start);
+  padding-inline-start: var(--nav-item-children-padding-start);
 }
 
 /* Top-right menu: use a GNOME-style hamburger instead of the vertical dots. */
@@ -2441,6 +2455,10 @@ body.is-mobile .nav-files-container > .nav-folder.mod-root > .nav-folder-childre
   padding-inline-start: 0;
 }
 
+body.is-mobile .nav-files-container > .nav-folder.mod-root > .nav-folder-children {
+  border-inline-start-width: 0;
+}
+
 /* Make the upper sidebar toolbars legible as groups, not bare tiny glyphs. */
 
 body:not(.is-mobile) .workspace :is(.mod-left-split,.mod-right-split) .workspace-tab-header-container {
@@ -2522,8 +2540,6 @@ body:is(.theme-light,.theme-dark) .markdown-source-view.mod-cm6 :is(.cm-link,.cm
 /* Keep the folder depth and expander behavior. Inset the whole file tree. */
 
 body:not(.is-mobile) .workspace .mod-left-split .nav-files-container {
-  --nav-item-children-padding-left: 14px;
-
   padding-inline: 20px 12px;
   padding-block-start: 10px;
   box-sizing: border-box;
@@ -2771,6 +2787,7 @@ body:not(.is-mobile) .workspace .mod-left-split .nav-files-container > .nav-fold
 body:not(.is-mobile) .workspace .mod-left-split .nav-files-container > .nav-folder.mod-root > .nav-folder-children {
   margin-inline-start: 0;
   padding-inline-start: 0;
+  border-inline-start-width: 0;
 }
 
 /* Center title/breadcrumbs between balanced action areas, not just between
