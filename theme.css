@@ -1593,7 +1593,8 @@ body:is(.theme-light,.theme-dark):not(.is-mobile) {
   --tab-width: var(--adw-settings-tab-width, 248px);
   --tab-max-width: calc(var(--adw-settings-tab-width, 248px) + 52px);
   --nav-item-size: 14px;
-  --nav-item-padding: 7px 10px;
+  /* Core tree rebuilds read the leading inset from this shorthand. */
+  --nav-item-padding: 7px 10px 7px 24px;
   --nav-item-radius: 8px;
   --font-ui-small: 13px;
   --font-ui-medium: 14px;
@@ -2254,7 +2255,7 @@ body:not(.is-mobile, .adw-show-indentation-guides) .workspace .tree-item-childre
  * variable. Keep the 1px guide border in the layout even when transparent,
  * so toggling visibility cannot change the measured indentation. */
 body:is(.theme-light,.theme-dark):not(.is-mobile) .nav-files-container {
-  --nav-item-padding: 7px var(--size-4-2);
+  --nav-item-padding: 7px var(--size-4-2) 7px 24px;
   --nav-indentation-guide-width: 1px;
 }
 
