@@ -2,7 +2,7 @@
 
 All notable changes are documented here. Versions follow [Semantic Versioning](https://semver.org/).
 
-## Unreleased (target 1.0.4)
+## 1.0.4 — Release candidate
 
 ### Changed
 - Deduplicate identical embedded SVGs and reduce data URI encoding overhead without changing decoded artwork.
