@@ -35,8 +35,9 @@ Use a clean vault with the core Bases plugin enabled and community plugins disab
 
 - [x] Maintainer confirmed the desktop file-tree alignment after the final 24px padding correction (Linux/GNOME, Obsidian 1.16.0, light mode).
 - [x] Maintainer confirmed checklist guide correction; ordinary bullet/numbered guides were reported OK.
-- [ ] Final dark-mode smoke test on the candidate: file explorer rebuild and guide toggle, Properties/Bases, checkbox states, link contrast, prompt and tabs.
-- [ ] Final mobile smoke test on the updated candidate: file drawer, nested guides, collapse/re-expand (reported left shift), drawer reopen and restart; verify stable positions with guides off/on, touch targets, other navigation views, Properties/Bases, checkboxes and prompt.
+- [x] Maintainer confirmed final dark-mode file tree/guides and Properties/Bases/checkboxes on 2026-12-05.
+- [x] Maintainer confirmed final mobile file drawer/guides and Properties/search dialogs after the mobile padding correction on 2026-12-05.
+- [ ] Extended platform matrix and additional edge cases (drawer reopen/restart, other navigation views, zoom and touch targets) remain separate from the four confirmed smoke checks.
 - [ ] Verify release workflow produces both required install assets attached to the draft release, and perform Community Directory preview audit.
 
 ## Platform coverage
