@@ -12,7 +12,7 @@ All notable changes are documented here. Versions follow [Semantic Versioning](h
 - Preserve original Obsidian Properties and Bases type icons when enabled; they remain hidden by default.
 
 ### Fixed
-- Restore native file-tree indentation geometry, remove desktop container/row geometry conflicts during tree rebuilds, and keep the guide border width independent of visibility. Preserve the native 24px leading row padding in four-value navigation shorthands to prevent core tree rebuilds from shifting rows left.
+- Restore native file-tree indentation geometry, remove desktop container/row geometry conflicts during tree rebuilds, and keep the guide border width independent of visibility. Preserve the native 24px leading row padding in four-value desktop and mobile navigation shorthands to prevent core tree rebuilds from shifting rows left.
 - Scope the Reading View task guide offset to checkbox parents; retain ordinary list guide behavior.
 - Synchronize CSS header and development metadata with the existing manifest version.
 
