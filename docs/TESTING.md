@@ -31,6 +31,14 @@ Use a clean vault with the core Bases plugin enabled and community plugins disab
 - [ ] Verify forced-colors task glyphs, nested task decoration and hover/focus/always-underlined resolved and unresolved links in Reading View, Live Preview, Properties and Bases.
 - [ ] Run metadata validation, official CSS lint and the Obsidian audit against the exact candidate; inspect remaining warnings and test on the declared minimum and current stable app.
 
+## 1.0.4 release candidate status
+
+- [x] Maintainer confirmed the desktop file-tree alignment after the final 24px padding correction (Linux/GNOME, Obsidian 1.16.0, light mode).
+- [x] Maintainer confirmed checklist guide correction; ordinary bullet/numbered guides were reported OK.
+- [ ] Final dark-mode smoke test on the candidate: file explorer rebuild and guide toggle, Properties/Bases, checkbox states, link contrast, prompt and tabs.
+- [ ] Final mobile smoke test on the candidate: file drawer, nested guides, Properties/Bases, checkboxes and prompt.
+- [ ] Verify release workflow produces both required install assets attached to the draft release, and perform Community Directory preview audit.
+
 ## Platform coverage
 
 - [ ] Linux, Obsidian 1.16.0, GNOME, both modes (repeat with final package)
