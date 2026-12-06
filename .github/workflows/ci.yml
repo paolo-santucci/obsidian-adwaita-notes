@@ -25,3 +25,10 @@ jobs:
           type: theme
           scanner-lint: true
           strict: true
+      - name: Upload minified stylesheet for manual testing
+        uses: actions/upload-artifact@v4
+        with:
+          name: adwaita-notes-minified
+          path: dist/theme.css
+          if-no-files-found: error
+          retention-days: 30
