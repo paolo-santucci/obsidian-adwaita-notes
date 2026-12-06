@@ -2813,7 +2813,16 @@ body:not(.is-mobile) .workspace .mod-root .workspace-leaf-content[data-type="mar
  * Obsidian's tab overflow and drag-and-drop implementation. */
 
 body:not(.is-mobile) .workspace .mod-root .workspace-tabs:not(.mod-stacked) > .workspace-tab-header-container > .workspace-tab-header-container-inner {
-  flex: 1 1 auto;
+  flex: 1 1 0;
+  width: 0;
+  min-width: 0;
+  max-width: none;
+}
+
+/* Obsidian's sibling spacer otherwise competes for the free strip width. */
+body:not(.is-mobile) .workspace .mod-root .workspace-tabs:not(.mod-stacked) > .workspace-tab-header-container > .workspace-tab-header-spacer {
+  flex: 0 0 0;
+  width: 0;
   min-width: 0;
 }
 
