@@ -376,13 +376,20 @@ git show "$VERSION:screenshots/preview.png" >/dev/null
 gh release view "$VERSION" --json tagName,isDraft,isPrerelease,assets,url
 ```
 
-Verify the downloaded release files match the tagged bytes (not a local uncommitted copy):
+For releases using the minification build, verify the downloaded CSS against a clean, reproducible build of the tagged source (the manifest must still match the tag byte for byte). For older releases without the build script, compare CSS directly against the tag.
 
 ```sh
 TMP=$(mktemp -d)
 gh release download "$VERSION" --pattern manifest.json --pattern theme.css --dir "$TMP"
 git show "$VERSION:manifest.json" | cmp - "$TMP/manifest.json"
-git show "$VERSION:theme.css" | cmp - "$TMP/theme.css"
+git worktree add --detach "$TMP/source" "$VERSION"
+if [ -f "$TMP/source/scripts/build-theme.mjs" ]; then
+  (cd "$TMP/source" && npm ci && npm run build)
+  cmp "$TMP/source/dist/theme.css" "$TMP/theme.css"
+else
+  git show "$VERSION:theme.css" | cmp - "$TMP/theme.css"
+fi
+git worktree remove --force "$TMP/source"
 # Investigate any nonzero cmp result before publishing/submitting.
 rm -rf -- "$TMP"
 ```
@@ -432,3 +439,7 @@ Retain all licensing notices. Original project code and documentation are MIT; e
 - The eight decoration longhands and `clip-path: none` remain intentional compatibility exceptions, not suppressed lint results. Shorthand would reset decoration style/color/thickness and deleting the clipping reset could crop symbolic masks. Five narrow relational selectors remain because no equivalent verified parent state class is available. See the preceding maintenance notes. Do not remove these solely to silence advisory warnings.
 - Regression checks: R08 (resolved/unresolved links, hover/focus and permanent underline), R09/R10/R16 (all task states including label-wrapped input, nesting, forced colors and keyboard interaction), R03/R04/R15/R17 (header layout, plugin icons, reading surface, large trees and mobile). Verify all embedded masks render identically and run `npm run lint` and `npm run validate` before a new release. These runtime and CI checks have not been performed as part of this source transformation.
 - Keep the published 1.0.4 tag and assets intact. Review the branch and publish a new incremented release only after validation.
+
+### 8.2 Release-only CSS minification
+
+The readable root `theme.css` is the canonical source. Run `npm ci` and `npm run build` to generate `dist/theme.css` and print exact UTF-8 byte counts. The build uses the existing locked PostCSS 8.5.34 parser rather than introducing an optimizer with unverified dependencies. It removes ordinary standalone comments and redundant structural whitespace without rewriting selectors, declaration values, custom properties, SVG URLs, or rule order. Preserve the complete licensing, version and Style Settings comments. A parsed-AST comparison, a sensitive-syntax fixture and an idempotence assertion fail the build if its invariants do not hold. CI builds the artifact but continues to lint the readable source. The official Obsidian release action uses its explicit build input to run `npm run build:release`, replacing root CSS only in its disposable checkout before artifact preflight, scanner lint, attestation and draft release creation. The published asset therefore differs from the tagged source in formatting; reproduce from the tag as described in §7.3. Never commit generated CSS over the readable source. The scanner size threshold is not assumed, and existing compatibility warnings are not suppressed. Regression: R08–R10, R13 (Style Settings metadata and toggles), R16 (forced colors/print), R04/R14 (embedded glyphs). Compare the built stylesheet in both modes and on mobile before release. CI and portal review are required to confirm actual savings and compatibility.
