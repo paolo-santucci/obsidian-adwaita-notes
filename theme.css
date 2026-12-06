@@ -1253,7 +1253,7 @@ body:is(.theme-light,.theme-dark) {
  * Leave the existing collapse indicator and DOM in place. Iconize inserts
  * its icon before the title; use a forward sibling guard and a manual opt-out. */
 
-:is(html:not(.is-mobile) body:not(.is-mobile) .workspace, body.is-mobile) .nav-files-container :is(.nav-folder-title-content,.nav-file-title-content)::before {
+:is(html:not(.is-mobile) body:not(.is-mobile,.adw-hide-tree-icons) .workspace, body.is-mobile:not(.adw-hide-tree-icons)) .nav-files-container :is(.nav-folder-title-content,.nav-file-title-content)::before {
   content: "";
   display: inline-block;
   width: 16px;
@@ -1268,6 +1268,7 @@ body:is(.theme-light,.theme-dark) {
 
 :is(html:not(.is-mobile) body:not(.is-mobile) .workspace, body.is-mobile) .nav-files-container :is(.nav-folder-title,.nav-file-title) > :is(.iconize-icon,svg,img) ~ :is(.nav-folder-title-content,.nav-file-title-content)::before,
 body.adw-hide-tree-icons .nav-files-container :is(.nav-folder-title-content,.nav-file-title-content)::before {
+  content: none;
   display: none;
 }
 
