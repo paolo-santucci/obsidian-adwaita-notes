@@ -3035,6 +3035,27 @@ body.adw-no-wrap-file-tree .nav-files-container :is(.nav-file-title-content,.nav
   text-overflow: ellipsis;
 }
 
+/* Reserve a leading glyph slot on every wrapped line. The glyph is
+ * anchored to the first line rather than participating in inline flow.
+ * Keep the original inline icon layout when wrapping is disabled. */
+:is(html:not(.is-mobile) body:not(.is-mobile,.adw-no-wrap-file-tree) .workspace, body.is-mobile:not(.adw-no-wrap-file-tree)) .nav-files-container :is(.nav-folder-title-content,.nav-file-title-content) {
+  position: relative;
+  padding-inline-start: var(--adw-tree-icon-inset, 24px);
+}
+
+:is(html:not(.is-mobile) body:not(.is-mobile,.adw-no-wrap-file-tree) .workspace, body.is-mobile:not(.adw-no-wrap-file-tree)) .nav-files-container :is(.nav-folder-title-content,.nav-file-title-content)::before {
+  position: absolute;
+  inset-inline-start: 0;
+  top: max(0px, calc(.7em - 8px));
+  margin-inline-end: 0;
+}
+
+/* Plugin icons are siblings and already occupy their own leading space. */
+:is(html:not(.is-mobile) body:not(.is-mobile) .workspace, body.is-mobile) .nav-files-container :is(.nav-folder-title,.nav-file-title) > :is(.iconize-icon,svg,img) ~ :is(.nav-folder-title-content,.nav-file-title-content),
+body.adw-hide-tree-icons .nav-files-container :is(.nav-folder-title-content,.nav-file-title-content) {
+  --adw-tree-icon-inset: 0px;
+}
+
 /* Properties: only multiline-capable controls and rendered values can wrap.
  * Native input elements, date controls and checkboxes retain their semantics. */
 body:not(.adw-no-wrap-properties) .metadata-container .metadata-property :is(.metadata-property-key-input,.metadata-input-text,.metadata-input-longtext,.metadata-link-inner,.multi-select-pill-content):not(input,select) {
