@@ -1593,8 +1593,6 @@ body:is(.theme-light,.theme-dark):not(.is-mobile) {
   --view-header-height: 44px;
   --tab-font-size: 13px;
   --tab-font-weight: 500;
-  --tab-width: var(--adw-settings-tab-width, 248px);
-  --tab-max-width: calc(var(--adw-settings-tab-width, 248px) + 52px);
   --nav-item-size: 14px;
   /* Core tree rebuilds read the leading inset from this shorthand. */
   --nav-item-padding: 7px 10px 7px 24px;
@@ -2724,8 +2722,8 @@ body:not(.is-mobile) .workspace .nav-files-container .nav-file-title.is-active .
   font-weight: 600;
 }
 
-/* Tab strip: retain overflow/drag behavior, but use longer titles and a
- * clearly visible selected tab. No forced stretching or DOM rearrangement. */
+/* Tab strip: keep the selected tab distinct; normal desktop tabs expand
+ * equally in the existing scrollable strip (see the layout rules below). */
 
 body:not(.is-mobile) .workspace .mod-root .workspace-tab-header-container-inner .workspace-tab-header {
   min-height: 36px;
@@ -2817,6 +2815,61 @@ body:not(.is-mobile) .workspace .mod-root .workspace-leaf-content[data-type="mar
 body:not(.is-mobile) .workspace .mod-root .workspace-tabs:not(.mod-stacked) > .workspace-tab-header-container > .workspace-tab-header-container-inner {
   flex: 1 1 auto;
   min-width: 0;
+}
+
+/* Nautilus-style expanded tabs: preserve the native scroll container, pinned
+ * tabs and stacked mode. Equal side tracks center the title independently
+ * of whether an icon or close button is visible. */
+body:not(.is-mobile) .workspace .mod-root .workspace-tabs:not(.mod-stacked) > .workspace-tab-header-container > .workspace-tab-header-container-inner > .workspace-tab-header:not(.is-pinned,.mod-pinned) {
+  flex: 1 1 0;
+  min-width: 88px;
+  max-width: none;
+  width: auto;
+}
+
+body:not(.is-mobile) .workspace .mod-root .workspace-tabs:not(.mod-stacked) > .workspace-tab-header-container > .workspace-tab-header-container-inner > .workspace-tab-header:not(.is-pinned,.mod-pinned) > .workspace-tab-header-inner {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr) 24px;
+  align-items: center;
+  gap: 4px;
+  padding-inline: 6px;
+}
+
+body:not(.is-mobile) .workspace .mod-root .workspace-tabs:not(.mod-stacked) > .workspace-tab-header-container > .workspace-tab-header-container-inner > .workspace-tab-header:not(.is-pinned,.mod-pinned) > .workspace-tab-header-inner > .workspace-tab-header-inner-icon {
+  grid-column: 1;
+  grid-row: 1;
+  justify-self: center;
+}
+
+body:not(.is-mobile) .workspace .mod-root .workspace-tabs:not(.mod-stacked) > .workspace-tab-header-container > .workspace-tab-header-container-inner > .workspace-tab-header:not(.is-pinned,.mod-pinned) > .workspace-tab-header-inner > .workspace-tab-header-inner-title {
+  grid-column: 2;
+  grid-row: 1;
+  min-width: 0;
+  width: auto;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: center;
+}
+
+body:not(.is-mobile) .workspace .mod-root .workspace-tabs:not(.mod-stacked) > .workspace-tab-header-container > .workspace-tab-header-container-inner > .workspace-tab-header:not(.is-pinned,.mod-pinned) > .workspace-tab-header-inner > .workspace-tab-header-inner-close-button {
+  grid-column: 3;
+  grid-row: 1;
+  justify-self: end;
+}
+
+/* Keep the Bases header in flow to avoid layout jumps and preserve keyboard
+ * access. The entire embedded Base reveals its toolbar; touch stays native.
+ * The header is shared across Base view types, not just tables. */
+@media (hover: hover) and (pointer: fine) {
+  body:not(.is-mobile,.adw-always-show-bases-toolbar) :is(.bases-embed,.workspace-leaf-content[data-type="bases"]) .bases-header {
+    opacity: 0;
+  }
+
+  body:not(.is-mobile,.adw-always-show-bases-toolbar) :is(.bases-embed,.workspace-leaf-content[data-type="bases"]):is(:hover,:focus-within) .bases-header,
+  body:not(.is-mobile,.adw-always-show-bases-toolbar) .bases-header:is(:hover,:focus-within) {
+    opacity: 1;
+  }
 }
 
 /* Put the new-tab button and tab list at the far right, like the preview. */
@@ -2935,15 +2988,11 @@ settings:
     type: class-toggle
     default: false
   -
-    id: adw-settings-tab-width
-    title: Tab width
-    description: Preferred desktop tab width in pixels. Tabs can still shrink to fit.
-    type: variable-number-slider
-    default: 248
-    min: 120
-    max: 480
-    step: 4
-    format: px
+    id: adw-always-show-bases-toolbar
+    title: Always show Bases toolbar
+    description: Keep the Bases toolbar visible instead of revealing it on mouse hover or keyboard focus. Touch devices always show it.
+    type: class-toggle
+    default: false
   -
     id: adw-settings-property-width
     title: Property name width
