@@ -63,7 +63,7 @@ Treat `.metadata-properties` as a single boxed list. Keep row surfaces continuou
 
 Only `[data-property-key="tags"]` receives rounded accent pills. Ordinary lists, including wiki-links and plain text, stay visually unfilled; their remove controls remain usable. Do not apply a universal pill background or remove the interactive DOM.
 
-Bases column headers have their own icon element, `.bases-table-header-icon`. The `--bases-table-header-icon-display` mapping and scoped fallback must share the same preference as `.metadata-property-icon`. Do not hide Bases toolbar icons, sort indicators, filters, date affordances or other controls.
+Bases column headers have their own icon element, `.bases-table-header-icon`. The `--bases-table-header-icon-display` mapping and scoped fallback must share the same preference as `.metadata-property-icon`. Do not independently hide Bases toolbar icons, sort indicators, filters, date affordances or other controls as part of the property-icon preference. The separate toolbar visibility preference controls the whole header.
 
 ### 2.5 Alternative checklists
 
@@ -92,7 +92,7 @@ The Quick Switcher and Command Palette share `.prompt` markup. Their desktop-spe
 | Component | Desktop contract | Mobile contract |
 | --- | --- | --- |
 | Workspace | Libadwaita-inspired sidebars and split header bars | Preserve native drawers, safe areas, navigation and gestures |
-| Tabs | Preferred 248px, maximum 300px at default; shrink as necessary | Retain native tab navigation and controls |
+| Tabs | Equal-width expanded normal tabs with centered labels; 88px minimum before overflow | Retain native tab navigation and controls |
 | Breadcrumbs | Visually centered between balanced action groups; narrow-pane fallback | Keep native mobile layout |
 | New-tab button | At the right, with the tab-list control; not floating in empty space | Do not transplant desktop positioning |
 | File tree | 20px inline-start / 12px inline-end inset; nested indentation retained | 16px inline-start / 12px inline-end inset; root nesting offset reset; same symbolic file/folder icons |
@@ -110,11 +110,11 @@ The optional [Style Settings plugin](https://github.com/mgmeyers/obsidian-style-
 | --- | --- | --- | --- |
 | `adw-show-property-icons` | Class toggle | Off | Restore type icons in Properties and Bases |
 | `adw-underline-links` | Class toggle | Off | Permanent link underlines; default is hover/focus |
-| `adw-settings-tab-width` | Number slider | 248px | 120–480px, step 4px; max width = preferred width + 52px |
+| `adw-always-show-bases-toolbar` | Class toggle | Off | Keep Bases toolbar visible on desktop; touch devices always show it |
 | `adw-settings-property-width` | Number slider | 10em | 5–20em, step 0.5em |
 | `adw-show-indentation-guides` | Class toggle | Off | Restore guides in file tree and nested lists, desktop and mobile |
 
-Implementation: use `var(--adw-settings-tab-width, 248px)` and `var(--adw-settings-property-width, 10em)` so the default experience requires no plugin. Toggle classes supply `--adw-property-icon-display`, `--adw-property-key-gap`, `--adw-property-key-inset`, `--adw-link-underline`, `--adw-guide-width` and `--adw-guide-color`. Guide variables must feed both `--nav-indentation-guide-*` and `--indentation-guide-*` (including active variants). Do not use Style Settings to redefine Obsidian's accent choice.
+Implementation: use `var(--adw-settings-property-width, 10em)` so the default experience requires no plugin. Toggle classes supply `--adw-property-icon-display`, `--adw-property-key-gap`, `--adw-property-key-inset`, `--adw-link-underline`, `--adw-guide-width` and `--adw-guide-color`. Guide variables must feed both `--nav-indentation-guide-*` and `--indentation-guide-*` (including active variants). Do not use Style Settings to redefine Obsidian's accent choice.
 
 Whenever a preference changes, keep the YAML, stylesheet fallbacks, README, example notes and testing matrix consistent. Test plugin absent, plugin installed with reset defaults, customized values, and reset again. Verify the default does not drift.
 
@@ -230,12 +230,12 @@ Repeat relevant rows in both Light and Dark. For release candidates, use default
 | ID | Test | Expected outcome |
 | --- | --- | --- |
 | R01 | Open notes with both sidebars, resize panes, zoom and change window frame setting | Surfaces continuous, separators subtle, no clipping; OS decorations unchanged by CSS |
-| R02 | Open one, several and many tabs; pin, close, reorder, drag and overflow tabs | Text vertically aligned; plus and list controls reachable; no overlap or broken drag |
+| R02 | Open one, several and many tabs; pin, close, reorder, drag and overflow tabs | Normal tabs share available width and labels are centered; pinned/stacked tabs remain native; plus and list controls reachable; no overlap or broken drag |
 | R03 | Open deeply nested note paths and narrow splits | Breadcrumb/title centered when room allows; long text truncates without hiding actions |
 | R04 | Expand/collapse folders; navigate Markdown, `.base`, `.canvas` and other attachments | Correct symbolic icons, stable alignment, inset tree, no duplicated plugin icons |
 | R05 | Toggle indentation guides on/off with nested files, unordered/ordered lists and task lists | Lines disappear/return; nesting, expanders and active guide behavior remain correct |
 | R06 | Create/edit Properties: text, number, date, checkbox, link, tags, aliases and multiline lists | Unified row, visible focus, correct editor and remove behavior; no clipping or unwanted pills |
-| R07 | Toggle property icons and open a Bases table; sort, filter, resize and edit columns | Header/property type icons both respect toggle; sorting and other controls unaffected |
+| R07 | Toggle property icons and open a Bases table; sort, filter, resize and edit columns | Header/property type icons both respect toggle; toolbar reveals on hover/focus, stays visible on touch or with the always-show toggle; sorting and other controls unaffected |
 | R08 | Test internal, external, unresolved, property and Bases links | Accent readable; no underline at rest by default, underline on hover/focus; permanent toggle works |
 | R09 | Render all 23 task markers inside and outside callouts in Reading View and Live Preview | Correct glyphs and colors, empty box visible, no double icon, semantic states distinguishable |
 | R10 | Nest unchecked children below done/canceled parents; click/tap and edit checkboxes | Open children not crossed out; native interactions and focus work; Source mode syntax unchanged |
@@ -462,3 +462,8 @@ The size warning is deliberately deferred; keep the existing release minifier an
 | Breadcrumb grid | Apply balanced layout only to desktop Markdown leaf headers using the direct data-type selector. Other leaf types keep native layout rather than assuming a title container. Retain 540px fallback. | R03/R15/R17: narrow/wide Markdown headers, action groups and title truncation, Canvas/Bases/PDF/native/plugin views. |
 
 Scanner result and runtime checks are tracked separately; no visual verification is implied by removal of the offending syntax. Do not publish until the maintainer tests the candidate.
+
+### 8.5 Nautilus-style tabs and contextual Bases toolbar
+
+- Desktop normal tabs: use equal flex growth with an 88px minimum and no maximum on direct, unpinned tab children of the existing non-stacked root strip. Preserve the native scrolling container, tab order, actions, pinned tabs and stacked mode. Inner title uses a three-track grid with equal 24px icon/action tracks and an ellipsized centered title. Remove the tab-width slider and its variable references so old saved values cannot override the layout. Design reference: [GNOME tabs](https://developer.gnome.org/hig/patterns/nav/tabs.html) and [libadwaita expand-tabs](https://gnome.pages.gitlab.gnome.org/libadwaita/doc/1.10/property.TabBar.expand-tabs.html); see also [Obsidian tab variables](https://docs.obsidian.md/Reference/CSS%20variables/Components/Tabs). R02/R13/R17: one/two/many tabs, long titles, icons, pinning, closing, dragging, overflow, narrow split, zoom, stacked mode, mobile and old Style Settings values.
+- Bases: the existing .bases-header is shared by layouts. On desktop fine-pointer devices hide it visually with opacity, reveal on hover or focus-within of its embed or standalone Bases leaf, and leave its space in flow so table positions do not jump. No display/visibility/pointer-event override: keyboard focus must reveal the controls and native menus must remain operable. Touch/mobile and the default-off adw-always-show-bases-toolbar preference bypass hiding. No animation; no relational selectors. Applies to shared Bases headers, including non-table views, because a stable table-only ancestor is not verified. R07/R13/R15/R16/R17: two independent embedded Bases in Reading/Live Preview, standalone Base, pointer entering/leaving the header/table, keyboard Tab and menu interaction, sort/group/filter/search/new row, view selection, always-show toggle, touch and mixed input. Verify the header's reserved space is acceptable and that menus remain usable. Runtime geometry is pending maintainer testing.
