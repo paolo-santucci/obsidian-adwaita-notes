@@ -23,6 +23,7 @@ jobs:
         with:
           type: theme
           mode: release
+          build: npm run build:release
           strict: true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
