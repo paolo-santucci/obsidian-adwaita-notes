@@ -2969,11 +2969,11 @@ body:is(.theme-light, .theme-dark) .bases-table-header-icon {
   display: var(--bases-table-header-icon-display);
 }
 
-/* GNOME column-view inspired tables. Use public Bases tokens rather than
- * altering virtualized row geometry or native sorting/selection controls. */
-body:is(.theme-light,.theme-dark) .bases-view {
-  --bases-table-container-border-width: 1px;
-  --bases-table-container-border-radius: 10px;
+/* GNOME column-view tables: no enclosing frame, transparent headers,
+ * semibold labels and horizontal separators between rows only. */
+body:is(.theme-light,.theme-dark) :is(.bases-embed,.bases-view,.workspace-leaf-content[data-type="bases"]) {
+  --bases-embed-border-width: 0px;
+  --bases-table-container-border-width: 0px;
   --bases-table-border-color: var(--adw-separator);
   --bases-table-column-border-width: 0px;
   --bases-table-row-border-width: 1px;
@@ -2985,29 +2985,44 @@ body:is(.theme-light,.theme-dark) .bases-view {
   --bases-table-cell-radius-active: 6px;
 }
 
-/* Static Markdown tables use the same header and horizontal separators.
- * Retain authored alignment, native scrolling, and Live Preview editing. */
-body:is(.theme-light,.theme-dark) .markdown-rendered table {
-  --table-header-background: var(--adw-control);
+/* Markdown Reading View and the CM6 table widget share the same palette.
+ * Do not change widget dimensions, resize handles or selection overlays. */
+body:is(.theme-light,.theme-dark) :is(.markdown-rendered,.markdown-source-view.mod-cm6) {
+  --table-header-background: transparent;
+  --table-header-background-hover: var(--adw-hover);
+  --table-header-color: var(--adw-fg);
+  --table-header-weight: 600;
   --table-header-border-color: var(--adw-separator);
   --table-border-color: var(--adw-separator);
   --table-column-first-border-width: 0px;
   --table-column-last-border-width: 0px;
-  --table-row-last-border-width: 1px;
+  --table-row-last-border-width: 0px;
+  --table-row-alt-background: transparent;
+  --table-column-alt-background: transparent;
+  --table-row-background-hover: var(--adw-hover);
 }
 
-body:is(.theme-light,.theme-dark) .markdown-rendered table :is(th,td) {
+body:is(.theme-light,.theme-dark) :is(.markdown-rendered table,.markdown-source-view.mod-cm6 .cm-table-widget table) {
+  border: 0;
+}
+
+body:is(.theme-light,.theme-dark) :is(.markdown-rendered table,.markdown-source-view.mod-cm6 .cm-table-widget table) :is(th,td) {
   border-inline-width: 0;
+  border-block-start-width: 0;
   border-block-end: 1px solid var(--adw-separator);
   vertical-align: middle;
 }
 
+body:is(.theme-light,.theme-dark) :is(.markdown-rendered table,.markdown-source-view.mod-cm6 .cm-table-widget table) > tbody > tr:last-child > td {
+  border-block-end-width: 0;
+}
+
 @media (forced-colors: active) {
-  body:is(.theme-light,.theme-dark) .bases-view {
+  body:is(.theme-light,.theme-dark) :is(.bases-embed,.bases-view,.workspace-leaf-content[data-type="bases"]) {
     --bases-table-border-color: CanvasText;
   }
 
-  body:is(.theme-light,.theme-dark) .markdown-rendered table :is(th,td) {
+  body:is(.theme-light,.theme-dark) :is(.markdown-rendered table,.markdown-source-view.mod-cm6 .cm-table-widget table) :is(th,td) {
     border-block-end-color: CanvasText;
   }
 }
