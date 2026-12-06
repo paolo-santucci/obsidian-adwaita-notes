@@ -10,9 +10,12 @@
   "scripts": {
     "lint": "stylelint theme.css",
     "validate": "node scripts/validate.mjs",
-    "version:bump": "node scripts/version-bump.mjs"
+    "version:bump": "node scripts/version-bump.mjs",
+    "build": "node scripts/build-theme.mjs",
+    "build:release": "node scripts/build-theme.mjs --release"
   },
   "devDependencies": {
+    "postcss": "8.5.34",
     "stylelint": "^17.0.0",
     "stylelint-config-obsidianmd": "^0.1.0"
   }
