@@ -2845,9 +2845,7 @@ body:not(.is-mobile) .workspace .mod-root .workspace-tabs:not(.mod-stacked) > .w
 }
 
 body:not(.is-mobile) .workspace .mod-root .workspace-tabs:not(.mod-stacked) > .workspace-tab-header-container > .workspace-tab-header-container-inner > .workspace-tab-header:not(.is-pinned,.mod-pinned) > .workspace-tab-header-inner > .workspace-tab-header-inner-icon {
-  grid-column: 1;
-  grid-row: 1;
-  justify-self: center;
+  display: none;
 }
 
 body:not(.is-mobile) .workspace .mod-root .workspace-tabs:not(.mod-stacked) > .workspace-tab-header-container > .workspace-tab-header-container-inner > .workspace-tab-header:not(.is-pinned,.mod-pinned) > .workspace-tab-header-inner > .workspace-tab-header-inner-title {
@@ -2969,6 +2967,49 @@ body:not(.is-mobile) .workspace-sidedock-vault-profile .workspace-drawer-vault-n
 
 body:is(.theme-light, .theme-dark) .bases-table-header-icon {
   display: var(--bases-table-header-icon-display);
+}
+
+/* GNOME column-view inspired tables. Use public Bases tokens rather than
+ * altering virtualized row geometry or native sorting/selection controls. */
+body:is(.theme-light,.theme-dark) .bases-view {
+  --bases-table-container-border-width: 1px;
+  --bases-table-container-border-radius: 10px;
+  --bases-table-border-color: var(--adw-separator);
+  --bases-table-column-border-width: 0px;
+  --bases-table-row-border-width: 1px;
+  --bases-table-header-background: var(--adw-control);
+  --bases-table-header-background-hover: var(--adw-hover);
+  --bases-table-header-color: var(--adw-fg);
+  --bases-table-header-weight: 600;
+  --bases-table-row-background-hover: var(--adw-hover);
+  --bases-table-cell-radius-active: 6px;
+}
+
+/* Static Markdown tables use the same header and horizontal separators.
+ * Retain authored alignment, native scrolling, and Live Preview editing. */
+body:is(.theme-light,.theme-dark) .markdown-rendered table {
+  --table-header-background: var(--adw-control);
+  --table-header-border-color: var(--adw-separator);
+  --table-border-color: var(--adw-separator);
+  --table-column-first-border-width: 0px;
+  --table-column-last-border-width: 0px;
+  --table-row-last-border-width: 1px;
+}
+
+body:is(.theme-light,.theme-dark) .markdown-rendered table :is(th,td) {
+  border-inline-width: 0;
+  border-block-end: 1px solid var(--adw-separator);
+  vertical-align: middle;
+}
+
+@media (forced-colors: active) {
+  body:is(.theme-light,.theme-dark) .bases-view {
+    --bases-table-border-color: CanvasText;
+  }
+
+  body:is(.theme-light,.theme-dark) .markdown-rendered table :is(th,td) {
+    border-block-end-color: CanvasText;
+  }
 }
 
 /* 19 — Optional Style Settings controls. Default values are the original layout. */
