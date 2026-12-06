@@ -72,6 +72,8 @@ All settings are optional. The defaults preserve the theme’s intended GNOME-in
 | Hide theme file explorer icons | Off | On / Off | Disable theme file icons when another plugin provides them. |
 | Always underline links | Off | On / Off | Underline links even when not hovered or focused. When disabled, underlines appear on hover or keyboard focus. |
 | Always show Bases toolbar | Off | On / Off | Keep the toolbar visible on desktop. Otherwise it appears on hover or keyboard focus; touch/mobile always show it. |
+| Disable file tree text wrapping | Off | On / Off | Keep file and folder names on a single line. |
+| Disable property text wrapping | Off | On / Off | Disable automatic wrapping of multiline-capable property text. Native single-line inputs remain native. |
 | Property name width | 10 em | 5–20 em, step 0.5 em | Adjust the property name column relative to the interface font size. |
 | Show indentation guides | Off | On / Off | Restore vertical hierarchy guides in the file tree and nested note lists on desktop and mobile without changing the nesting structure. |
 
