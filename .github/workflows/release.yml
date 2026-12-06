@@ -3,6 +3,14 @@ name: Draft theme release
 on:
   push:
     tags: ['*']
+    branches: [main]
+    paths: [manifest.json]
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish the validated draft release
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -10,7 +18,45 @@ permissions:
   attestations: write
 
 jobs:
+  prepare-1-0-5:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    permissions:
+      contents: write
+      actions: write
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Prepare the explicitly approved 1.0.5 release
+        id: version
+        run: |
+          version=$(node -p "require('./manifest.json').version")
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+      - name: Validate source and build
+        if: steps.version.outputs.version == '1.0.5'
+        run: |
+          npm ci
+          npm run validate -- --release
+          npm run build
+      - name: Tag and dispatch the official release workflow
+        if: steps.version.outputs.version == '1.0.5'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          version=1.0.5
+          if git ls-remote --exit-code --tags origin "refs/tags/$version" >/dev/null; then
+            echo "Tag already exists; refusing to replace it."
+            exit 1
+          fi
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' tag -a "$version" -m "Adwaita Notes $version"
+          git push origin "refs/tags/$version"
+          gh workflow run release.yml --ref "$version" -f publish=true
+
   release:
+    if: github.ref_type == 'tag'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -27,3 +73,16 @@ jobs:
           strict: true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Verify and publish the approved draft
+        if: github.event_name == 'workflow_dispatch' && inputs.publish
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          tmp=$(mktemp -d)
+          trap 'rm -rf "$tmp"' EXIT
+          gh release download "$GITHUB_REF_NAME" --pattern manifest.json --pattern theme.css --dir "$tmp"
+          cmp manifest.json "$tmp/manifest.json"
+          cmp theme.css "$tmp/theme.css"
+          gh release edit "$GITHUB_REF_NAME" --draft=false --latest
+          gh release view "$GITHUB_REF_NAME" --json tagName,isDraft,isPrerelease,assets,url

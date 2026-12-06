@@ -2,6 +2,14 @@
 
 All notable changes are documented here. Versions follow [Semantic Versioning](https://semver.org/).
 
+## 1.0.5 — 2026-12-06
+
+### Changed
+- Reduce stylesheet size by factoring equivalent task selectors and shortening SVG URI quoting without changing decoded artwork.
+- Generate a minified release stylesheet with locked PostCSS, preserving rule order, selectors, values, license notices and Style Settings metadata.
+- Validate reproducibility in CI and provide a downloadable minified test artifact.
+- Retain documented compatibility exceptions for link decorations, checkbox clipping and scoped relational selectors.
+
 ## 1.0.4 — 2026-12-05
 
 ### Changed
