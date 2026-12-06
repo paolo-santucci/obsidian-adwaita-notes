@@ -2,6 +2,25 @@
 
 All notable changes are documented here. Versions follow [Semantic Versioning](https://semver.org/).
 
+## 1.0.6 — 2026-12-06
+
+### Added
+- Independent opt-out settings for file tree and property text wrapping.
+- Always-visible Bases toolbar preference and manual explorer-icon opt-out.
+
+### Changed
+- Normal desktop tabs expand equally with centered text-only titles; pinned and stacked navigation remains native.
+- Bases toolbars reveal on hover or keyboard focus; touch devices retain visible controls.
+- Bases and Markdown tables use transparent headers, horizontal separators and frameless layouts.
+- Long file names wrap beneath their text, with hanging indentation for theme glyphs.
+- Multiline-capable property text wraps by default while native single-line inputs retain their editing semantics.
+
+### Fixed
+- Replace the fourteen reported CSS compatibility and relational-selector warnings without lint suppression.
+- Correct the explorer-icon visibility toggle and remove the reserved icon inset when theme icons are disabled.
+
+The release-size recommendation remains deferred. The minimum Obsidian version remains 1.16.0.
+
 ## 1.0.5 — 2026-12-06
 
 ### Changed

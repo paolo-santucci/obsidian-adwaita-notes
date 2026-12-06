@@ -18,7 +18,7 @@ permissions:
   attestations: write
 
 jobs:
-  prepare-1-0-5:
+  prepare-1-0-6:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     permissions:
       contents: write
@@ -29,24 +29,24 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 24
-      - name: Prepare the explicitly approved 1.0.5 release
+      - name: Prepare the explicitly approved 1.0.6 release
         id: version
         run: |
           version=$(node -p "require('./manifest.json').version")
           echo "version=$version" >> "$GITHUB_OUTPUT"
       - name: Validate source and build
-        if: steps.version.outputs.version == '1.0.5'
+        if: steps.version.outputs.version == '1.0.6'
         run: |
           npm ci
           npm run validate -- --release
           npm run build
       - name: Tag and dispatch the official release workflow
-        if: steps.version.outputs.version == '1.0.5'
+        if: steps.version.outputs.version == '1.0.6'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
-          version=1.0.5
+          version=1.0.6
           if git ls-remote --exit-code --tags origin "refs/tags/$version" >/dev/null; then
             echo "Tag already exists; refusing to replace it."
             exit 1
