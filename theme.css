@@ -2977,7 +2977,7 @@ body:is(.theme-light,.theme-dark) .bases-view {
   --bases-table-border-color: var(--adw-separator);
   --bases-table-column-border-width: 0px;
   --bases-table-row-border-width: 1px;
-  --bases-table-header-background: var(--adw-control);
+  --bases-table-header-background: transparent;
   --bases-table-header-background-hover: var(--adw-hover);
   --bases-table-header-color: var(--adw-fg);
   --bases-table-header-weight: 600;
