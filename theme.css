@@ -1665,10 +1665,6 @@ body .metadata-container .multi-select-pill {
   line-height: 1.35;
 }
 
-body .metadata-container .multi-select-pill-content {
-  overflow-wrap: anywhere;
-}
-
 body .metadata-container .metadata-add-button {
   margin-top: 8px;
   font-weight: 600;
@@ -1690,10 +1686,6 @@ body .metadata-container .metadata-property-key-input {
 
 body .metadata-container .multi-select-pill {
   max-width: 100%;
-}
-
-body .metadata-container .multi-select-pill-content {
-  white-space: normal;
 }
 
 @media print {
@@ -3027,6 +3019,51 @@ body:is(.theme-light,.theme-dark) :is(.markdown-rendered table,.markdown-source-
   }
 }
 
+/* Long labels: wrap within the existing row and preserve core tree geometry.
+ * Opt-out is independent of property wrapping. */
+body:not(.adw-no-wrap-file-tree) .nav-files-container :is(.nav-file-title-content,.nav-folder-title-content) {
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-overflow: clip;
+}
+
+body.adw-no-wrap-file-tree .nav-files-container :is(.nav-file-title-content,.nav-folder-title-content) {
+  white-space: nowrap;
+  overflow-wrap: normal;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Properties: only multiline-capable controls and rendered values can wrap.
+ * Native input elements, date controls and checkboxes retain their semantics. */
+body:not(.adw-no-wrap-properties) .metadata-container .metadata-property :is(.metadata-property-key-input,.metadata-input-text,.metadata-input-longtext,.metadata-link-inner,.multi-select-pill-content):not(input,select) {
+  min-width: 0;
+  max-width: 100%;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  text-overflow: clip;
+}
+
+body:not(.adw-no-wrap-properties) .metadata-container .metadata-property :is(.metadata-property-key-input,.metadata-input-text,.metadata-input-longtext,.metadata-link-inner)[contenteditable="true"] {
+  height: auto;
+  min-height: var(--metadata-input-height);
+}
+
+body.adw-no-wrap-properties .metadata-container .metadata-property :is(.metadata-property-key-input,.metadata-input-text,.metadata-input-longtext,.metadata-link-inner,.multi-select-pill-content):not(input,select) {
+  white-space: nowrap;
+  overflow-wrap: normal;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Preserve explicit line breaks and horizontal scrolling when editing
+ * genuine multiline text with automatic wrapping disabled. */
+body.adw-no-wrap-properties .metadata-container .metadata-property :is(textarea,[contenteditable="true"]):is(.metadata-input-longtext,.metadata-input-text,.metadata-property-key-input) {
+  white-space: pre;
+  overflow-x: auto;
+}
+
 /* 19 — Optional Style Settings controls. Default values are the original layout. */
 
 /* @settings
@@ -3056,6 +3093,18 @@ settings:
     id: adw-always-show-bases-toolbar
     title: Always show Bases toolbar
     description: Keep the Bases toolbar visible instead of revealing it on mouse hover or keyboard focus. Touch devices always show it.
+    type: class-toggle
+    default: false
+  -
+    id: adw-no-wrap-file-tree
+    title: Disable file tree text wrapping
+    description: Keep file and folder names on one line and truncate long names.
+    type: class-toggle
+    default: false
+  -
+    id: adw-no-wrap-properties
+    title: Disable property text wrapping
+    description: Keep long property labels and values on one line where possible; preserve explicit multiline text.
     type: class-toggle
     default: false
   -
