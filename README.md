@@ -19,7 +19,9 @@ Adwaita Notes pairs a restrained color palette with symbolic icons, rounded cont
 - Unified Properties groups, unfilled list values and accent-tinted tags.
 - Minimal property labels and Bases column headers with optional type icons.
 - Internal and external links underlined on hover or keyboard focus by default, with optional permanent underlining.
-- Adjustable desktop tab width, property name width and indentation guides in the file tree and nested lists.
+- Equal-width desktop tabs with centered text-only labels, adjustable property name width and indentation guides in the file tree and nested lists.
+- GNOME column-view inspired Bases and rendered Markdown tables.
+- Contextual Bases toolbars, revealed on hover or keyboard focus, with an always-visible option.
 - 23 task-list markers, including alternative statuses inside callouts.
 - Coordinated menus, preferences, switches, dialogs and editor surfaces.
 
@@ -67,8 +69,11 @@ All settings are optional. The defaults preserve the theme’s intended GNOME-in
 | Setting | Default | Options / range | Description |
 | --- | --- | --- | --- |
 | Show property icons | Off | On / Off | Restore property-type icons in note properties and Bases table headers. |
+| Hide theme file explorer icons | Off | On / Off | Disable theme file icons when another plugin provides them. |
 | Always underline links | Off | On / Off | Underline links even when not hovered or focused. When disabled, underlines appear on hover or keyboard focus. |
-| Tab width | 248 px | 120–480 px, step 4 px | Set the preferred desktop tab width. Tabs can still shrink to fit the available space. |
+| Always show Bases toolbar | Off | On / Off | Keep the toolbar visible on desktop. Otherwise it appears on hover or keyboard focus; touch/mobile always show it. |
+| Disable file tree text wrapping | Off | On / Off | Keep file and folder names on a single line. |
+| Disable property text wrapping | Off | On / Off | Disable automatic wrapping of multiline-capable property text. Native single-line inputs remain native. |
 | Property name width | 10 em | 5–20 em, step 0.5 em | Adjust the property name column relative to the interface font size. |
 | Show indentation guides | Off | On / Off | Restore vertical hierarchy guides in the file tree and nested note lists on desktop and mobile without changing the nesting structure. |
 

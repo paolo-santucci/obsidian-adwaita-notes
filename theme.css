@@ -1213,7 +1213,7 @@ body.theme-dark {
 }
 
 body .metadata-container .metadata-property :is(a.is-unresolved,.is-unresolved a) {
-  text-decoration-style: dashed;
+  --adw-link-style: dashed;
   opacity: .85;
 }
 
@@ -1250,10 +1250,10 @@ body:is(.theme-light,.theme-dark) {
 }
 
 /* Sidebar: Files-inspired tree, with a separate expander and decorative icon.
- * Leave the existing collapse indicator and DOM in place. Skip glyphs when
- * an icon is already embedded in the title text by a plugin. */
+ * Leave the existing collapse indicator and DOM in place. Iconize inserts
+ * its icon before the title; use a forward sibling guard and a manual opt-out. */
 
-:is(html:not(.is-mobile) body:not(.is-mobile) .workspace, body.is-mobile) .nav-files-container :is(.nav-folder-title-content,.nav-file-title-content):not(:has(svg,img,.iconize-icon))::before {
+:is(html:not(.is-mobile) body:not(.is-mobile,.adw-hide-tree-icons) .workspace, body.is-mobile:not(.adw-hide-tree-icons)) .nav-files-container :is(.nav-folder-title-content,.nav-file-title-content)::before {
   content: "";
   display: inline-block;
   width: 16px;
@@ -1264,6 +1264,12 @@ body:is(.theme-light,.theme-dark) {
   opacity: .8;
   mask: var(--adw-tree-glyph, var(--adw-glyph-file)) center / contain no-repeat;
   pointer-events: none;
+}
+
+:is(html:not(.is-mobile) body:not(.is-mobile) .workspace, body.is-mobile) .nav-files-container :is(.nav-folder-title,.nav-file-title) > :is(.iconize-icon,svg,img) ~ :is(.nav-folder-title-content,.nav-file-title-content)::before,
+body.adw-hide-tree-icons .nav-files-container :is(.nav-folder-title-content,.nav-file-title-content)::before {
+  content: none;
+  display: none;
 }
 
 :is(html:not(.is-mobile) body:not(.is-mobile) .workspace, body.is-mobile) .nav-files-container .nav-folder-title-content {
@@ -1498,7 +1504,7 @@ body:is(.theme-light,.theme-dark) :is(input.task-list-item-checkbox:is([data-tas
   color: var(--adw-task-color);
 }
 
-body:is(.theme-light,.theme-dark) :is(input.task-list-item-checkbox:is([data-task="/"],[data-task="x"],[data-task="-"],[data-task=">"],[data-task="<"],[data-task="?"],[data-task="!"],[data-task="*"],[data-task="\""],[data-task="l"],[data-task="b"],[data-task="i"],[data-task="S"],[data-task="I"],[data-task="p"],[data-task="c"],[data-task="f"],[data-task="k"],[data-task="w"],[data-task="u"],[data-task="d"],[data-task="n"]),li.task-list-item:is([data-task="/"],[data-task="x"],[data-task="-"],[data-task=">"],[data-task="<"],[data-task="?"],[data-task="!"],[data-task="*"],[data-task="\""],[data-task="l"],[data-task="b"],[data-task="i"],[data-task="S"],[data-task="I"],[data-task="p"],[data-task="c"],[data-task="f"],[data-task="k"],[data-task="w"],[data-task="u"],[data-task="d"],[data-task="n"]) > :is(input.task-list-item-checkbox,label > input.task-list-item-checkbox),[class~="HyperMD-task-line"]:is([data-task="/"],[data-task="x"],[data-task="-"],[data-task=">"],[data-task="<"],[data-task="?"],[data-task="!"],[data-task="*"],[data-task="\""],[data-task="l"],[data-task="b"],[data-task="i"],[data-task="S"],[data-task="I"],[data-task="p"],[data-task="c"],[data-task="f"],[data-task="k"],[data-task="w"],[data-task="u"],[data-task="d"],[data-task="n"]) input.task-list-item-checkbox:not([data-task]))::after {
+body:is(.theme-light,.theme-dark) :is(input.task-list-item-checkbox:is([data-task="/"],[data-task="x"],[data-task="-"],[data-task=">"],[data-task="<"],[data-task="?"],[data-task="!"],[data-task="*"],[data-task="\""],[data-task="l"],[data-task="b"],[data-task="i"],[data-task="S"],[data-task="I"],[data-task="p"],[data-task="c"],[data-task="f"],[data-task="k"],[data-task="w"],[data-task="u"],[data-task="d"],[data-task="n"]),li.task-list-item:is([data-task="/"],[data-task="x"],[data-task="-"],[data-task=">"],[data-task="<"],[data-task="?"],[data-task="!"],[data-task="*"],[data-task="\""],[data-task="l"],[data-task="b"],[data-task="i"],[data-task="S"],[data-task="I"],[data-task="p"],[data-task="c"],[data-task="f"],[data-task="k"],[data-task="w"],[data-task="u"],[data-task="d"],[data-task="n"]) > :is(input.task-list-item-checkbox,label > input.task-list-item-checkbox),[class~="HyperMD-task-line"]:is([data-task="/"],[data-task="x"],[data-task="-"],[data-task=">"],[data-task="<"],[data-task="?"],[data-task="!"],[data-task="*"],[data-task="\""],[data-task="l"],[data-task="b"],[data-task="i"],[data-task="S"],[data-task="I"],[data-task="p"],[data-task="c"],[data-task="f"],[data-task="k"],[data-task="w"],[data-task="u"],[data-task="d"],[data-task="n"]) input.task-list-item-checkbox:not([data-task]))::before {
   content: "";
   display: block;
   position: absolute;
@@ -1507,11 +1513,15 @@ body:is(.theme-light,.theme-dark) :is(input.task-list-item-checkbox:is([data-tas
   height: 16px;
   transform: none;
   margin: 0;
-  clip-path: none;
   border: 0;
   background: var(--adw-task-glyph-color, var(--adw-task-color));
   mask: var(--adw-task-symbol) center / contain no-repeat;
   pointer-events: none;
+}
+
+/* Hide the core clipped checkmark; the independent before mask draws the glyph. */
+body:is(.theme-light,.theme-dark) :is(input.task-list-item-checkbox:is([data-task="/"],[data-task="x"],[data-task="-"],[data-task=">"],[data-task="<"],[data-task="?"],[data-task="!"],[data-task="*"],[data-task="\""],[data-task="l"],[data-task="b"],[data-task="i"],[data-task="S"],[data-task="I"],[data-task="p"],[data-task="c"],[data-task="f"],[data-task="k"],[data-task="w"],[data-task="u"],[data-task="d"],[data-task="n"]),li.task-list-item:is([data-task="/"],[data-task="x"],[data-task="-"],[data-task=">"],[data-task="<"],[data-task="?"],[data-task="!"],[data-task="*"],[data-task="\""],[data-task="l"],[data-task="b"],[data-task="i"],[data-task="S"],[data-task="I"],[data-task="p"],[data-task="c"],[data-task="f"],[data-task="k"],[data-task="w"],[data-task="u"],[data-task="d"],[data-task="n"]) > :is(input.task-list-item-checkbox,label > input.task-list-item-checkbox),[class~="HyperMD-task-line"]:is([data-task="/"],[data-task="x"],[data-task="-"],[data-task=">"],[data-task="<"],[data-task="?"],[data-task="!"],[data-task="*"],[data-task="\""],[data-task="l"],[data-task="b"],[data-task="i"],[data-task="S"],[data-task="I"],[data-task="p"],[data-task="c"],[data-task="f"],[data-task="k"],[data-task="w"],[data-task="u"],[data-task="d"],[data-task="n"]) input.task-list-item-checkbox:not([data-task]))::after {
+  display: none;
 }
 
 body:is(.theme-light,.theme-dark) :is(input.task-list-item-checkbox:is([data-task="/"],[data-task="x"],[data-task="-"],[data-task=">"],[data-task="<"],[data-task="?"],[data-task="!"],[data-task="*"],[data-task="\""],[data-task="l"],[data-task="b"],[data-task="i"],[data-task="S"],[data-task="I"],[data-task="p"],[data-task="c"],[data-task="f"],[data-task="k"],[data-task="w"],[data-task="u"],[data-task="d"],[data-task="n"]),li.task-list-item:is([data-task="/"],[data-task="x"],[data-task="-"],[data-task=">"],[data-task="<"],[data-task="?"],[data-task="!"],[data-task="*"],[data-task="\""],[data-task="l"],[data-task="b"],[data-task="i"],[data-task="S"],[data-task="I"],[data-task="p"],[data-task="c"],[data-task="f"],[data-task="k"],[data-task="w"],[data-task="u"],[data-task="d"],[data-task="n"]) > :is(input.task-list-item-checkbox,label > input.task-list-item-checkbox),[class~="HyperMD-task-line"]:is([data-task="/"],[data-task="x"],[data-task="-"],[data-task=">"],[data-task="<"],[data-task="?"],[data-task="!"],[data-task="*"],[data-task="\""],[data-task="l"],[data-task="b"],[data-task="i"],[data-task="S"],[data-task="I"],[data-task="p"],[data-task="c"],[data-task="f"],[data-task="k"],[data-task="w"],[data-task="u"],[data-task="d"],[data-task="n"]) input.task-list-item-checkbox:not([data-task])):hover {
@@ -1528,15 +1538,8 @@ body:is(.theme-light,.theme-dark) .markdown-rendered li.task-list-item[data-task
   color: var(--text-normal);
 }
 
-/* Preserve nested open tasks rather than letting an ancestor's decoration
- * spread across the subtree: Obsidian's core checkbox rules use its tokens. */
-
-body:is(.theme-light,.theme-dark) .markdown-rendered li.task-list-item:has(> ul, > ol) {
-  text-decoration: none;
-}
-
 @media (forced-colors: active) {
-  body:is(.theme-light,.theme-dark) :is(input.task-list-item-checkbox:is([data-task="/"],[data-task="x"],[data-task="-"],[data-task=">"],[data-task="<"],[data-task="?"],[data-task="!"],[data-task="*"],[data-task="\""],[data-task="l"],[data-task="b"],[data-task="i"],[data-task="S"],[data-task="I"],[data-task="p"],[data-task="c"],[data-task="f"],[data-task="k"],[data-task="w"],[data-task="u"],[data-task="d"],[data-task="n"]),li.task-list-item:is([data-task="/"],[data-task="x"],[data-task="-"],[data-task=">"],[data-task="<"],[data-task="?"],[data-task="!"],[data-task="*"],[data-task="\""],[data-task="l"],[data-task="b"],[data-task="i"],[data-task="S"],[data-task="I"],[data-task="p"],[data-task="c"],[data-task="f"],[data-task="k"],[data-task="w"],[data-task="u"],[data-task="d"],[data-task="n"]) > :is(input.task-list-item-checkbox,label > input.task-list-item-checkbox),[class~="HyperMD-task-line"]:is([data-task="/"],[data-task="x"],[data-task="-"],[data-task=">"],[data-task="<"],[data-task="?"],[data-task="!"],[data-task="*"],[data-task="\""],[data-task="l"],[data-task="b"],[data-task="i"],[data-task="S"],[data-task="I"],[data-task="p"],[data-task="c"],[data-task="f"],[data-task="k"],[data-task="w"],[data-task="u"],[data-task="d"],[data-task="n"]) input.task-list-item-checkbox:not([data-task]))::after {
+  body:is(.theme-light,.theme-dark) :is(input.task-list-item-checkbox:is([data-task="/"],[data-task="x"],[data-task="-"],[data-task=">"],[data-task="<"],[data-task="?"],[data-task="!"],[data-task="*"],[data-task="\""],[data-task="l"],[data-task="b"],[data-task="i"],[data-task="S"],[data-task="I"],[data-task="p"],[data-task="c"],[data-task="f"],[data-task="k"],[data-task="w"],[data-task="u"],[data-task="d"],[data-task="n"]),li.task-list-item:is([data-task="/"],[data-task="x"],[data-task="-"],[data-task=">"],[data-task="<"],[data-task="?"],[data-task="!"],[data-task="*"],[data-task="\""],[data-task="l"],[data-task="b"],[data-task="i"],[data-task="S"],[data-task="I"],[data-task="p"],[data-task="c"],[data-task="f"],[data-task="k"],[data-task="w"],[data-task="u"],[data-task="d"],[data-task="n"]) > :is(input.task-list-item-checkbox,label > input.task-list-item-checkbox),[class~="HyperMD-task-line"]:is([data-task="/"],[data-task="x"],[data-task="-"],[data-task=">"],[data-task="<"],[data-task="?"],[data-task="!"],[data-task="*"],[data-task="\""],[data-task="l"],[data-task="b"],[data-task="i"],[data-task="S"],[data-task="I"],[data-task="p"],[data-task="c"],[data-task="f"],[data-task="k"],[data-task="w"],[data-task="u"],[data-task="d"],[data-task="n"]) input.task-list-item-checkbox:not([data-task]))::before {
     --adw-task-glyph-color: CanvasText;
 
     forced-color-adjust: none;
@@ -1591,8 +1594,6 @@ body:is(.theme-light,.theme-dark):not(.is-mobile) {
   --view-header-height: 44px;
   --tab-font-size: 13px;
   --tab-font-weight: 500;
-  --tab-width: var(--adw-settings-tab-width, 248px);
-  --tab-max-width: calc(var(--adw-settings-tab-width, 248px) + 52px);
   --nav-item-size: 14px;
   /* Core tree rebuilds read the leading inset from this shorthand. */
   --nav-item-padding: 7px 10px 7px 24px;
@@ -1665,10 +1666,6 @@ body .metadata-container .multi-select-pill {
   line-height: 1.35;
 }
 
-body .metadata-container .multi-select-pill-content {
-  overflow-wrap: anywhere;
-}
-
 body .metadata-container .metadata-add-button {
   margin-top: 8px;
   font-weight: 600;
@@ -1690,10 +1687,6 @@ body .metadata-container .metadata-property-key-input {
 
 body .metadata-container .multi-select-pill {
   max-width: 100%;
-}
-
-body .metadata-container .multi-select-pill-content {
-  white-space: normal;
 }
 
 @media print {
@@ -1932,10 +1925,10 @@ body .metadata-container .metadata-property .multi-select-pill-remove-button {
   }
 }
 
-/* Only underline unresolved links on interaction, retaining their distinction. */
+/* Unresolved links keep their dashed decoration in both underline modes. */
 
-body:is(.theme-light,.theme-dark) :is(.markdown-rendered,.metadata-container) :is(a.is-unresolved,.is-unresolved a):is(:hover,:focus-visible) {
-  text-decoration-style: dashed;
+body:is(.theme-light,.theme-dark) :is(.markdown-rendered,.metadata-container,.markdown-source-view,.bases-view) :is(a.is-unresolved,.is-unresolved a,.cm-hmd-internal-link.is-unresolved,.cm-hmd-internal-link .is-unresolved) {
+  --adw-link-style: dashed;
 }
 
 body:is(.theme-light,.theme-dark) :is(.workspace-tab-header-container,.view-header,.nav-header,.workspace-ribbon,.side-dock-ribbon,.workspace-sidedock-vault-profile,.modal.mod-settings,.menu,.status-bar,.titlebar) svg:where(:not(.metadata-property-icon svg,.bases-table-header-icon svg)).lucide-folder {
@@ -2224,16 +2217,31 @@ body:is(.theme-light,.theme-dark) :is(.workspace-tab-header-container,.view-head
 
 /* Non-completion statuses must not inherit Obsidian's checked-task strike. */
 
-body:is(.theme-light,.theme-dark) :is(li.task-list-item[data-task="x"],li.task-list-item[data-task="-"],.cm-line[data-task="x"],.cm-line[data-task="-"],.cm-line:has(input.task-list-item-checkbox:is([data-task="x"],[data-task="-"]))) {
+body:is(.theme-light,.theme-dark) .markdown-source-view.mod-cm6 .cm-line:is([data-task="x"],[data-task="-"]) {
   --checklist-done-decoration: line-through;
   --checklist-done-color: var(--text-muted);
 }
 
-/* Match input class even when the line itself has no data-task attribute. */
+/* Reading View tight lists contain bare text, so never decorate the entire
+ * list item. Use muted text and the semantic glyph; strike only a wrapped
+ * paragraph, and restore normal color on nested lists. */
 
 body:is(.theme-light,.theme-dark) .markdown-rendered li.task-list-item:is([data-task="x"],[data-task="-"]) {
-  text-decoration: line-through;
+  --checklist-done-decoration: none;
+  --checklist-done-color: var(--text-muted);
+
+  text-decoration: none;
   color: var(--text-muted);
+}
+
+body:is(.theme-light,.theme-dark) .markdown-rendered li.task-list-item:is([data-task="x"],[data-task="-"]) > p {
+  text-decoration: line-through;
+}
+
+body:is(.theme-light,.theme-dark) .markdown-rendered li.task-list-item:is([data-task="x"],[data-task="-"]) > :is(ul,ol) {
+  --checklist-done-color: var(--text-normal);
+
+  color: var(--text-normal);
 }
 
 /* File explorer: leave the core tree geometry and inline row offsets
@@ -2485,7 +2493,6 @@ body .metadata-container .metadata-property .multi-select-pill:hover {
 
 body .metadata-container .metadata-property :is(a.internal-link,a.external-link,.multi-select-pill-content.is-link,.metadata-link-inner) {
   color: var(--adw-property-link);
-  text-decoration-color: currentcolor;
   opacity: 1;
 }
 
@@ -2500,14 +2507,14 @@ body .metadata-container .metadata-property .multi-select-pill-remove-button:hov
  * the same indication as pointer hover. */
 
 body:is(.theme-light,.theme-dark) :is(.markdown-rendered,.markdown-source-view,.metadata-container,.bases-view) :is(a[href],a.internal-link,a.external-link,.metadata-link-inner,.multi-select-pill-content.is-link) {
-  text-decoration-line: var(--adw-link-underline, none);
+  text-decoration: var(--adw-link-underline, none) var(--adw-link-style, solid) currentcolor;
   text-underline-offset: 3px;
 }
 
 /* In CM6, the syntax token can wrap a separate .cm-underline span. */
 
 body:is(.theme-light,.theme-dark) .markdown-source-view.mod-cm6 :is(.cm-link,.cm-hmd-internal-link,.cm-url) {
-  text-decoration-line: var(--adw-link-underline, none);
+  text-decoration: var(--adw-link-underline, none) var(--adw-link-style, solid) currentcolor;
   text-underline-offset: 3px;
 }
 
@@ -2708,8 +2715,8 @@ body:not(.is-mobile) .workspace .nav-files-container .nav-file-title.is-active .
   font-weight: 600;
 }
 
-/* Tab strip: retain overflow/drag behavior, but use longer titles and a
- * clearly visible selected tab. No forced stretching or DOM rearrangement. */
+/* Tab strip: keep the selected tab distinct; normal desktop tabs expand
+ * equally in the existing scrollable strip (see the layout rules below). */
 
 body:not(.is-mobile) .workspace .mod-root .workspace-tab-header-container-inner .workspace-tab-header {
   min-height: 36px;
@@ -2720,48 +2727,34 @@ body:not(.is-mobile) .workspace .mod-root .workspace-tab-header-container-inner 
   background: var(--adw-tab-hover);
 }
 
-/* Document surface: reading view is a libadwaita window-style page, while
- * source and live preview retain the native editor/view surface. Scope to
- * Markdown; do not recolor Bases, Canvas, PDFs, or web viewers. */
-
-body:not(.is-mobile) .workspace .mod-root .workspace-leaf-content[data-type="markdown"] > .view-content:has(> .markdown-reading-view) {
-  --background-primary: var(--adw-note-surface);
-
-  background-color: var(--adw-note-surface);
-}
-
 body:is(.theme-light,.theme-dark) .markdown-source-view.mod-cm6 :is(.cm-link,.cm-hmd-internal-link,.cm-url) .cm-underline {
-  text-decoration-line: var(--adw-link-underline, none);
+  text-decoration: var(--adw-link-underline, none) var(--adw-link-style, solid) currentcolor;
   text-underline-offset: 3px;
 }
 
 body:is(.theme-light,.theme-dark) :is(.markdown-rendered,.markdown-source-view,.metadata-container,.bases-view) :is(a[href],a.internal-link,a.external-link,.metadata-link-inner,.multi-select-pill-content.is-link):is(:hover,:focus-visible),
 body:is(.theme-light,.theme-dark) .markdown-source-view.mod-cm6 :is(.cm-link,.cm-hmd-internal-link,.cm-url):is(:hover,:focus-visible) {
-  text-decoration-line: underline;
-}
-
-body:is(.theme-light,.theme-dark) .markdown-source-view.mod-cm6 :is(.cm-link,.cm-hmd-internal-link,.cm-url):is(:hover,:focus-visible) .cm-underline {
-  text-decoration-line: underline;
+  --adw-link-underline: underline;
 }
 
 /* Center title/breadcrumbs between balanced action areas, not just between
  * whichever left/right buttons happen to be visible. */
 
-body:not(.is-mobile) .workspace .mod-root .view-header:has(> .view-header-title-container) {
+body:not(.is-mobile) .workspace .mod-root .workspace-leaf-content[data-type="markdown"] > .view-header {
   display: var(--adw-header-layout, grid);
   grid-template-columns: minmax(0, 1fr) minmax(0, 3fr) minmax(0, 1fr);
   align-items: center;
   gap: 0 8px;
 }
 
-body:not(.is-mobile) .workspace .mod-root .view-header > .view-header-nav-buttons {
+body:not(.is-mobile) .workspace .mod-root .workspace-leaf-content[data-type="markdown"] > .view-header > .view-header-nav-buttons {
   grid-column: 1;
   grid-row: 1;
   justify-self: start;
   min-width: 0;
 }
 
-body:not(.is-mobile) .workspace .mod-root .view-header > .view-header-title-container {
+body:not(.is-mobile) .workspace .mod-root .workspace-leaf-content[data-type="markdown"] > .view-header > .view-header-title-container {
   grid-column: 2;
   grid-row: 1;
   justify-self: stretch;
@@ -2775,14 +2768,14 @@ body:not(.is-mobile) .workspace .mod-root .view-header > .view-header-title-cont
   overflow: hidden;
 }
 
-body:not(.is-mobile) .workspace .mod-root .view-header > .view-header-title-container > .view-header-title-parent {
+body:not(.is-mobile) .workspace .mod-root .workspace-leaf-content[data-type="markdown"] > .view-header > .view-header-title-container > .view-header-title-parent {
   flex: 0 1 auto;
   min-width: 0;
   overflow: hidden;
   white-space: nowrap;
 }
 
-body:not(.is-mobile) .workspace .mod-root .view-header > .view-header-title-container > .view-header-title {
+body:not(.is-mobile) .workspace .mod-root .workspace-leaf-content[data-type="markdown"] > .view-header > .view-header-title-container > .view-header-title {
   flex: 0 1 auto;
   min-width: 0;
   width: auto;
@@ -2792,7 +2785,7 @@ body:not(.is-mobile) .workspace .mod-root .view-header > .view-header-title-cont
   white-space: nowrap;
 }
 
-body:not(.is-mobile) .workspace .mod-root .view-header > .view-actions {
+body:not(.is-mobile) .workspace .mod-root .workspace-leaf-content[data-type="markdown"] > .view-header > .view-actions {
   grid-column: 3;
   grid-row: 1;
   justify-self: end;
@@ -2800,11 +2793,11 @@ body:not(.is-mobile) .workspace .mod-root .view-header > .view-actions {
 }
 
 @container (max-width: 540px) {
-  body:not(.is-mobile) .workspace .mod-root .view-header {
+  body:not(.is-mobile) .workspace .mod-root .workspace-leaf-content[data-type="markdown"] > .view-header {
     --adw-header-layout: flex;
   }
 
-  body:not(.is-mobile) .workspace .mod-root .view-header > .view-header-title-container {
+  body:not(.is-mobile) .workspace .mod-root .workspace-leaf-content[data-type="markdown"] > .view-header > .view-header-title-container {
     flex: 1 1 auto;
   }
 }
@@ -2813,8 +2806,70 @@ body:not(.is-mobile) .workspace .mod-root .view-header > .view-actions {
  * Obsidian's tab overflow and drag-and-drop implementation. */
 
 body:not(.is-mobile) .workspace .mod-root .workspace-tabs:not(.mod-stacked) > .workspace-tab-header-container > .workspace-tab-header-container-inner {
-  flex: 1 1 auto;
+  flex: 1 1 0;
+  width: 0;
   min-width: 0;
+  max-width: none;
+}
+
+/* Obsidian's sibling spacer otherwise competes for the free strip width. */
+body:not(.is-mobile) .workspace .mod-root .workspace-tabs:not(.mod-stacked) > .workspace-tab-header-container > .workspace-tab-header-spacer {
+  flex: 0 0 0;
+  width: 0;
+  min-width: 0;
+}
+
+/* Nautilus-style expanded tabs: preserve the native scroll container, pinned
+ * tabs and stacked mode. Equal side tracks center the title independently
+ * of whether an icon or close button is visible. */
+body:not(.is-mobile) .workspace .mod-root .workspace-tabs:not(.mod-stacked) > .workspace-tab-header-container > .workspace-tab-header-container-inner > .workspace-tab-header:not(.is-pinned,.mod-pinned) {
+  flex: 1 1 0;
+  min-width: 88px;
+  max-width: none;
+  width: auto;
+}
+
+body:not(.is-mobile) .workspace .mod-root .workspace-tabs:not(.mod-stacked) > .workspace-tab-header-container > .workspace-tab-header-container-inner > .workspace-tab-header:not(.is-pinned,.mod-pinned) > .workspace-tab-header-inner {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr) 24px;
+  align-items: center;
+  gap: 4px;
+  padding-inline: 6px;
+}
+
+body:not(.is-mobile) .workspace .mod-root .workspace-tabs:not(.mod-stacked) > .workspace-tab-header-container > .workspace-tab-header-container-inner > .workspace-tab-header:not(.is-pinned,.mod-pinned) > .workspace-tab-header-inner > .workspace-tab-header-inner-icon {
+  display: none;
+}
+
+body:not(.is-mobile) .workspace .mod-root .workspace-tabs:not(.mod-stacked) > .workspace-tab-header-container > .workspace-tab-header-container-inner > .workspace-tab-header:not(.is-pinned,.mod-pinned) > .workspace-tab-header-inner > .workspace-tab-header-inner-title {
+  grid-column: 2;
+  grid-row: 1;
+  min-width: 0;
+  width: auto;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: center;
+}
+
+body:not(.is-mobile) .workspace .mod-root .workspace-tabs:not(.mod-stacked) > .workspace-tab-header-container > .workspace-tab-header-container-inner > .workspace-tab-header:not(.is-pinned,.mod-pinned) > .workspace-tab-header-inner > .workspace-tab-header-inner-close-button {
+  grid-column: 3;
+  grid-row: 1;
+  justify-self: end;
+}
+
+/* Keep the Bases header in flow to avoid layout jumps and preserve keyboard
+ * access. The entire embedded Base reveals its toolbar; touch stays native.
+ * The header is shared across Base view types, not just tables. */
+@media (hover: hover) and (pointer: fine) {
+  body:not(.is-mobile,.adw-always-show-bases-toolbar) :is(.bases-embed,.workspace-leaf-content[data-type="bases"]) .bases-header {
+    opacity: 0;
+  }
+
+  body:not(.is-mobile,.adw-always-show-bases-toolbar) :is(.bases-embed,.workspace-leaf-content[data-type="bases"]):is(:hover,:focus-within) .bases-header,
+  body:not(.is-mobile,.adw-always-show-bases-toolbar) .bases-header:is(:hover,:focus-within) {
+    opacity: 1;
+  }
 }
 
 /* Put the new-tab button and tab list at the far right, like the preview. */
@@ -2907,6 +2962,130 @@ body:is(.theme-light, .theme-dark) .bases-table-header-icon {
   display: var(--bases-table-header-icon-display);
 }
 
+/* GNOME column-view tables: no enclosing frame, transparent headers,
+ * semibold labels and horizontal separators between rows only. */
+body:is(.theme-light,.theme-dark) :is(.bases-embed,.bases-view,.workspace-leaf-content[data-type="bases"]) {
+  --bases-embed-border-width: 0px;
+  --bases-table-container-border-width: 0px;
+  --bases-table-border-color: var(--adw-separator);
+  --bases-table-column-border-width: 0px;
+  --bases-table-row-border-width: 1px;
+  --bases-table-header-background: transparent;
+  --bases-table-header-background-hover: var(--adw-hover);
+  --bases-table-header-color: var(--adw-fg);
+  --bases-table-header-weight: 600;
+  --bases-table-row-background-hover: var(--adw-hover);
+  --bases-table-cell-radius-active: 6px;
+}
+
+/* Markdown Reading View and the CM6 table widget share the same palette.
+ * Do not change widget dimensions, resize handles or selection overlays. */
+body:is(.theme-light,.theme-dark) :is(.markdown-rendered,.markdown-source-view.mod-cm6) {
+  --table-header-background: transparent;
+  --table-header-background-hover: var(--adw-hover);
+  --table-header-color: var(--adw-fg);
+  --table-header-weight: 600;
+  --table-header-border-color: var(--adw-separator);
+  --table-border-color: var(--adw-separator);
+  --table-column-first-border-width: 0px;
+  --table-column-last-border-width: 0px;
+  --table-row-last-border-width: 0px;
+  --table-row-alt-background: transparent;
+  --table-column-alt-background: transparent;
+  --table-row-background-hover: var(--adw-hover);
+}
+
+body:is(.theme-light,.theme-dark) :is(.markdown-rendered table,.markdown-source-view.mod-cm6 .cm-table-widget table) {
+  border: 0;
+}
+
+body:is(.theme-light,.theme-dark) :is(.markdown-rendered table,.markdown-source-view.mod-cm6 .cm-table-widget table) :is(th,td) {
+  border-inline-width: 0;
+  border-block-start-width: 0;
+  border-block-end: 1px solid var(--adw-separator);
+  vertical-align: middle;
+}
+
+body:is(.theme-light,.theme-dark) :is(.markdown-rendered table,.markdown-source-view.mod-cm6 .cm-table-widget table) > tbody > tr:last-child > td {
+  border-block-end-width: 0;
+}
+
+@media (forced-colors: active) {
+  body:is(.theme-light,.theme-dark) :is(.bases-embed,.bases-view,.workspace-leaf-content[data-type="bases"]) {
+    --bases-table-border-color: CanvasText;
+  }
+
+  body:is(.theme-light,.theme-dark) :is(.markdown-rendered table,.markdown-source-view.mod-cm6 .cm-table-widget table) :is(th,td) {
+    border-block-end-color: CanvasText;
+  }
+}
+
+/* Long labels: wrap within the existing row and preserve core tree geometry.
+ * Opt-out is independent of property wrapping. */
+body:not(.adw-no-wrap-file-tree) .nav-files-container :is(.nav-file-title-content,.nav-folder-title-content) {
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-overflow: clip;
+}
+
+body.adw-no-wrap-file-tree .nav-files-container :is(.nav-file-title-content,.nav-folder-title-content) {
+  white-space: nowrap;
+  overflow-wrap: normal;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Reserve a leading glyph slot on every wrapped line. The glyph is
+ * anchored to the first line rather than participating in inline flow.
+ * Keep the original inline icon layout when wrapping is disabled. */
+:is(html:not(.is-mobile) body:not(.is-mobile,.adw-no-wrap-file-tree) .workspace, body.is-mobile:not(.adw-no-wrap-file-tree)) .nav-files-container :is(.nav-folder-title-content,.nav-file-title-content) {
+  position: relative;
+  padding-inline-start: var(--adw-tree-icon-inset, 24px);
+}
+
+:is(html:not(.is-mobile) body:not(.is-mobile,.adw-no-wrap-file-tree) .workspace, body.is-mobile:not(.adw-no-wrap-file-tree)) .nav-files-container :is(.nav-folder-title-content,.nav-file-title-content)::before {
+  position: absolute;
+  inset-inline-start: 0;
+  top: max(0px, calc(.7em - 8px));
+  margin-inline-end: 0;
+}
+
+/* Plugin icons are siblings and already occupy their own leading space. */
+:is(html:not(.is-mobile) body:not(.is-mobile) .workspace, body.is-mobile) .nav-files-container :is(.nav-folder-title,.nav-file-title) > :is(.iconize-icon,svg,img) ~ :is(.nav-folder-title-content,.nav-file-title-content),
+body.adw-hide-tree-icons .nav-files-container :is(.nav-folder-title-content,.nav-file-title-content) {
+  --adw-tree-icon-inset: 0px;
+}
+
+/* Properties: only multiline-capable controls and rendered values can wrap.
+ * Native input elements, date controls and checkboxes retain their semantics. */
+body:not(.adw-no-wrap-properties) .metadata-container .metadata-property :is(.metadata-property-key-input,.metadata-input-text,.metadata-input-longtext,.metadata-link-inner,.multi-select-pill-content):not(input,select) {
+  min-width: 0;
+  max-width: 100%;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  text-overflow: clip;
+}
+
+body:not(.adw-no-wrap-properties) .metadata-container .metadata-property :is(.metadata-property-key-input,.metadata-input-text,.metadata-input-longtext,.metadata-link-inner)[contenteditable="true"] {
+  height: auto;
+  min-height: var(--metadata-input-height);
+}
+
+body.adw-no-wrap-properties .metadata-container .metadata-property :is(.metadata-property-key-input,.metadata-input-text,.metadata-input-longtext,.metadata-link-inner,.multi-select-pill-content):not(input,select) {
+  white-space: nowrap;
+  overflow-wrap: normal;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Preserve explicit line breaks and horizontal scrolling when editing
+ * genuine multiline text with automatic wrapping disabled. */
+body.adw-no-wrap-properties .metadata-container .metadata-property :is(textarea,[contenteditable="true"]):is(.metadata-input-longtext,.metadata-input-text,.metadata-property-key-input) {
+  white-space: pre;
+  overflow-x: auto;
+}
+
 /* 19 — Optional Style Settings controls. Default values are the original layout. */
 
 /* @settings
@@ -2921,21 +3100,35 @@ settings:
     type: class-toggle
     default: false
   -
+    id: adw-hide-tree-icons
+    title: Hide theme file explorer icons
+    description: Use this when another plugin embeds its own icons inside file or folder titles.
+    type: class-toggle
+    default: false
+  -
     id: adw-underline-links
     title: Always underline links
     description: Underline links even when not hovered or focused.
     type: class-toggle
     default: false
   -
-    id: adw-settings-tab-width
-    title: Tab width
-    description: Preferred desktop tab width in pixels. Tabs can still shrink to fit.
-    type: variable-number-slider
-    default: 248
-    min: 120
-    max: 480
-    step: 4
-    format: px
+    id: adw-always-show-bases-toolbar
+    title: Always show Bases toolbar
+    description: Keep the Bases toolbar visible instead of revealing it on mouse hover or keyboard focus. Touch devices always show it.
+    type: class-toggle
+    default: false
+  -
+    id: adw-no-wrap-file-tree
+    title: Disable file tree text wrapping
+    description: Keep file and folder names on one line and truncate long names.
+    type: class-toggle
+    default: false
+  -
+    id: adw-no-wrap-properties
+    title: Disable property text wrapping
+    description: Keep long property labels and values on one line where possible; preserve explicit multiline text.
+    type: class-toggle
+    default: false
   -
     id: adw-settings-property-width
     title: Property name width
