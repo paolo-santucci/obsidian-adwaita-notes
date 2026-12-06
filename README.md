@@ -19,7 +19,8 @@ Adwaita Notes pairs a restrained color palette with symbolic icons, rounded cont
 - Unified Properties groups, unfilled list values and accent-tinted tags.
 - Minimal property labels and Bases column headers with optional type icons.
 - Internal and external links underlined on hover or keyboard focus by default, with optional permanent underlining.
-- Equal-width desktop tabs with centered labels, adjustable property name width and indentation guides in the file tree and nested lists.
+- Equal-width desktop tabs with centered text-only labels, adjustable property name width and indentation guides in the file tree and nested lists.
+- GNOME column-view inspired Bases and rendered Markdown tables.
 - Contextual Bases toolbars, revealed on hover or keyboard focus, with an always-visible option.
 - 23 task-list markers, including alternative statuses inside callouts.
 - Coordinated menus, preferences, switches, dialogs and editor surfaces.
