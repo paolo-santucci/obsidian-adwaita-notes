@@ -2743,11 +2743,7 @@ body:is(.theme-light,.theme-dark) .markdown-source-view.mod-cm6 :is(.cm-link,.cm
 
 body:is(.theme-light,.theme-dark) :is(.markdown-rendered,.markdown-source-view,.metadata-container,.bases-view) :is(a[href],a.internal-link,a.external-link,.metadata-link-inner,.multi-select-pill-content.is-link):is(:hover,:focus-visible),
 body:is(.theme-light,.theme-dark) .markdown-source-view.mod-cm6 :is(.cm-link,.cm-hmd-internal-link,.cm-url):is(:hover,:focus-visible) {
-  text-decoration: underline var(--adw-link-style, solid) currentcolor;
-}
-
-body:is(.theme-light,.theme-dark) .markdown-source-view.mod-cm6 :is(.cm-link,.cm-hmd-internal-link,.cm-url):is(:hover,:focus-visible) .cm-underline {
-  text-decoration: underline var(--adw-link-style, solid) currentcolor;
+  --adw-link-underline: underline;
 }
 
 /* Center title/breadcrumbs between balanced action areas, not just between
