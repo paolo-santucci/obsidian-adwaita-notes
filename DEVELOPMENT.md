@@ -233,7 +233,7 @@ Repeat relevant rows in both Light and Dark. For release candidates, use default
 | --- | --- | --- |
 | R01 | Open notes with both sidebars, resize panes, zoom and change window frame setting | Surfaces continuous, separators subtle, no clipping; OS decorations unchanged by CSS |
 | R02 | Open one, several and many tabs; pin, close, reorder, drag and overflow tabs | Normal tabs share available width and text-only labels are centered; pinned/stacked tabs remain native; plus and list controls reachable; no overlap or broken drag |
-| R18 | Keep one tab per group, open/close a second, split, drop a file on the strip, stack, turn off the tab title bar, use mobile | Single desktop tab hidden and strip geometry unchanged; two or more, stacked, title-bar-off and mobile tabs stay visible |
+| R18 | Keep one tab per group, open/close a second, split, drop a file on the strip, stack, use mobile | Single desktop tab hidden and strip geometry unchanged; two or more, stacked and mobile tabs stay visible |
 | R03 | Open deeply nested note paths and narrow splits | Breadcrumb/title centered when room allows; long text truncates without hiding actions |
 | R04 | Expand/collapse folders; navigate Markdown, `.base`, `.canvas` and other attachments | Correct symbolic icons, stable alignment, inset tree, wrapping and opt-out, no duplicated plugin icons |
 | R05 | Toggle indentation guides on/off with nested files, unordered/ordered lists and task lists | Lines disappear/return; nesting, expanders and active guide behavior remain correct |
@@ -499,10 +499,10 @@ The maintainer approved the final test stylesheet in PR #3 and requested publica
 
 **Single tab.** A desktop, non-stacked root tab group with one tab hides it, following [AdwTabBar autohide](https://gnome.pages.gitlab.gnome.org/libadwaita/doc/main/property.TabBar.autohide.html). Constraints behind the rule:
 
-- `:only-child` on the tab header needs no relational selector.
+- The rule counts `.workspace-tab-header` siblings with `:nth-child(1 of …)` and `:nth-last-child(1 of …)`. It needs no relational selector and ignores any other element in the strip.
 - It uses `visibility: hidden`, not `display: none`. Obsidian's `getTabInsertLocation` measures the tab's rectangle, so a removed box collapses the drop indicator. Hidden tabs keep their geometry.
 - `-webkit-app-region: drag` lets the empty strip move a frameless window; core marks tabs `no-drag`.
-- `body.show-view-header` guards the rule. Without that header the tab is the only place showing the title and close button.
+- A first version used `:only-child` and a `body.show-view-header` guard. It worked on Obsidian 1.15.1, but the maintainer still saw the tab on 1.16; the cause is not confirmed, so both assumptions were removed. With the tab title bar off, a single tab is therefore hidden too.
 - The strip itself stays, because it holds the new-tab, tab-list, sidebar and window controls.
 - Unlike AdwTabBar, a single pinned tab is hidden too: the tab header has no pinned class, only a nested status icon, and a `:has()` selector was not worth a scanner warning.
 
@@ -514,7 +514,9 @@ Regression: R02, R18.
 
 **Hidden window frame.** The new-tab and tab-list buttons are positioned absolutely from the right edge, so with the frame hidden and the right sidebar closed they sat under the window buttons. The top-right tab strip now adds Obsidian's own `--frame-right-space` to both offsets and to the strip padding, through `--adw-window-controls`. It is zero with a native or Obsidian frame, in full screen and on mobile. The padding rule needs its higher specificity to beat core's own `.mod-top-right-space` padding. Regression: R01, R02, hidden and native frame, right sidebar open and closed, one tab group and a split.
 
-**Size.** The released file went from 157,061 to 106,649 bytes. Each step keeps rendering unchanged:
+**Note background.** Reading View used `--adw-note-surface` while the editor used `--adw-view`, so the page changed shade when switching modes. The maintainer reported it as a defect. Both now use `--adw-view`, the libadwaita view color, and the extra token is gone. Regression: R01, R15, both modes and both themes.
+
+**Size.** The released file went from 157,061 to 106,319 bytes. Each step keeps rendering unchanged:
 
 | Step | Why it is safe, and what to preserve |
 | --- | --- |

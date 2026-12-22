@@ -1036,7 +1036,6 @@ body .metadata-container .metadata-add-button {
 
 body.theme-light {
   --adw-chrome: #fff;
-  --adw-note-surface: #fafafb;
   --adw-tab-hover: #efeff1;
   --adw-pane-edge: rgb(0 0 6 / 12%);
   --adw-property-card: #fff;
@@ -1046,7 +1045,6 @@ body.theme-light {
 
 body.theme-dark {
   --adw-chrome: #2e2e32;
-  --adw-note-surface: #222226;
   --adw-tab-hover: #39393d;
   --adw-pane-edge: rgb(0 0 6 / 45%);
   --adw-property-card: #36363a;
@@ -2267,12 +2265,6 @@ body:not(.is-mobile) .workspace .nav-files-container .nav-file-tag {
   font-weight: 600;
 }
 
-body:not(.is-mobile) .workspace .mod-root .markdown-reading-view {
-  --background-primary: var(--adw-note-surface);
-
-  background-color: var(--adw-note-surface);
-}
-
 body .metadata-container .metadata-properties > .metadata-property:first-child {
   border-radius: 12px 12px 0 0;
 }
@@ -2540,12 +2532,6 @@ body:not(.is-mobile) .workspace .mod-root .view-header :is(.view-header-title-co
   background: transparent;
 }
 
-body:not(.is-mobile) .workspace .mod-root .markdown-reading-view .markdown-preview-view {
-  --background-primary: var(--adw-note-surface);
-
-  background-color: var(--adw-note-surface);
-}
-
 @media print {
   body:not(.is-mobile) .workspace .mod-root .markdown-reading-view .markdown-preview-view {
     background-color: #fff;
@@ -2714,10 +2700,10 @@ body:not(.is-mobile) .workspace .mod-root .workspace-tabs:not(.mod-stacked) > .w
   justify-self: end;
 }
 
-/* Single tab: hide it, like an autohiding AdwTabBar. The view header already
- * shows its title, so keep the tab when that header is turned off. Only
- * visibility changes: layout and drop targets keep their native geometry. */
-body.show-view-header:not(.is-mobile) .workspace .mod-root .workspace-tabs:not(.mod-stacked) > .workspace-tab-header-container > .workspace-tab-header-container-inner > .workspace-tab-header:only-child {
+/* Single tab: hide it, like an autohiding AdwTabBar. Count tab headers only,
+ * so other elements in the strip do not matter. Only visibility changes:
+ * layout and drop targets keep their native geometry. */
+body:not(.is-mobile) .workspace .mod-root .workspace-tabs:not(.mod-stacked) > .workspace-tab-header-container > .workspace-tab-header-container-inner > .workspace-tab-header:nth-child(1 of .workspace-tab-header):nth-last-child(1 of .workspace-tab-header) {
   visibility: hidden;
   -webkit-app-region: drag;
 }
