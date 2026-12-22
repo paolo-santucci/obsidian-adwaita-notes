@@ -10,6 +10,11 @@
 
 The root MIT license applies only to original project material, not the third-party artwork. Attribution and a license link are also embedded in `theme.css` so they accompany the gallery-distributed file. Adwaita artwork is not a claim of affiliation or endorsement.
 
+## GNOME Icon Development Kit
+
+- `icons/glasses.svg`, by Jakub Steiner, from the [GNOME Icon Development Kit](https://gitlab.gnome.org/Teams/Design/icon-development-kit), dedicated to the public domain under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). It is not covered by the Debian provenance note above.
+- Changes: the bundled file is unmodified; the copy in `theme.css` has its metadata removed and path data shortened.
+
 ## Fonts
 
 No font files are distributed. Adwaita Sans, Adwaita Mono and fallback fonts are referenced by family name only and are supplied by the user's system.

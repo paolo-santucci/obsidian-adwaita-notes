@@ -508,9 +508,9 @@ The maintainer approved the final test stylesheet in PR #3 and requested publica
 
 Regression: R02, R18.
 
-**Reading icon.** `lucide-book-open` and `lucide-book` used Adwaita's `help-contents-symbolic`, a document with a lifebuoy that reads as help. Adwaita has no open-book symbol, so the glyph is an original MIT drawing on the 16px symbolic grid with 2px strokes. Regression: R14, both modes, 1x and 2x.
+**Reading icon.** `lucide-book-open` and `lucide-book` used Adwaita's `help-contents-symbolic`, a document with a lifebuoy that reads as help. It is replaced by the unmodified shape of `glasses` from the [GNOME Icon Development Kit](https://gitlab.gnome.org/Teams/Design/icon-development-kit) (CC0, tagged "read"), because the [HIG](https://developer.gnome.org/hig/guidelines/ui-icons.html) recommends reusing existing symbolic icons. The maintainer chose it over the kit's closed book and an original open book. The original is kept as `icons/glasses.svg`. Regression: R14, both modes, 1x and 2x.
 
-**Size.** The released file went from 157,061 to 106,047 bytes. Each step keeps rendering unchanged:
+**Size.** The released file went from 157,061 to 106,090 bytes. Each step keeps rendering unchanged:
 
 | Step | Why it is safe, and what to preserve |
 | --- | --- |

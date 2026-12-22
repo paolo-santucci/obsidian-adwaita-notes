@@ -6,8 +6,8 @@ All notable changes are documented here. Versions follow [Semantic Versioning](h
 
 ### Changed
 - Hide the tab when a desktop tab group contains only one, like an autohiding GNOME tab bar. It returns with the second tab, and stays visible when Obsidian's tab title bar is turned off.
-- Use an open-book icon for the button that switches to Reading View.
-- Reduce the released stylesheet from 157,061 to 106,047 bytes (about 32%) without changing any other rendered style: shorter private-token selectors, optimized SVG paths, removal of overridden and unused declarations, and safe selector compaction in the release build.
+- Use GNOME's glasses icon for the button that switches to Reading View.
+- Reduce the released stylesheet from 157,061 to 106,090 bytes (about 32%) without changing any other rendered style: shorter private-token selectors, optimized SVG paths, removal of overridden and unused declarations, and safe selector compaction in the release build.
 
 ## 1.0.6 — 2026-12-06
 
