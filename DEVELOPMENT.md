@@ -503,10 +503,27 @@ The maintainer approved the final test stylesheet in PR #3 and requested publica
 - It uses `visibility: hidden`, not `display: none`. Obsidian's `getTabInsertLocation` measures the tab's rectangle, so a removed box collapses the drop indicator. Hidden tabs keep their geometry.
 - `-webkit-app-region: drag` lets the empty strip move a frameless window; core marks tabs `no-drag`.
 - A first version used `:only-child` and a `body.show-view-header` guard. It worked on Obsidian 1.15.1, but the maintainer still saw the tab on 1.16; the cause is not confirmed, so both assumptions were removed. The maintainer then confirmed the tab is hidden. With the tab title bar off, a single tab is therefore hidden too.
-- The strip itself stays, because it holds the new-tab, tab-list, sidebar and window controls.
+- The strip itself stays, because it holds the new-tab, tab-list, sidebar and window controls. The view header is laid over it, as described next.
 - Unlike AdwTabBar, a single pinned tab is hidden too: the tab header has no pinned class, only a nested status icon, and a `:has()` selector was not worth a scanner warning.
 
 Regression: R02, R18.
+
+**Single-tab header bar.** With the tab hidden, the strip was an empty row above the view header. The maintainer asked to reclaim it, so both now form one header bar, as in GNOME apps. Constraints behind the rules:
+
+- Core sets `contain: strict` on `.workspace-leaf`, so the header alone cannot leave it. The whole leaf moves up by `--header-height` and grows by the same amount, and `.workspace-tab-container` needs `overflow: visible`. The strip controls get `z-index: 1` to stay above the leaf.
+- The single leaf is counted like the single tab, without a relational selector.
+- `--adw-header-start` and `--adw-header-end` reserve room for the strip controls: 34px per button, 42px for the left sidebar button, plus `--frame-right-space` with a hidden frame. They follow core's `mod-top-*-space` classes and `show-ribbon`. With a hidden frame, core leaves the right sidebar button in the root strip even while that sidebar is open and sets no class for it, so every top group reserves its width.
+- The tab container is a size container. Panes of 540px or less keep two rows, matching the existing header breakpoint.
+- The grid centers the title until one side needs more room, like GtkHeaderBar.
+- The header is shown even with the tab title bar off, because the row is occupied anyway and the title would otherwise be missing.
+- The window drag area is a `::before` box that stops short of the strip controls. Chromium applies regions in document order, so a drag region on the whole header would swallow clicks on those earlier buttons.
+- macOS and right-to-left layouts keep two rows: the traffic lights and mirrored controls could not be tested.
+- Known change: a file dropped on the header opens in the current tab. Before, dropping near either end of the empty strip opened a new tab. Dragging tabs is unaffected in code, since core resolves those targets by geometry.
+- A custom view without a `.view-header` would sit under the strip controls. No core view tested does this.
+
+Regression: R01, R02, R18.
+
+**Selected-file guides.** `--adw-sidebar-current` was opaque and covered the guide lines, which are borders of ancestor containers. It is now a translucent overlay that gives the same color on `--adw-sidebar`, within one 8-bit level per channel. Keep it translucent. Regression: R05, both modes.
 
 **Reading icon.** `lucide-book-open` and `lucide-book` used Adwaita's `help-contents-symbolic`, a document with a lifebuoy that reads as help. It is replaced by the unmodified shape of `glasses` from the [GNOME Icon Development Kit](https://gitlab.gnome.org/Teams/Design/icon-development-kit) (CC0, tagged "read"), because the [HIG](https://developer.gnome.org/hig/guidelines/ui-icons.html) recommends reusing existing symbolic icons. The maintainer chose it over the kit's closed book and an original open book. The original is kept as `icons/glasses.svg`. Regression: R14, both modes, 1x and 2x.
 
@@ -516,7 +533,7 @@ Regression: R02, R18.
 
 **Note background.** Reading View used `--adw-note-surface` while the editor used `--adw-view`, so the page changed shade when switching modes. The maintainer reported it as a defect. Both now use `--adw-view`, the libadwaita view color, and the extra token is gone. Regression: R01, R15, both modes and both themes.
 
-**Size.** The released file went from 157,061 to 105,576 bytes. Each step keeps rendering unchanged:
+**Size.** The released file went from 157,061 to 109,111 bytes. Each step keeps rendering unchanged:
 
 | Step | Why it is safe, and what to preserve |
 | --- | --- |
@@ -528,5 +545,7 @@ Regression: R02, R18.
 | Compact selectors in the build | Whitespace around `>`, `~` and `,`, inside parentheses, quotes around plain identifiers, and the last semicolon of a block. Quoted strings are never touched, and assertions cover the edge cases. |
 
 Verification used Obsidian 1.15.1 on Linux, the newest build publicly downloadable from GitHub, not 1.16.0. Computed styles of every element, `::before` and `::after` were compared between the released 1.0.6 and this build. Desktop covered both modes: Live Preview, Reading View, Properties, all Style Settings toggles, Bases, Canvas, Command Palette, Settings, menus, three tabs and stacked tabs. Emulated mobile covered both modes for Live Preview, Reading View, toggles and Bases. Only the single tab and the reading icon differed. After the New note and window-frame fixes, the desktop dark comparison was repeated with a native frame for Canvas, Command Palette, Settings, menus and tabs; only those icons differed. The right-hand controls were checked by measuring and clicking them in the states listed above. Optimized SVGs were rendered as masks at 16 and 18px at 1x, 1.5x, 2x and 3x; the largest difference was one antialiasing step (66/255) at a pixel. Chromium parsed the source and the built file into identical rules. Physical phones, Windows, macOS, print and forced colors were not run.
+
+The single-tab header bar was measured and hit-tested in every combination of ribbon, frame style and sidebar state, and in splits, Canvas, Bases, graph, empty and popout views. With two tabs, stacked tabs and a narrow split (dark), computed styles changed only in the strip buttons and the selected-file color; emulated mobile (light) did not change.
 
 The 1.0.6 publication guard in `release.yml` is retargeted to 1.0.7, so merging this version to `main` tags and publishes it.

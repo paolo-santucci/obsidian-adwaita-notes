@@ -1143,7 +1143,7 @@ body.theme-light {
   --adw-property-chip: #ededf0;
   --adw-tab-current: #e5e5e8;
   --adw-toolbar-edge: rgb(0 0 6 / 9%);
-  --adw-sidebar-current: #d7d7da;
+  --adw-sidebar-current: rgb(0 0 6 / 8.4%);
 }
 
 body.theme-dark {
@@ -1152,7 +1152,7 @@ body.theme-dark {
   --adw-property-chip: #47474d;
   --adw-tab-current: #434348;
   --adw-toolbar-edge: rgb(0 0 6 / 35%);
-  --adw-sidebar-current: #45454a;
+  --adw-sidebar-current: rgb(255 255 255 / 11.2%);
 }
 
 body .metadata-container .metadata-property :is(a.is-unresolved,.is-unresolved a) {
@@ -2731,6 +2731,87 @@ body:not(.is-mobile) .workspace .mod-root .workspace-tab-header-new-tab {
 body:not(.is-mobile,.mod-macos) .workspace .mod-root .workspace-tab-header-container > .sidebar-toggle-button.mod-right {
   flex: 0 0 auto;
   padding-inline-end: 0;
+}
+
+/* Single tab: move the view up over the empty tab strip, so the view header
+ * and the strip controls form one header bar. Panes too narrow for both keep
+ * two rows, as do macOS and right-to-left layouts. The leaf itself must move,
+ * because core contains its paint. */
+body:not(.is-mobile) .workspace .mod-root .workspace-tabs:not(.mod-stacked) {
+  --adw-header-start: 0px;
+  --adw-header-end: 68px;
+}
+
+/* Core puts a sidebar button in the strip while that sidebar is closed. With
+ * a hidden frame the right one stays there while the sidebar is open too. */
+body:not(.is-mobile) .workspace .mod-root .workspace-tabs.mod-top-right-space:not(.mod-stacked),
+body.is-hidden-frameless:not(.is-mobile) .workspace .mod-root .workspace-tabs.mod-top:not(.mod-stacked) {
+  --adw-header-end: 102px;
+}
+
+body.is-hidden-frameless:not(.is-mobile,.is-fullscreen) .workspace .mod-root .workspace-tabs.mod-top-right-space:not(.mod-stacked) {
+  --adw-header-end: calc(102px + var(--frame-right-space, 0px));
+}
+
+body:not(.is-mobile,.show-ribbon) .workspace .mod-root .workspace-tabs.mod-top-left-space:not(.mod-stacked) {
+  --adw-header-start: 42px;
+}
+
+body:not(.is-mobile) .workspace .mod-root .workspace-tab-header-container > :is(.workspace-tab-header-new-tab,.workspace-tab-header-tab-list,.sidebar-toggle-button) {
+  z-index: 1;
+}
+
+body:not(.is-mobile) .workspace .mod-root .workspace-tab-header-container > :is(.workspace-tab-header-new-tab,.workspace-tab-header-tab-list) {
+  position: relative;
+  padding-block: 7px;
+}
+
+body:not(.is-mobile,.mod-macos,.mod-rtl,.mod-system-rtl) .workspace .mod-root .workspace-tabs:not(.mod-stacked) > .workspace-tab-container {
+  container-type: inline-size;
+  overflow: visible;
+}
+
+@container (min-width: 541px) {
+  body:not(.is-mobile,.mod-macos,.mod-rtl,.mod-system-rtl) .workspace .mod-root .workspace-tabs:not(.mod-stacked) > .workspace-tab-container > .workspace-leaf:nth-child(1 of .workspace-leaf):nth-last-child(1 of .workspace-leaf) {
+    height: calc(100% + var(--header-height));
+    margin-top: calc(-1 * var(--header-height));
+  }
+
+  /* Stay visible with the tab title bar off: the row is there anyway. */
+  body:not(.is-mobile,.mod-macos,.mod-rtl,.mod-system-rtl) .workspace .mod-root .workspace-tabs:not(.mod-stacked) > .workspace-tab-container > .workspace-leaf:nth-child(1 of .workspace-leaf):nth-last-child(1 of .workspace-leaf) > .workspace-leaf-content > .view-header {
+    display: flex;
+    flex: 0 0 var(--header-height);
+    padding-top: 1px;
+  }
+
+  /* As in GtkHeaderBar, center the title until one side needs more room. */
+  body:not(.is-mobile,.mod-macos,.mod-rtl,.mod-system-rtl) .workspace .mod-root .workspace-tabs:not(.mod-stacked) > .workspace-tab-container > .workspace-leaf:nth-child(1 of .workspace-leaf):nth-last-child(1 of .workspace-leaf) > .workspace-leaf-content[data-type="markdown"] > .view-header {
+    display: grid;
+    grid-template-columns: minmax(max-content, 1fr) minmax(0, auto) minmax(max-content, 1fr);
+  }
+
+  body:not(.is-mobile,.mod-macos,.mod-rtl,.mod-system-rtl) .workspace .mod-root .workspace-tabs:not(.mod-stacked) > .workspace-tab-container > .workspace-leaf:nth-child(1 of .workspace-leaf):nth-last-child(1 of .workspace-leaf) > .workspace-leaf-content > .view-header > .view-header-left {
+    margin-inline-start: var(--adw-header-start);
+  }
+
+  body:not(.is-mobile,.mod-macos,.mod-rtl,.mod-system-rtl) .workspace .mod-root .workspace-tabs:not(.mod-stacked) > .workspace-tab-container > .workspace-leaf:nth-child(1 of .workspace-leaf):nth-last-child(1 of .workspace-leaf) > .workspace-leaf-content > .view-header > .view-actions {
+    margin-inline-end: var(--adw-header-end);
+  }
+
+  /* Drag the window from the free header area only. Later regions win, so
+   * this one must not reach the strip controls, which come earlier. */
+  body:not(.is-mobile,.mod-macos,.mod-rtl,.mod-system-rtl,.is-grabbing,.is-fullscreen) .workspace .mod-root .workspace-tabs.mod-top:not(.mod-stacked) > .workspace-tab-container > .workspace-leaf:nth-child(1 of .workspace-leaf):nth-last-child(1 of .workspace-leaf) > .workspace-leaf-content > .view-header::before {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    inset-inline: calc(10px + var(--adw-header-start)) calc(10px + var(--adw-header-end));
+    z-index: -1;
+    -webkit-app-region: drag;
+  }
+
+  body:not(.is-mobile) .workspace .mod-root .workspace-leaf-content > .view-header :is(.clickable-icon,.view-header-title,.view-header-breadcrumb) {
+    -webkit-app-region: no-drag;
+  }
 }
 
 body:is(.theme-light,.theme-dark) .metadata-container .metadata-property:not([data-property-key="tags"]) .multi-select-pill {

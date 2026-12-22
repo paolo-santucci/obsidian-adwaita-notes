@@ -6,14 +6,16 @@ All notable changes are documented here. Versions follow [Semantic Versioning](h
 
 ### Changed
 - Hide the tab when a desktop tab group contains only one, like an autohiding GNOME tab bar. It returns with the second tab.
+- With a single tab, merge the empty tab row into the view header, so the note gains one row of height. Panes 540px wide or less, macOS and right-to-left layouts keep two rows.
 - Use GNOME's glasses icon for the button that switches to Reading View.
 - Use GNOME's new-document icon for New note in the file explorer toolbar and menus.
 - Keep the right sidebar button last on the right while that sidebar is closed.
-- Reduce the released stylesheet from 157,061 to 105,576 bytes (about 33%) without changing any other rendered style: shorter private-token selectors, optimized SVG paths, removal of overridden and unused declarations, and safe selector compaction in the release build.
+- Reduce the released stylesheet from 157,061 to 109,111 bytes (about 30%) without changing any other rendered style: shorter private-token selectors, optimized SVG paths, removal of overridden and unused declarations, and safe selector compaction in the release build.
 
 ### Fixed
 - Use the same note background in Reading View and editing.
 - Keep the new-tab and tab-list buttons clear of the window buttons when the window frame is hidden and the right sidebar is closed.
+- Keep indentation guides visible across the selected file in the desktop file explorer.
 
 ## 1.0.6 — 2026-12-06
 

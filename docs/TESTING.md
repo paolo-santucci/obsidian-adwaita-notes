@@ -8,6 +8,8 @@ Use a clean vault with the core Bases plugin enabled and community plugins disab
 | File tree | Native container geometry, no visible guides by default; folder depth and expanders intact |
 | Tabs | Text vertically aligned; new-tab control right aligned; close, drag and overflow work |
 | Right-hand tab controls | New tab, tab list, then the right sidebar button while that sidebar is closed; none covered by window buttons, in native and hidden frames, splits and stacked tabs |
+| Single-tab header bar | With one tab, header and tab controls share one row and nothing overlaps: sidebars open and closed, ribbon on and off, native and hidden frames, splits above and below 540px, tab title bar off, Canvas, Bases, graph and empty tab |
+| Indentation guides | With guides on, lines continue through the selected file in both modes |
 | Single tab | Tab hidden with one tab per group, visible again with two; plus and tab-list controls, window dragging and dropping onto the strip still work |
 | Note toolbar | Centered breadcrumb; hamburger opens original menu; navigation buttons remain accessible |
 | Vault controls | Visible symbolic icons with consistent spacing; settings/help still open |
