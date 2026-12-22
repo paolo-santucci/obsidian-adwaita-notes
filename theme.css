@@ -1962,6 +1962,12 @@ svg.lucide-edit-3 {
   --adw-ui-glyph: var(--adw-shared-svg-14);
 }
 
+/* Core reuses the edit icon for New note in the file explorer toolbar and
+ * its menus; canvas Edit actions keep the pencil. */
+:is(.nav-header,.menu-item[data-section="action-primary"]) svg.lucide-edit {
+  --adw-ui-glyph: var(--adw-shared-svg-15);
+}
+
 svg.lucide-list {
   --adw-ui-glyph: url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"%3E%3Cpath d="M2 1c-.555 0-1 .445-1 1v2c0 .555.445 1 1 1h2c.555 0 1-.445 1-1V2c0-.555-.445-1-1-1zm5 1v2h8V2zM2 6.016c-.555 0-1 .445-1 1v1.98c0 .55.445 1 1 1h2c.555 0 1-.45 1-1v-1.98c0-.555-.445-1-1-1zM7 7v2h8V7zm-5 4c-.555 0-1 .445-1 1v1.98c0 .551.445 1 1 1h2c.555 0 1-.449 1-1V12c0-.555-.445-1-1-1zm5 .984v2h8v-2zm0 0"/%3E%3C/svg%3E');
 }
@@ -2401,6 +2407,17 @@ body:not(.is-mobile) .workspace .mod-root .workspace-tabs.mod-top .workspace-tab
   box-shadow: none;
 }
 
+/* Hidden window frame: the top-right tab strip also holds the window buttons.
+ * Core reserves their width as padding, but the controls below are positioned
+ * absolutely, so shift both by the same measured width. */
+body.is-hidden-frameless:not(.is-mobile,.is-fullscreen) .workspace .mod-root .workspace-tabs.mod-top-right-space {
+  --adw-window-controls: var(--frame-right-space, 0px);
+}
+
+body.is-hidden-frameless:not(.is-mobile,.is-fullscreen) .workspace .mod-root .workspace-tabs.mod-top-right-space .workspace-tab-header-container {
+  padding-right: calc(78px + var(--adw-window-controls));
+}
+
 body:not(.is-mobile) .workspace .mod-root .workspace-tab-header-container-inner {
   display: flex;
   align-items: center;
@@ -2730,7 +2747,7 @@ body:not(.is-mobile) .workspace .mod-root .workspace-tab-header-tab-list {
 }
 
 body:not(.is-mobile) .workspace .mod-root .workspace-tab-header-new-tab {
-  right: 42px;
+  right: calc(42px + var(--adw-window-controls, 0px));
   margin: 0;
 }
 
@@ -2740,7 +2757,7 @@ body:not(.is-mobile) .workspace .mod-root .workspace-tabs:not(.mod-stacked) > .w
 }
 
 body:not(.is-mobile) .workspace .mod-root .workspace-tab-header-tab-list {
-  right: 8px;
+  right: calc(8px + var(--adw-window-controls, 0px));
   margin: 0;
 }
 
