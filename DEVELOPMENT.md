@@ -549,3 +549,14 @@ Verification used Obsidian 1.15.1 on Linux, the newest build publicly downloadab
 The single-tab header bar was measured and hit-tested in every combination of ribbon, frame style and sidebar state, and in splits, Canvas, Bases, graph, empty and popout views. With two tabs, stacked tabs and a narrow split (dark), computed styles changed only in the strip buttons and the selected-file color; emulated mobile (light) did not change.
 
 The 1.0.6 publication guard in `release.yml` is retargeted to 1.0.7, so merging this version to `main` tags and publishes it.
+
+### 8.10 Size below 100 KB (test branch, unreleased)
+
+The directory review still reports "Theme CSS file is larger than recommended" for 1.0.7. Obsidian does not publish the limit; 100 KB is a guess, based only on another theme that added its own check at that size. It is also unknown whether the review measures the released file or the root source. This branch exists to find out with the directory's **Review branch** preview. The build went from 109,111 to 99,129 bytes.
+
+- **Task states.** The 22-marker list was repeated 18 times in six rules. It now appears in two. Hover, focus and forced-colors values reach them through `--adw-task-fill`, `--adw-task-ring` and `--adw-task-glyph-color`, set on every task checkbox but read only by those rules, so unlisted markers keep core rendering. The core checkmark is hidden by a transparent `--checkbox-marker-color` instead of a separate `::after` rule. Regression: R16, plus all markers in Reading View and Live Preview, with hover, keyboard focus and forced colors.
+- **Masked icons.** Original strokes are hidden through `--adw-ui-stroke-opacity`, set next to the mask. The rule on `svg[class*="lucide-"]` children has zero specificity; for other icons the unset token resolves to the initial opacity of 1. Regression: R14.
+- **Single-tab header bar.** The leaf passes `--adw-bar-*` tokens to its header, instead of repeating its long selector per child. Regression: as in §8.9.
+- **Build.** Values lose optional whitespace, quoted SVG data URIs keep `<` and `>` literal, and `body:is(.theme-light,.theme-dark)` becomes `body[class*=theme-]`, which has the same specificity. Write the readable form in the source. An empty custom property value is left untouched. Two unused SVG tokens were removed.
+
+Computed styles were compared with 1.0.7 in Obsidian 1.15.1 on desktop (both modes) and emulated mobile (dark). Only invisible task checkbox internals and one title drag region changed. Screenshots of the task list at rest, hovered, focused and in forced colors matched within the noise of repeated captures.

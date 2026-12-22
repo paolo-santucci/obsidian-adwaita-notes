@@ -16,8 +16,22 @@ const compactSelector = (selector) => selector
     .replace(/\( /g, '(')
     .replace(/ \)/g, ')'))
   .join('')
+  // Same elements and specificity: every Obsidian window has one of the two.
+  .replaceAll('body:is(.theme-light,.theme-dark)', 'body[class*=theme-]')
   .replace(/=(["'])([a-z][\w-]*)\1\]/gi, '=$2]')
   .trim();
+
+// Value whitespace that carries no meaning. Inside quoted SVG data URIs only
+// the angle brackets change, because a quoted url() does not need them encoded.
+const compactValue = (value) => value
+  .split(/("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*')/)
+  .map((part, index) => index % 2
+    ? /^.data:image\/svg\+xml,/.test(part)
+      ? part.replace(/%3C/gi, '<').replace(/%3E/gi, '>') : part
+    : part
+      .replace(/, +/g, ',')
+      .replace(/(\brgb\([^()]*?) \/ /g, '$1/'))
+  .join('');
 
 const raw = (node, key) => node.raws[key]?.raw ?? node[key];
 const fingerprint = (node) => {
@@ -27,7 +41,7 @@ const fingerprint = (node) => {
     case 'root': return ['root', children];
     case 'rule': return ['rule', compactSelector(raw(node, 'selector')), children];
     case 'atrule': return ['atrule', node.name, raw(node, 'params'), children];
-    case 'decl': return ['decl', node.prop, raw(node, 'value'), Boolean(node.important)];
+    case 'decl': return ['decl', node.prop, compactValue(raw(node, 'value')), Boolean(node.important)];
     case 'comment': return ['comment', node.toString()];
     default: throw new Error('Unsupported CSS AST node: ' + node.type);
   }
@@ -57,11 +71,15 @@ function compact(source) {
       clearWhitespace(node, 'between');
       clearWhitespace(node, 'after');
     }
-    // Leave custom property whitespace, values, URL bytes,
-    // @rule parameters and declaration importance completely untouched.
-    if (node.type === 'decl' && !node.prop.startsWith('--') &&
-        /^\s*:\s*$/.test(node.raws.between ?? '')) {
-      node.raws.between = ':';
+    // Leading whitespace in a custom property is not part of its value, but
+    // an empty value must stay distinct from an invalid declaration.
+    if (node.type === 'decl') {
+      const value = compactValue(raw(node, 'value'));
+      delete node.raws.value;
+      node.value = value;
+      if (/^\s*:\s*$/.test(node.raws.between ?? '') && value.trim()) {
+        node.raws.between = ':';
+      }
     }
   });
   clearWhitespace(root, 'after');
@@ -87,6 +105,9 @@ assert(fixtureOutput.includes('{.a + .b,.c:has(>input){'));
 assert.equal(compactSelector('.a > .b ~ .c , .d .e:is( .f, .g )'), '.a>.b~.c,.d .e:is(.f,.g)');
 assert.equal(compactSelector('[a="x > y"] [b="*"] [c="ok-1"] [d="1"] [e="\\""]'),
   '[a="x > y"] [b="*"] [c=ok-1] [d="1"] [e="\\""]');
+
+assert.equal(compactValue('a, "b, c" rgb(0 0 6 / 10%) var(--x, 1px)'), 'a,"b, c" rgb(0 0 6/10%) var(--x,1px)');
+assert.equal(compactValue('url("data:image/svg+xml,%3Csvg%3E%23")'), 'url("data:image/svg+xml,<svg>%23")');
 
 const source = readFileSync('theme.css', 'utf8');
 const output = compact(source);
