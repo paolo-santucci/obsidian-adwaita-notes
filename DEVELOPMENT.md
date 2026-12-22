@@ -135,7 +135,7 @@ This register records why the more fragile rules exist. It is not permission to 
 | `:has()` on task lines and nested tasks | Support differing task markup and handle parent/child decoration behavior. Prefer a direct state attribute when available. |
 | `:has()` on specific view headers and Reading View containers | Identify the layout that actually contains the intended structure. Do not use broad document-wide relational selectors. |
 | Desktop tree border/shadow resets and nested padding overrides | Hide the visual guide without flattening the hierarchy. The hiding selector explicitly excludes `adw-show-indentation-guides`. |
-| Absolute/flex positioning and margin overrides for tab actions | Keep the plus and tab-list buttons accessible at the right edge despite tab-strip sizing. Retest overflow, pinning, stacked tabs and dragging. |
+| Flex and margin overrides for tab actions (absolute positioning removed in 1.0.7, §8.9) | Keep the plus and tab-list buttons accessible at the right edge despite tab-strip sizing. Retest overflow, pinning, stacked tabs and dragging. |
 | Balanced three-column header grid with a narrow container fallback | Center breadcrumbs independently of unequal action counts; avoid clipping controls and long titles. |
 | Desktop prompt clear-button geometry | Existing offsets/margins combined with a translate transform displaced the × icon. Use a relative input container, absolute button, `inset-block: 0`, `inset-inline-end: 6px`, 32px square size, `margin: auto 0`, and `transform: none`. The input reserves 42px on its right for the control. |
 
@@ -233,6 +233,7 @@ Repeat relevant rows in both Light and Dark. For release candidates, use default
 | --- | --- | --- |
 | R01 | Open notes with both sidebars, resize panes, zoom and change window frame setting | Surfaces continuous, separators subtle, no clipping; OS decorations unchanged by CSS |
 | R02 | Open one, several and many tabs; pin, close, reorder, drag and overflow tabs | Normal tabs share available width and text-only labels are centered; pinned/stacked tabs remain native; plus and list controls reachable; no overlap or broken drag |
+| R18 | Keep one tab per group, open/close a second, split, drop a file on the strip, stack, use mobile | Single desktop tab hidden and strip geometry unchanged; two or more, stacked and mobile tabs stay visible |
 | R03 | Open deeply nested note paths and narrow splits | Breadcrumb/title centered when room allows; long text truncates without hiding actions |
 | R04 | Expand/collapse folders; navigate Markdown, `.base`, `.canvas` and other attachments | Correct symbolic icons, stable alignment, inset tree, wrapping and opt-out, no duplicated plugin icons |
 | R05 | Toggle indentation guides on/off with nested files, unordered/ordered lists and task lists | Lines disappear/return; nesting, expanders and active guide behavior remain correct |
@@ -444,7 +445,7 @@ Retain all licensing notices. Original project code and documentation are MIT; e
 
 ### 8.2 Release-only CSS minification
 
-The readable root `theme.css` is the canonical source. Run `npm ci` and `npm run build` to generate `dist/theme.css` and print exact UTF-8 byte counts. The build uses the existing locked PostCSS 8.5.34 parser rather than introducing an optimizer with unverified dependencies. It removes ordinary standalone comments and redundant structural whitespace without rewriting selectors, declaration values, custom properties, SVG URLs, or rule order. Preserve the complete licensing, version and Style Settings comments. A parsed-AST comparison, a sensitive-syntax fixture and an idempotence assertion fail the build if its invariants do not hold. CI builds the artifact but continues to lint the readable source. The official Obsidian release action uses its explicit build input to run `npm run build:release`, replacing root CSS only in its disposable checkout before artifact preflight, scanner lint, attestation and draft release creation. The published asset therefore differs from the tagged source in formatting; reproduce from the tag as described in §7.3. Never commit generated CSS over the readable source. The scanner size threshold is not assumed, and existing compatibility warnings are not suppressed. Regression: R08–R10, R13 (Style Settings metadata and toggles), R16 (forced colors/print), R04/R14 (embedded glyphs). Compare the built stylesheet in both modes and on mobile before release. CI and portal review are required to confirm actual savings and compatibility.
+The readable root `theme.css` is the canonical source. Run `npm ci` and `npm run build` to generate `dist/theme.css` and print exact UTF-8 byte counts. The build uses the existing locked PostCSS 8.5.34 parser rather than introducing an optimizer with unverified dependencies. It removes ordinary standalone comments and redundant structural whitespace without rewriting declaration values, custom properties, SVG URLs, or rule order. Since 1.0.7 it also compacts selector whitespace and attribute quotes (see §8.9). Preserve the complete licensing, version and Style Settings comments. A parsed-AST comparison, a sensitive-syntax fixture and an idempotence assertion fail the build if its invariants do not hold. CI builds the artifact but continues to lint the readable source. The official Obsidian release action uses its explicit build input to run `npm run build:release`, replacing root CSS only in its disposable checkout before artifact preflight, scanner lint, attestation and draft release creation. The published asset therefore differs from the tagged source in formatting; reproduce from the tag as described in §7.3. Never commit generated CSS over the readable source. The scanner size threshold is not assumed, and existing compatibility warnings are not suppressed. Regression: R08–R10, R13 (Style Settings metadata and toggles), R16 (forced colors/print), R04/R14 (embedded glyphs). Compare the built stylesheet in both modes and on mobile before release. CI and portal review are required to confirm actual savings and compatibility.
 
 ### 8.3 Publishing 1.0.5
 
@@ -493,3 +494,58 @@ Scanner result and runtime checks are tracked separately; no visual verification
 ### 8.8 Publishing 1.0.6
 
 The maintainer approved the final test stylesheet in PR #3 and requested publication. The approved PR was squash-merged after successful CI. Bump all version metadata atomically and retarget the existing one-version publication guard from 1.0.5 to 1.0.6. Retain the official release scanner, attestation, and byte-for-byte asset verification. The file-size recommendation remains explicitly deferred. No claim of comprehensive runtime testing on all platforms is implied by maintainer approval or CI success.
+
+### 8.9 Single-tab hiding, reading icon and size reduction (1.0.7, 2026-12-22)
+
+**Single tab.** A desktop, non-stacked root tab group with one tab hides it, following [AdwTabBar autohide](https://gnome.pages.gitlab.gnome.org/libadwaita/doc/main/property.TabBar.autohide.html). Constraints behind the rule:
+
+- The rule counts `.workspace-tab-header` siblings with `:nth-child(1 of …)` and `:nth-last-child(1 of …)`. It needs no relational selector and ignores any other element in the strip.
+- It uses `visibility: hidden`, not `display: none`. Obsidian's `getTabInsertLocation` measures the tab's rectangle, so a removed box collapses the drop indicator. Hidden tabs keep their geometry.
+- `-webkit-app-region: drag` lets the empty strip move a frameless window; core marks tabs `no-drag`.
+- A first version used `:only-child` and a `body.show-view-header` guard. It worked on Obsidian 1.15.1, but the maintainer still saw the tab on 1.16; the cause is not confirmed, so both assumptions were removed. The maintainer then confirmed the tab is hidden. With the tab title bar off, a single tab is therefore hidden too.
+- The strip itself stays, because it holds the new-tab, tab-list, sidebar and window controls. The view header is laid over it, as described next.
+- Unlike AdwTabBar, a single pinned tab is hidden too: the tab header has no pinned class, only a nested status icon, and a `:has()` selector was not worth a scanner warning.
+
+Regression: R02, R18.
+
+**Single-tab header bar.** With the tab hidden, the strip was an empty row above the view header. The maintainer asked to reclaim it, so both now form one header bar, as in GNOME apps. Constraints behind the rules:
+
+- Core sets `contain: strict` on `.workspace-leaf`, so the header alone cannot leave it. The whole leaf moves up by `--header-height` and grows by the same amount, and `.workspace-tab-container` needs `overflow: visible`. The strip controls get `z-index: 1` to stay above the leaf.
+- The single leaf is counted like the single tab, without a relational selector.
+- `--adw-header-start` and `--adw-header-end` reserve room for the strip controls: 34px per button, 42px for the left sidebar button, plus `--frame-right-space` with a hidden frame. They follow core's `mod-top-*-space` classes and `show-ribbon`. With a hidden frame, core leaves the right sidebar button in the root strip even while that sidebar is open and sets no class for it, so every top group reserves its width.
+- The tab container is a size container. Panes of 540px or less keep two rows, matching the existing header breakpoint.
+- The grid centers the title until one side needs more room, like GtkHeaderBar.
+- The header is shown even with the tab title bar off, because the row is occupied anyway and the title would otherwise be missing.
+- The window drag area is a `::before` box that stops short of the strip controls. Chromium applies regions in document order, so a drag region on the whole header would swallow clicks on those earlier buttons.
+- macOS and right-to-left layouts keep two rows: the traffic lights and mirrored controls could not be tested.
+- Known change: a file dropped on the header opens in the current tab. Before, dropping near either end of the empty strip opened a new tab. Dragging tabs is unaffected in code, since core resolves those targets by geometry.
+- A custom view without a `.view-header` would sit under the strip controls. No core view tested does this.
+
+Regression: R01, R02, R18.
+
+**Selected-file guides.** `--adw-sidebar-current` was opaque and covered the guide lines, which are borders of ancestor containers. It is now a translucent overlay that gives the same color on `--adw-sidebar`, within one 8-bit level per channel. Keep it translucent. Regression: R05, both modes.
+
+**Reading icon.** `lucide-book-open` and `lucide-book` used Adwaita's `help-contents-symbolic`, a document with a lifebuoy that reads as help. It is replaced by the unmodified shape of `glasses` from the [GNOME Icon Development Kit](https://gitlab.gnome.org/Teams/Design/icon-development-kit) (CC0, tagged "read"), because the [HIG](https://developer.gnome.org/hig/guidelines/ui-icons.html) recommends reusing existing symbolic icons. The maintainer chose it over the kit's closed book and an original open book. The original is kept as `icons/glasses.svg`. Regression: R14, both modes, 1x and 2x.
+
+**New note icon.** Core uses `lucide-edit` both for New note and for Edit actions on a canvas. The file explorer toolbar (`.nav-header`) and the `action-primary` menu section map it to Adwaita's `document-new-symbolic`; other uses keep the pencil. Regression: R14, explorer toolbar, folder menu and canvas node menu.
+
+**Right-hand tab controls.** The new-tab and tab-list buttons used to be positioned absolutely from the right edge. Core adds the right sidebar button to the same strip while that sidebar is closed, so it ended up left of them, and the window buttons of a hidden frame covered them. All three now stay in the flex flow, in core's own order: new tab, tab list, sidebar button. Core's padding for `--frame-right-space` then clears the window buttons without a theme rule. The expanding tab strip pushes the group right; in stacked mode, where that strip is empty, `margin-inline-start: auto` does it. macOS keeps core's fixed sidebar button and its padding. This supersedes the absolute-positioning entry in §5. Regression: R01, R02, native and hidden frame, right sidebar open and closed, one tab, several tabs, stacked tabs and splits.
+
+**Note background.** Reading View used `--adw-note-surface` while the editor used `--adw-view`, so the page changed shade when switching modes. The maintainer reported it as a defect. Both now use `--adw-view`, the libadwaita view color, and the extra token is gone. Regression: R01, R15, both modes and both themes.
+
+**Size.** The released file went from 157,061 to 109,111 bytes. Each step keeps rendering unchanged:
+
+| Step | Why it is safe, and what to preserve |
+| --- | --- |
+| Set `--adw-ui-glyph` on `svg.lucide-*` | The property is private and read only by the scoped mask rule, which still decides where glyphs apply. Icons outside those regions keep Obsidian's artwork. Never read this token from an unscoped rule. |
+| Set `--adw-task-symbol` and `--adw-task-color` on `[data-task="…"]` | Also private, and read only by the scoped 22-marker rules. Checkboxes without the attribute inherit from their own list item or editor line. Never read these tokens from an unscoped rule. |
+| Optimize SVGs with SVGO, `floatPrecision: 3` | Set `makeArcs`, `straightCurves` and `convertToQ` to `false` in `convertPathData`; the defaults visibly distort several 16px glyphs. Fill colors are dropped because every glyph is an alpha mask; keep `fill-opacity`. Originals remain in `icons/`. |
+| Remove overridden declarations | Only where a later rule with the identical selector and at-rule context sets the same property. |
+| Remove unused private tokens | `--adw-sidebar-inactive`, `--adw-secondary-sidebar-inactive`, `--adw-control-radius`. |
+| Compact selectors in the build | Whitespace around `>`, `~` and `,`, inside parentheses, quotes around plain identifiers, and the last semicolon of a block. Quoted strings are never touched, and assertions cover the edge cases. |
+
+Verification used Obsidian 1.15.1 on Linux, the newest build publicly downloadable from GitHub, not 1.16.0. Computed styles of every element, `::before` and `::after` were compared between the released 1.0.6 and this build. Desktop covered both modes: Live Preview, Reading View, Properties, all Style Settings toggles, Bases, Canvas, Command Palette, Settings, menus, three tabs and stacked tabs. Emulated mobile covered both modes for Live Preview, Reading View, toggles and Bases. Only the single tab and the reading icon differed. After the New note and window-frame fixes, the desktop dark comparison was repeated with a native frame for Canvas, Command Palette, Settings, menus and tabs; only those icons differed. The right-hand controls were checked by measuring and clicking them in the states listed above. Optimized SVGs were rendered as masks at 16 and 18px at 1x, 1.5x, 2x and 3x; the largest difference was one antialiasing step (66/255) at a pixel. Chromium parsed the source and the built file into identical rules. Physical phones, Windows, macOS, print and forced colors were not run.
+
+The single-tab header bar was measured and hit-tested in every combination of ribbon, frame style and sidebar state, and in splits, Canvas, Bases, graph, empty and popout views. With two tabs, stacked tabs and a narrow split (dark), computed styles changed only in the strip buttons and the selected-file color; emulated mobile (light) did not change.
+
+The 1.0.6 publication guard in `release.yml` is retargeted to 1.0.7, so merging this version to `main` tags and publishes it.

@@ -6,13 +6,26 @@ import postcss from 'postcss';
 const keepComment = (node) => /^\s*(?:!|@settings\b)/.test(node.text) ||
   /licen[cs]e|copyright|attribution|GNOME Project|Adwaita Notes \d+\.\d+\.\d+ \|/i.test(node.text);
 
+// Selector whitespace that carries no meaning, and quotes around plain
+// identifiers in attribute values. Strings are copied through untouched.
+const compactSelector = (selector) => selector
+  .split(/("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*')/)
+  .map((part, index) => index % 2 ? part : part
+    .replace(/\s+/g, ' ')
+    .replace(/ ?([>~,]) ?/g, '$1')
+    .replace(/\( /g, '(')
+    .replace(/ \)/g, ')'))
+  .join('')
+  .replace(/=(["'])([a-z][\w-]*)\1\]/gi, '=$2]')
+  .trim();
+
 const raw = (node, key) => node.raws[key]?.raw ?? node[key];
 const fingerprint = (node) => {
   const children = node.nodes?.filter((child) =>
     child.type !== 'comment' || keepComment(child)).map(fingerprint);
   switch (node.type) {
     case 'root': return ['root', children];
-    case 'rule': return ['rule', raw(node, 'selector'), children];
+    case 'rule': return ['rule', compactSelector(raw(node, 'selector')), children];
     case 'atrule': return ['atrule', node.name, raw(node, 'params'), children];
     case 'decl': return ['decl', node.prop, raw(node, 'value'), Boolean(node.important)];
     case 'comment': return ['comment', node.toString()];
@@ -33,11 +46,18 @@ function compact(source) {
   };
   root.walk((node) => {
     clearWhitespace(node, 'before');
+    if (node.type === 'rule') {
+      const selector = compactSelector(raw(node, 'selector'));
+      delete node.raws.selector;
+      node.selector = selector;
+    }
     if (node.type === 'rule' || node.type === 'atrule') {
+      // The final declaration in a block needs no semicolon.
+      if (node.last?.type === 'decl') node.raws.semicolon = false;
       clearWhitespace(node, 'between');
       clearWhitespace(node, 'after');
     }
-    // Leave custom property whitespace, selectors, values, URL bytes,
+    // Leave custom property whitespace, values, URL bytes,
     // @rule parameters and declaration importance completely untouched.
     if (node.type === 'decl' && !node.prop.startsWith('--') &&
         /^\s*:\s*$/.test(node.raws.between ?? '')) {
@@ -63,6 +83,10 @@ assert(!fixtureOutput.includes('ordinary comment'));
 assert(fixtureOutput.includes('/* @settings\nname: Example\n*/'));
 assert(fixtureOutput.includes('/* MIT License */'));
 assert.equal(compact(fixtureOutput), fixtureOutput);
+assert(fixtureOutput.includes('{.a + .b,.c:has(>input){'));
+assert.equal(compactSelector('.a > .b ~ .c , .d .e:is( .f, .g )'), '.a>.b~.c,.d .e:is(.f,.g)');
+assert.equal(compactSelector('[a="x > y"] [b="*"] [c="ok-1"] [d="1"] [e="\\""]'),
+  '[a="x > y"] [b="*"] [c=ok-1] [d="1"] [e="\\""]');
 
 const source = readFileSync('theme.css', 'utf8');
 const output = compact(source);
