@@ -2,6 +2,11 @@
 
 All notable changes are documented here. Versions follow [Semantic Versioning](https://semver.org/).
 
+## 1.0.8 — 2026-12-23
+
+### Changed
+- Reduce the released stylesheet from 109,111 to 99,129 bytes without changing how the theme looks: shorter alternative-checklist, icon and header rules, removal of two unused icons, and further whitespace compaction in the release build.
+
 ## 1.0.7 — 2026-12-22
 
 ### Changed
