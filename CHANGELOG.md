@@ -8,7 +8,8 @@ All notable changes are documented here. Versions follow [Semantic Versioning](h
 - Hide the tab when a desktop tab group contains only one, like an autohiding GNOME tab bar. It returns with the second tab.
 - Use GNOME's glasses icon for the button that switches to Reading View.
 - Use GNOME's new-document icon for New note in the file explorer toolbar and menus.
-- Reduce the released stylesheet from 157,061 to 106,319 bytes (about 32%) without changing any other rendered style: shorter private-token selectors, optimized SVG paths, removal of overridden and unused declarations, and safe selector compaction in the release build.
+- Keep the right sidebar button last on the right while that sidebar is closed.
+- Reduce the released stylesheet from 157,061 to 105,576 bytes (about 33%) without changing any other rendered style: shorter private-token selectors, optimized SVG paths, removal of overridden and unused declarations, and safe selector compaction in the release build.
 
 ### Fixed
 - Use the same note background in Reading View and editing.

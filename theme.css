@@ -2390,24 +2390,13 @@ body:is(.theme-light,.theme-dark) .metadata-container .multi-select-pill:focus-v
 
 body:not(.is-mobile) .workspace .mod-root .workspace-tab-header-container {
   position: relative;
-  padding-inline-end: 78px;
+  padding-inline-end: 8px;
 }
 
 body:not(.is-mobile) .workspace .mod-root .workspace-tabs.mod-top .workspace-tab-header-container {
   background: var(--adw-chrome);
   border-bottom: 0;
   box-shadow: none;
-}
-
-/* Hidden window frame: the top-right tab strip also holds the window buttons.
- * Core reserves their width as padding, but the controls below are positioned
- * absolutely, so shift both by the same measured width. */
-body.is-hidden-frameless:not(.is-mobile,.is-fullscreen) .workspace .mod-root .workspace-tabs.mod-top-right-space {
-  --adw-window-controls: var(--frame-right-space, 0px);
-}
-
-body.is-hidden-frameless:not(.is-mobile,.is-fullscreen) .workspace .mod-root .workspace-tabs.mod-top-right-space .workspace-tab-header-container {
-  padding-right: calc(78px + var(--adw-window-controls));
 }
 
 body:not(.is-mobile) .workspace .mod-root .workspace-tab-header-container-inner {
@@ -2655,7 +2644,7 @@ body:not(.is-mobile) .workspace .mod-root .workspace-tabs:not(.mod-stacked) > .w
 }
 
 /* Obsidian's sibling spacer otherwise competes for the free strip width. */
-body:not(.is-mobile) .workspace .mod-root .workspace-tabs:not(.mod-stacked) > .workspace-tab-header-container > .workspace-tab-header-spacer {
+body:not(.is-mobile) .workspace .mod-root .workspace-tab-header-container > .workspace-tab-header-spacer {
   flex: 0 0 0;
   width: 0;
   min-width: 0;
@@ -2722,34 +2711,26 @@ body:not(.is-mobile) .workspace .mod-root .workspace-tabs:not(.mod-stacked) > .w
   }
 }
 
-/* Put the new-tab button and tab list at the far right, like the preview. */
+/* Right-hand group: new tab, tab list, then the sidebar button that core adds
+ * last while the right sidebar is closed. Keep all three in the flex flow, so
+ * core's own padding also clears the window buttons of a hidden frame. */
 
 body:not(.is-mobile) .workspace .mod-root .workspace-tab-header-new-tab,
 body:not(.is-mobile) .workspace .mod-root .workspace-tab-header-tab-list {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  z-index: 3;
+  flex: 0 0 auto;
+  align-self: center;
+  margin: 0;
 }
 
+/* The automatic margin only matters in stacked mode, where no tab strip
+ * fills the space before the group. */
 body:not(.is-mobile) .workspace .mod-root .workspace-tab-header-new-tab {
-  right: calc(42px + var(--adw-window-controls, 0px));
-  margin: 0;
+  margin-inline-start: auto;
 }
 
-body:not(.is-mobile) .workspace .mod-root .workspace-tabs:not(.mod-stacked) > .workspace-tab-header-container > .workspace-tab-header-new-tab {
+body:not(.is-mobile,.mod-macos) .workspace .mod-root .workspace-tab-header-container > .sidebar-toggle-button.mod-right {
   flex: 0 0 auto;
-  align-self: center;
-}
-
-body:not(.is-mobile) .workspace .mod-root .workspace-tab-header-tab-list {
-  right: calc(8px + var(--adw-window-controls, 0px));
-  margin: 0;
-}
-
-body:not(.is-mobile) .workspace .mod-root .workspace-tab-header-container > .workspace-tab-header-tab-list {
-  flex: 0 0 auto;
-  align-self: center;
+  padding-inline-end: 0;
 }
 
 body:is(.theme-light,.theme-dark) .metadata-container .metadata-property:not([data-property-key="tags"]) .multi-select-pill {
