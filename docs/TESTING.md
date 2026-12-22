@@ -7,6 +7,7 @@ Use a clean vault with the core Bases plugin enabled and community plugins disab
 | Workspace | Sidebar backgrounds continuous; no horizontal clipping |
 | File tree | Native container geometry, no visible guides by default; folder depth and expanders intact |
 | Tabs | Text vertically aligned; new-tab control right aligned; close, drag and overflow work |
+| Single tab | Tab hidden with one tab per group, visible again with two; plus and tab-list controls, window dragging and dropping onto the strip still work; tab stays visible when the tab title bar is off |
 | Note toolbar | Centered breadcrumb; hamburger opens original menu; navigation buttons remain accessible |
 | Vault controls | Visible symbolic icons with consistent spacing; settings/help still open |
 | Properties | No type icons, aligned keys, transparent list values, tinted tags, editing and remove actions work |

@@ -233,6 +233,7 @@ Repeat relevant rows in both Light and Dark. For release candidates, use default
 | --- | --- | --- |
 | R01 | Open notes with both sidebars, resize panes, zoom and change window frame setting | Surfaces continuous, separators subtle, no clipping; OS decorations unchanged by CSS |
 | R02 | Open one, several and many tabs; pin, close, reorder, drag and overflow tabs | Normal tabs share available width and text-only labels are centered; pinned/stacked tabs remain native; plus and list controls reachable; no overlap or broken drag |
+| R18 | Keep one tab per group, open/close a second, split, drop a file on the strip, stack, turn off the tab title bar, use mobile | Single desktop tab hidden and strip geometry unchanged; two or more, stacked, title-bar-off and mobile tabs stay visible |
 | R03 | Open deeply nested note paths and narrow splits | Breadcrumb/title centered when room allows; long text truncates without hiding actions |
 | R04 | Expand/collapse folders; navigate Markdown, `.base`, `.canvas` and other attachments | Correct symbolic icons, stable alignment, inset tree, wrapping and opt-out, no duplicated plugin icons |
 | R05 | Toggle indentation guides on/off with nested files, unordered/ordered lists and task lists | Lines disappear/return; nesting, expanders and active guide behavior remain correct |
@@ -444,7 +445,7 @@ Retain all licensing notices. Original project code and documentation are MIT; e
 
 ### 8.2 Release-only CSS minification
 
-The readable root `theme.css` is the canonical source. Run `npm ci` and `npm run build` to generate `dist/theme.css` and print exact UTF-8 byte counts. The build uses the existing locked PostCSS 8.5.34 parser rather than introducing an optimizer with unverified dependencies. It removes ordinary standalone comments and redundant structural whitespace without rewriting selectors, declaration values, custom properties, SVG URLs, or rule order. Preserve the complete licensing, version and Style Settings comments. A parsed-AST comparison, a sensitive-syntax fixture and an idempotence assertion fail the build if its invariants do not hold. CI builds the artifact but continues to lint the readable source. The official Obsidian release action uses its explicit build input to run `npm run build:release`, replacing root CSS only in its disposable checkout before artifact preflight, scanner lint, attestation and draft release creation. The published asset therefore differs from the tagged source in formatting; reproduce from the tag as described in §7.3. Never commit generated CSS over the readable source. The scanner size threshold is not assumed, and existing compatibility warnings are not suppressed. Regression: R08–R10, R13 (Style Settings metadata and toggles), R16 (forced colors/print), R04/R14 (embedded glyphs). Compare the built stylesheet in both modes and on mobile before release. CI and portal review are required to confirm actual savings and compatibility.
+The readable root `theme.css` is the canonical source. Run `npm ci` and `npm run build` to generate `dist/theme.css` and print exact UTF-8 byte counts. The build uses the existing locked PostCSS 8.5.34 parser rather than introducing an optimizer with unverified dependencies. It removes ordinary standalone comments and redundant structural whitespace without rewriting declaration values, custom properties, SVG URLs, or rule order. Since 1.0.7 it also compacts selector whitespace and attribute quotes (see §8.9). Preserve the complete licensing, version and Style Settings comments. A parsed-AST comparison, a sensitive-syntax fixture and an idempotence assertion fail the build if its invariants do not hold. CI builds the artifact but continues to lint the readable source. The official Obsidian release action uses its explicit build input to run `npm run build:release`, replacing root CSS only in its disposable checkout before artifact preflight, scanner lint, attestation and draft release creation. The published asset therefore differs from the tagged source in formatting; reproduce from the tag as described in §7.3. Never commit generated CSS over the readable source. The scanner size threshold is not assumed, and existing compatibility warnings are not suppressed. Regression: R08–R10, R13 (Style Settings metadata and toggles), R16 (forced colors/print), R04/R14 (embedded glyphs). Compare the built stylesheet in both modes and on mobile before release. CI and portal review are required to confirm actual savings and compatibility.
 
 ### 8.3 Publishing 1.0.5
 
@@ -493,3 +494,33 @@ Scanner result and runtime checks are tracked separately; no visual verification
 ### 8.8 Publishing 1.0.6
 
 The maintainer approved the final test stylesheet in PR #3 and requested publication. The approved PR was squash-merged after successful CI. Bump all version metadata atomically and retarget the existing one-version publication guard from 1.0.5 to 1.0.6. Retain the official release scanner, attestation, and byte-for-byte asset verification. The file-size recommendation remains explicitly deferred. No claim of comprehensive runtime testing on all platforms is implied by maintainer approval or CI success.
+
+### 8.9 Single-tab hiding, reading icon and size reduction (1.0.7, 2026-12-22)
+
+**Single tab.** A desktop, non-stacked root tab group with one tab hides it, following [AdwTabBar autohide](https://gnome.pages.gitlab.gnome.org/libadwaita/doc/main/property.TabBar.autohide.html). Constraints behind the rule:
+
+- `:only-child` on the tab header needs no relational selector.
+- It uses `visibility: hidden`, not `display: none`. Obsidian's `getTabInsertLocation` measures the tab's rectangle, so a removed box collapses the drop indicator. Hidden tabs keep their geometry.
+- `-webkit-app-region: drag` lets the empty strip move a frameless window; core marks tabs `no-drag`.
+- `body.show-view-header` guards the rule. Without that header the tab is the only place showing the title and close button.
+- The strip itself stays, because it holds the new-tab, tab-list, sidebar and window controls.
+- Unlike AdwTabBar, a single pinned tab is hidden too: the tab header has no pinned class, only a nested status icon, and a `:has()` selector was not worth a scanner warning.
+
+Regression: R02, R18.
+
+**Reading icon.** `lucide-book-open` and `lucide-book` used Adwaita's `help-contents-symbolic`, a document with a lifebuoy that reads as help. Adwaita has no open-book symbol, so the glyph is an original MIT drawing on the 16px symbolic grid with 2px strokes. Regression: R14, both modes, 1x and 2x.
+
+**Size.** The released file went from 157,061 to 106,047 bytes. Each step keeps rendering unchanged:
+
+| Step | Why it is safe, and what to preserve |
+| --- | --- |
+| Set `--adw-ui-glyph` on `svg.lucide-*` | The property is private and read only by the scoped mask rule, which still decides where glyphs apply. Icons outside those regions keep Obsidian's artwork. Never read this token from an unscoped rule. |
+| Set `--adw-task-symbol` and `--adw-task-color` on `[data-task="…"]` | Also private, and read only by the scoped 22-marker rules. Checkboxes without the attribute inherit from their own list item or editor line. Never read these tokens from an unscoped rule. |
+| Optimize SVGs with SVGO, `floatPrecision: 3` | Set `makeArcs`, `straightCurves` and `convertToQ` to `false` in `convertPathData`; the defaults visibly distort several 16px glyphs. Fill colors are dropped because every glyph is an alpha mask; keep `fill-opacity`. Originals remain in `icons/`. |
+| Remove overridden declarations | Only where a later rule with the identical selector and at-rule context sets the same property. |
+| Remove unused private tokens | `--adw-sidebar-inactive`, `--adw-secondary-sidebar-inactive`, `--adw-control-radius`. |
+| Compact selectors in the build | Whitespace around `>`, `~` and `,`, inside parentheses, quotes around plain identifiers, and the last semicolon of a block. Quoted strings are never touched, and assertions cover the edge cases. |
+
+Verification used Obsidian 1.15.1 on Linux, the newest build publicly downloadable from GitHub, not 1.16.0. Computed styles of every element, `::before` and `::after` were compared between the released 1.0.6 and this build. Desktop covered both modes: Live Preview, Reading View, Properties, all Style Settings toggles, Bases, Canvas, Command Palette, Settings, menus, three tabs and stacked tabs. Emulated mobile covered both modes for Live Preview, Reading View, toggles and Bases. Only the single tab and the reading icon differed. Optimized SVGs were rendered as masks at 16 and 18px at 1x, 1.5x, 2x and 3x; the largest difference was one antialiasing step (66/255) at a pixel. Chromium parsed the source and the built file into identical rules. Physical phones, Windows, macOS, print and forced colors were not run.
+
+The 1.0.6 publication guard in `release.yml` is retargeted to 1.0.7, so merging this version to `main` tags and publishes it.
